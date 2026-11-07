@@ -31,21 +31,23 @@
   <div class="container" style="display:grid;grid-template-columns:1.6fr 1fr;gap:20px">
     <div id="heroBanners" style="position:relative;border-radius:14px;overflow:hidden;height:380px;box-shadow:0 8px 24px rgba(0,0,0,0.08)"></div>
     <div style="display:flex;flex-direction:column;gap:14px">
-      <div style="background:linear-gradient(135deg,#e29578,#c0392b);color:#fff;padding:18px;border-radius:10px;flex:1;display:flex;flex-direction:column;justify-content:space-between">
-        <div>
+      <div style="background:linear-gradient(135deg,#e29578,#c0392b);color:#fff;padding:18px;border-radius:10px;flex:1;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden;min-height:150px">
+        <div style="position:absolute;right:-10px;top:-10px;width:150px;height:150px;background-image:url('assets/products/yixian-inulin.jpg');background-size:cover;background-position:center 25%;border-radius:50%;opacity:0.42;transform:rotate(-8deg)"></div>
+        <div style="position:relative;z-index:1">
           <div style="font-size:13px;opacity:0.9">新人首单</div>
           <div style="font-size:26px;font-weight:800;margin:6px 0">¥50 无门槛券</div>
           <div style="font-size:12px;opacity:0.9">注册即送 · 全场可用</div>
         </div>
-        <button class="btn" style="background:#fff;color:var(--red);align-self:flex-start" onclick="HS.Modal.open('loginModal')">立即领取 →</button>
+        <button class="btn" style="background:#fff;color:var(--red);align-self:flex-start;position:relative;z-index:1" onclick="HS.Modal.open('loginModal')">立即领取 →</button>
       </div>
-      <div style="background:linear-gradient(135deg,#006d77,#2a9d8f);color:#fff;padding:18px;border-radius:10px;flex:1;display:flex;flex-direction:column;justify-content:space-between">
-        <div>
+      <div style="background:linear-gradient(135deg,#006d77,#2a9d8f);color:#fff;padding:18px;border-radius:10px;flex:1;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden;min-height:150px">
+        <div style="position:absolute;right:-10px;bottom:-14px;width:150px;height:150px;background-image:url('assets/products/synutra-protein-red.jpg');background-size:cover;background-position:center 25%;border-radius:50%;opacity:0.42;transform:rotate(8deg)"></div>
+        <div style="position:relative;z-index:1">
           <div style="font-size:13px;opacity:0.9">营养师 1v1</div>
           <div style="font-size:22px;font-weight:800;margin:6px 0">免费咨询 1 次</div>
           <div style="font-size:12px;opacity:0.9">三高 / 减脂 / 母婴均可</div>
         </div>
-        <button class="btn" style="background:#fff;color:var(--primary);align-self:flex-start" onclick="HS.Modal.open('advisorModal')">立即咨询 →</button>
+        <button class="btn" style="background:#fff;color:var(--primary);align-self:flex-start;position:relative;z-index:1" onclick="HS.Modal.open('advisorModal')">立即咨询 →</button>
       </div>
     </div>
   </div>
@@ -127,22 +129,25 @@
 <script src="js/data.js"></script>
 <script src="js/main.js"></script>
 <script>
-// 横幅轮播(商城版)
+// 横幅轮播(商城版 · 左文右图,真实商品实拍)
 const banners = [
-  {title:"厚生 HOUSHENG · 营养商城", sub:"精选基础营养 · 慢病养护 · 肠胃健康 · 运动营养 · 全场满 199 减 30", cta:"立即选购", link:"product.html", bg:"linear-gradient(135deg,#006d77,#2a9d8f)", emoji:"🌿"},
-  {title:"三高养护专场 · 限时 8 折", sub:"鱼油 · 卵磷脂 · 辅酶 Q10 · 葛根片 · 满 299 减 50", cta:"查看活动", link:"product.html?cat=慢病养护", bg:"linear-gradient(135deg,#1a5d52,#006d77)", emoji:"🩺"},
-  {title:"新人首单立减 20", sub:"注册即领 ¥20 优惠券 · 全场可用 · 顺丰包邮", cta:"领取福利", link:"user.html", bg:"linear-gradient(135deg,#c0392b,#e29578)", emoji:"🎁"},
+  {title:"厚生 HOUSHENG · 营养商城", sub:"精选基础营养 · 慢病养护 · 肠胃健康 · 运动营养 · 全场满 199 减 30", cta:"立即选购", link:"product.html", bg:"linear-gradient(135deg,#006d77,#2a9d8f)", img:"assets/products/synutra-protein-red.jpg", imgPos:"center 22%"},
+  {title:"骨骼健康专场 · D3K2 买 3 送 3", sub:"爱奇氏地衣 D3&K2 · 钙咀嚼片 · 中老年钙滴剂 · 满 299 减 50", cta:"查看活动", link:"product.html?cat=基础营养", bg:"linear-gradient(135deg,#1a5d52,#006d77)", img:"assets/products/aalkidz-d3k2.jpg", imgPos:"center 30%"},
+  {title:"肠道代谢专场 · 菊粉益生元", sub:"荷兰进口 95% 菊粉 · 1+5 复配益生元 · 新人首单立减 20", cta:"领取福利", link:"product.html?cat=肠胃健康", bg:"linear-gradient(135deg,#c0392b,#e29578)", img:"assets/products/yixian-inulin.jpg", imgPos:"center 28%"},
 ];
 let cur = 0;
 const hero = document.getElementById("heroBanners");
 function renderBanner(i){
   const b = banners[i];
   hero.innerHTML = `
-    <div onclick="location.href='${b.link}'" style="position:absolute;inset:0;background:${b.bg};color:#fff;padding:50px 40px;cursor:pointer;display:flex;flex-direction:column;justify-content:center;transition:opacity 0.4s">
-      <div style="font-size:80px;margin-bottom:20px">${b.emoji}</div>
-      <h2 style="font-size:32px;margin-bottom:14px">${b.title}</h2>
-      <p style="font-size:16px;opacity:0.9;margin-bottom:24px">${b.sub}</p>
-      <button class="btn" style="background:#fff;color:var(--primary);align-self:flex-start;padding:12px 28px;font-size:15px">${b.cta} →</button>
+    <div onclick="location.href='${b.link}'" style="position:absolute;inset:0;color:#fff;cursor:pointer;display:flex;transition:opacity 0.4s">
+      <div style="flex:1;min-width:0;background:${b.bg};padding:44px 36px;display:flex;flex-direction:column;justify-content:center">
+        <div style="font-size:13px;opacity:0.85;letter-spacing:2px">HOUSHENG · WELLNESS</div>
+        <h2 style="font-size:30px;margin:12px 0 14px;line-height:1.25">${b.title}</h2>
+        <p style="font-size:15px;opacity:0.92;margin-bottom:24px;line-height:1.7">${b.sub}</p>
+        <button class="btn" style="background:#fff;color:var(--primary);align-self:flex-start;padding:12px 28px;font-size:15px">${b.cta} →</button>
+      </div>
+      <div style="width:42%;flex-shrink:0;background-image:url('${b.img}');background-size:cover;background-position:${b.imgPos};background-repeat:no-repeat"></div>
     </div>
     <div style="position:absolute;bottom:16px;left:50%;transform:translateX(-50%);display:flex;gap:8px;z-index:2">
       ${banners.map((_,j) => `<span style="width:8px;height:8px;border-radius:50%;background:${j===i?'#fff':'rgba(255,255,255,0.5)'};cursor:pointer" onclick="HS.goBanner(${j})"></span>`).join("")}
