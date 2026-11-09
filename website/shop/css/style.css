@@ -254,8 +254,8 @@ input,select,textarea{font-family:inherit;font-size:14px}
   div[style*="grid-template-columns:2fr 1fr;gap:14px"],
   div[style*="display:grid;grid-template-columns:2fr 1fr;gap:14px"]{grid-template-columns:1fr !important}
 
-  /* banner 容器在 mobile 高度降低 */
-  #heroBanners{height:280px !important}
+  /* banner 容器在 mobile 降低高度但不能固定高(固定高 + overflow:hidden 会截断文案) */
+  #heroBanners{height:auto !important;min-height:320px !important}
   #heroBanners img{max-height:200px !important}
   #heroBanners h2{font-size:22px !important;margin-bottom:8px !important}
   #heroBanners p{font-size:13px !important;margin-bottom:14px !important}
@@ -725,3 +725,29 @@ input,select,textarea{font-family:inherit;font-size:14px}
 .booking-row{display:flex;justify-content:space-between;padding:8px 0;font-size:14px;border-bottom:1px dashed var(--border)}
 .booking-row:last-of-type{border-bottom:none}
 .booking-row .price{color:var(--red);font-weight:700}
+
+/* ===== 首页 banner 轮播:防文字截断 ===== */
+.banner-grid{display:grid;grid-template-columns:1.6fr 1fr;gap:20px}
+.banner-row{position:relative;min-height:400px;width:100%;display:flex}
+.banner-copy{flex:1;min-width:0;padding:40px 34px;display:flex;flex-direction:column;justify-content:center}
+.banner-copy .eyebrow{font-size:13px;opacity:.85;letter-spacing:2px}
+.banner-copy h2{font-size:26px;margin:10px 0 12px;line-height:1.3;word-break:break-word}
+.banner-copy p{font-size:14px;opacity:.92;margin:0 0 20px;line-height:1.7;word-break:break-word}
+.banner-shot{width:42%;flex-shrink:0;background-size:contain;background-repeat:no-repeat;background-position:center;display:flex;align-items:center;justify-content:center;padding:10px 0}
+@media (max-width:768px){
+  .banner-grid{grid-template-columns:1fr}
+  .banner-shot{display:none}
+  .banner-copy{padding:30px 22px}
+  .banner-row{min-height:320px}
+}
+@media (max-width:480px){
+  .banner-copy{padding:26px 18px}
+  .banner-row{min-height:300px}
+}
+
+/* ===== 真实摄影图 · 商城 ===== */
+.svc-icon img{width:100%;height:100%;object-fit:cover;display:block}
+.empty-photo{width:120px;height:120px;object-fit:cover;border-radius:16px;margin:0 auto 14px;display:block;box-shadow:0 8px 24px rgba(0,60,66,.12)}
+.cat-photo{width:76px;height:76px;object-fit:cover;border-radius:50%;margin:0 auto;display:block;box-shadow:0 8px 22px rgba(0,60,66,.18)}
+.entry-photo{width:56px;height:56px;object-fit:cover;border-radius:12px;flex-shrink:0;display:block}
+.round-photo{width:52px;height:52px;object-fit:cover;border-radius:50%;margin:0 auto 8px;display:block;box-shadow:0 6px 18px rgba(0,60,66,.16)}

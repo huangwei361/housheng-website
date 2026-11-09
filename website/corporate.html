@@ -1,0 +1,949 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>企业保险关联服务 - 厚生 HOUSHENG</title>
+  <meta name="description" content="围绕企业团险的关联增值服务 — 健康筛查、慢病干预、心理咨询、运动养生、中医调理、营养管理。帮企业管住赔付率，改善团险续保，与持牌保险公司协同服务。">
+  <meta name="keywords" content="厚生,健康管理,企业团险,团险增值服务,团健,员工健康,保险增值服务,雇主福利">
+  <meta name="author" content="厚生 HOUSHENG">
+  <meta name="theme-color" content="#006d77">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="厚生 HOUSHENG">
+  <meta property="og:title" content="厚生 HOUSHENG">
+  <meta property="og:description" content="中产家庭的全周期健康管理伙伴 — 营养·运动·功法·中医·心理·检测">
+  <meta property="og:url" content="https://huangwei361.github.io/housheng-website/website/corporate.html">
+  <meta property="og:image" content="https://huangwei361.github.io/housheng-website/website/og-cover.png">
+  <meta property="og:locale" content="zh_CN">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="厚生 HOUSHENG">
+  <meta name="twitter:description" content="中产家庭的全周期健康管理伙伴 — 营养·运动·功法·中医·心理·检测">
+  <meta name="twitter:image" content="https://huangwei361.github.io/housheng-website/website/og-cover.png">
+  <link rel="canonical" href="https://huangwei361.github.io/housheng-website/website/corporate.html">
+  <link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="style.css">
+<style>
+  /* 三方生态图 */
+  .eco-grid {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr auto 1fr;
+    gap: 14px;
+    align-items: stretch;
+  }
+  .eco-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px 22px;
+    text-align: center;
+    box-shadow: 0 2px 12px rgba(0,0,0,.05);
+    position: relative;
+  }
+  .eco-card.eco-mid {
+    border-color: var(--primary);
+    border-width: 2px;
+    background: linear-gradient(160deg, #f2fafb, #ffffff);
+    box-shadow: 0 8px 24px -8px rgba(0,109,119,.25);
+  }
+  .eco-role {
+    font-size: 11px; color: var(--gray);
+    letter-spacing: .5px; margin-bottom: 10px;
+  }
+  .eco-ico { font-size: 30px; margin-bottom: 10px; }
+  .eco-card h3 { font-size: 16px; color: var(--primary); margin-bottom: 8px; }
+  .eco-card p { font-size: 13px; color: var(--gray); line-height: 1.7; }
+  .eco-card p b { color: var(--accent-dark); }
+  .eco-tag {
+    display: inline-block;
+    margin-top: 12px;
+    background: var(--primary); color: var(--white);
+    font-size: 11px; font-weight: 700;
+    padding: 3px 12px; border-radius: 100px;
+  }
+  .eco-arrow {
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    gap: 6px;
+    color: var(--secondary);
+    min-width: 66px;
+  }
+  .eco-arrow svg { width: 40px; height: 12px; }
+  .eco-lab { font-size: 11px; color: var(--gray); white-space: nowrap; }
+
+  /* 服务矩阵卡 */
+  .matrix-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+    gap: 22px;
+  }
+  .mx-card {
+    background: var(--white);
+    border-radius: 12px;
+    padding: 26px 24px 22px;
+    box-shadow: 0 2px 12px rgba(0,0,0,.05);
+    border-top: 4px solid var(--primary);
+    display: flex; flex-direction: column;
+    transition: transform .25s, box-shadow .25s;
+  }
+  .mx-card:hover { transform: translateY(-3px); box-shadow: 0 12px 28px -8px rgba(0,0,0,.14); }
+  .mx-num {
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    font-size: 12px; font-weight: 700;
+    color: var(--primary); background: rgba(0,109,119,.09);
+    padding: 3px 10px; border-radius: 5px;
+    display: inline-block; align-self: flex-start;
+    margin-bottom: 12px;
+  }
+  .mx-card h3 { font-size: 17px; color: var(--dark); margin-bottom: 8px; }
+  .mx-gap {
+    font-size: 12px; color: var(--accent-dark);
+    background: var(--light);
+    padding: 5px 12px; border-radius: 5px;
+    display: inline-block; margin-bottom: 12px;
+  }
+  .mx-card p { font-size: 13.5px; color: var(--gray); line-height: 1.75; margin-bottom: 14px; }
+  .mx-card p b { color: var(--dark); }
+
+  /* ========== 本页专属样式 ========== */
+  .corp-hero {
+    background: linear-gradient(135deg, rgba(0,63,70,.92) 0%, rgba(0,109,119,.80) 55%, rgba(42,157,143,.62) 100%);
+  }
+  .corp-intro {
+    display: grid;
+    grid-template-columns: 1.15fr .85fr;
+    gap: 32px;
+    align-items: center;
+  }
+  .pain-list { list-style: none; margin: 0; }
+  .pain-list li {
+    display: flex;
+    gap: 14px;
+    padding: 16px 0;
+    border-bottom: 1px dashed var(--border);
+    align-items: flex-start;
+  }
+  .pain-list li:last-child { border-bottom: none; }
+  .pain-icon {
+    flex: none;
+    width: 34px; height: 34px;
+    border-radius: 8px;
+    background: rgba(176,58,46,.09);
+    color: #b03a2e;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px; font-weight: 700;
+  }
+  .pain-list strong { display: block; color: var(--dark); font-size: 15px; margin-bottom: 3px; }
+  .pain-list span { font-size: 13px; color: var(--gray); line-height: 1.6; }
+  .pain-list .pain-icon.cost { background: rgba(0,109,119,.09); color: var(--primary); }
+  .pain-icon.cost { background: rgba(0,109,119,.09); color: var(--primary); }
+
+  .svc-card {
+    background: var(--white);
+    border-radius: 12px;
+    padding: 26px 24px;
+    box-shadow: 0 2px 12px rgba(0,0,0,.05);
+    border-top: 4px solid var(--primary);
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+  }
+  .svc-icon {
+    width: 46px; height: 46px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    color: var(--white);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px;
+    margin-bottom: 14px;
+  }
+  .svc-card h3 { font-size: 17px; color: var(--primary); margin-bottom: 8px; }
+  .svc-card p { font-size: 13.5px; color: var(--gray); line-height: 1.7; margin-bottom: 14px; }
+  .svc-points { list-style: none; margin: auto 0 0; padding-top: 12px; border-top: 1px solid var(--border); }
+  .svc-points li {
+    font-size: 12.5px; color: var(--dark);
+    padding: 5px 0 5px 20px;
+    position: relative;
+  }
+  .svc-points li::before {
+    content: "✓";
+    position: absolute; left: 0;
+    color: var(--primary); font-weight: 700;
+  }
+  .svc-badge {
+    display: inline-block;
+    background: var(--light);
+    color: var(--accent-dark);
+    font-size: 11.5px; font-weight: 700;
+    padding: 3px 10px; border-radius: 4px;
+    margin-bottom: 10px;
+  }
+
+  /* 报价方案卡 */
+  .plan {
+    background: var(--white);
+    border-radius: 12px;
+    padding: 28px 26px;
+    box-shadow: 0 2px 12px rgba(0,0,0,.05);
+    display: flex; flex-direction: column;
+    border: 2px solid transparent;
+    position: relative;
+  }
+  .plan.hot { border-color: var(--primary); box-shadow: 0 10px 30px -8px rgba(0,109,119,.28); }
+  .plan-flag {
+    position: absolute; top: -12px; left: 26px;
+    background: var(--primary); color: var(--white);
+    font-size: 11.5px; font-weight: 700;
+    padding: 4px 12px; border-radius: 100px;
+  }
+  .plan h3 { font-size: 18px; color: var(--dark); margin-bottom: 6px; }
+  .plan .plan-for { font-size: 12.5px; color: var(--gray); margin-bottom: 16px; }
+  .plan-price { display: flex; align-items: baseline; gap: 4px; margin-bottom: 4px; }
+  .plan-price .num { font-size: 34px; font-weight: 800; color: var(--primary); line-height: 1; }
+  .plan-price .unit { font-size: 13px; color: var(--gray); }
+  .plan-note { font-size: 11.5px; color: var(--gray); margin-bottom: 18px; }
+  .plan ul { list-style: none; margin: 0 0 20px; padding: 16px 0 0; border-top: 1px solid var(--border); flex: 1; }
+  .plan ul li {
+    font-size: 13px; color: var(--dark);
+    padding: 6px 0 6px 22px; position: relative; line-height: 1.6;
+  }
+  .plan ul li::before {
+    content: "✓"; position: absolute; left: 0;
+    color: var(--primary); font-weight: 700;
+  }
+  .plan ul li.no::before { content: "—"; color: var(--light-gray); }
+
+  /* 三步合作流程 */
+  .coop-flow { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin: 36px 0; }
+  .coop-step {
+    background: var(--white); border-radius: 12px; padding: 26px 24px;
+    box-shadow: 0 2px 12px rgba(0,0,0,.05);
+    position: relative;
+  }
+  .coop-step .n {
+    width: 38px; height: 38px; border-radius: 50%;
+    background: var(--primary); color: var(--white);
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 800; font-size: 16px; margin-bottom: 14px;
+  }
+  .coop-step h3 { font-size: 16px; color: var(--dark); margin-bottom: 8px; }
+  .coop-step p { font-size: 13px; color: var(--gray); line-height: 1.7; }
+  .coop-step .deliver {
+    margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--border);
+    font-size: 12px; color: var(--primary);
+  }
+  .coop-step .deliver b { font-weight: 700; }
+
+  /* 数据口径表 */
+  .data-tbl {
+    width: 100%; border-collapse: collapse; font-size: 13.5px;
+    background: var(--white); border-radius: 12px; overflow: hidden;
+    box-shadow: 0 2px 12px rgba(0,0,0,.05);
+  }
+  .data-tbl th {
+    background: var(--bg); color: var(--primary);
+    text-align: left; padding: 13px 18px;
+    font-size: 13px; font-weight: 700;
+    border-bottom: 1px solid var(--border);
+  }
+  .data-tbl td { padding: 13px 18px; border-bottom: 1px solid var(--border); color: var(--dark); vertical-align: top; }
+  .data-tbl tr:last-child td { border-bottom: none; }
+  .data-tbl td .sub { display: block; font-size: 12px; color: var(--gray); margin-top: 3px; line-height: 1.5; }
+  .data-tbl td b { color: var(--primary); }
+
+  /* 对比 */
+  .vs-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 32px; }
+  .vs-col { border-radius: 12px; padding: 24px; border: 1px solid var(--border); background: var(--white); }
+  .vs-col.bad { border-color: rgba(176,58,46,.25); background: #fdf7f6; }
+  .vs-col.good { border-color: rgba(0,109,119,.3); background: #f4fafb; }
+  .vs-col h3 { font-size: 16px; margin-bottom: 16px; display: flex; align-items: center; gap: 8px; }
+  .vs-col.bad h3 { color: #b03a2e; }
+  .vs-col.good h3 { color: var(--primary); }
+  .vs-col ul { list-style: none; }
+  .vs-col li {
+    font-size: 13.5px; color: var(--dark);
+    padding: 8px 0 8px 22px; position: relative; line-height: 1.6;
+  }
+  .vs-col li::before { content: "✕"; position: absolute; left: 0; color: #b03a2e; font-size: 12px; font-weight: 700; }
+  .vs-col.good li::before { content: "✓"; color: var(--primary); }
+
+  /* FAQ 补充 */
+  .faq-a table { width: 100%; font-size: 13px; margin-top: 8px; }
+  .faq-a th, .faq-a td { padding: 7px 10px; border-bottom: 1px solid var(--border); text-align: left; }
+  .faq-a th { color: var(--primary); font-size: 12.5px; }
+
+  .role-note {
+    background: var(--bg);
+    border-radius: 12px;
+    padding: 22px 24px;
+    border-left: 4px solid var(--secondary);
+    font-size: 13.5px; color: var(--dark); line-height: 1.75;
+  }
+  .role-note b { color: var(--primary); }
+
+  @media (max-width: 1024px) {
+    .corp-intro { grid-template-columns: 1fr; }
+    .coop-flow { grid-template-columns: 1fr; }
+    .vs-grid { grid-template-columns: 1fr; }
+    .eco-grid { grid-template-columns: 1fr; }
+    .eco-arrow { flex-direction: row; min-width: 0; padding: 4px 0; }
+    .eco-arrow svg { transform: rotate(90deg); }
+  }
+  @media (max-width: 768px) {
+    .section-title { font-size: 28px; }
+    .plan { padding: 24px 20px; }
+    .data-tbl { font-size: 12.5px; }
+    .data-tbl th, .data-tbl td { padding: 10px 12px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- 导航 -->
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">
+      <img src="logo-mark.svg" width="32" height="32" alt="厚生" style="border-radius: 8px;">
+      <span>厚生</span>
+    </a>
+    <ul class="nav-menu">
+      <li><a href="index.html">首页</a></li>
+      <li><a href="shop/index.html">营养商城</a></li>
+      <li><a href="news.html">健康资讯</a></li>
+      <li><a href="biz-gongfa.html">课程中心</a></li>
+      <li><a href="biz-tcm.html">调理服务</a></li>
+      <li><a href="biz-checkup.html">健康检测</a></li>
+      <li><a href="biz-fitness.html">课程表</a></li>
+      <li><a href="consult.html">咨询流程</a></li>
+      <li><a href="corporate.html" class="active">企业团健</a></li>
+    </ul>
+    <a href="biz-checkup.html" class="nav-cta">免费体测</a>
+  </div>
+</nav>
+
+<!-- Hero -->
+<header class="hero corp-hero">
+  <div class="hero-inner">
+    <span class="hero-tag">🏢 企业保险关联服务</span>
+    <h1>围绕企业保险，<br>把健康服务接上去</h1>
+    <p class="subtitle">团险增值服务 · 风险减量管理 · 员工健康干预</p>
+    <p class="desc">保险解决「出事赔多少」，<br>我们解决「让出事少一点」。</p>
+    <div class="hero-actions">
+      <a href="#matrix" class="btn btn-primary">保险关联服务清单 →</a>
+      <a href="#contact" class="btn btn-ghost">获取团险增值方案</a>
+    </div>
+  </div>
+</header>
+
+<!-- 保险关联服务总览：三方关系 -->
+<section style="padding: 56px 32px; background: var(--white); border-bottom: 1px solid var(--border);">
+  <div class="container">
+    <div class="section-header" style="margin-bottom:36px;">
+      <div class="section-label">服务定位</div>
+      <h2 class="section-title" style="font-size:32px;">保险链上的第三种角色</h2>
+      <p class="section-desc">企业买保险是「转移风险」，厚生做的是「降低风险」——两者在保险公司的续保环节交汇。</p>
+    </div>
+
+    <div class="eco-grid">
+      <div class="eco-card">
+        <div class="eco-role">① 企业 / HR</div>
+        <div class="eco-ico">🏢</div>
+        <h3>买方</h3>
+        <p>投保、续保、承担保费预算。真正在意的是<b>明年涨多少</b>。</p>
+      </div>
+      <div class="eco-arrow">
+        <span class="eco-lab">保费</span>
+        <svg viewBox="0 0 40 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 6h34M30 1l6 5-6 5"/></svg>
+      </div>
+      <div class="eco-card">
+        <div class="eco-role">② 保险公司 / 经纪机构</div>
+        <div class="eco-ico">🏦</div>
+        <h3>承保方</h3>
+        <p>出单、定价、承担赔付。<b>赔付率</b>是它的核心利润指标。</p>
+      </div>
+      <div class="eco-arrow eco-back">
+        <span class="eco-lab">健康服务</span>
+        <svg viewBox="0 0 40 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 6h34M30 1l6 5-6 5"/></svg>
+      </div>
+      <div class="eco-card eco-mid">
+        <div class="eco-role">③ 厚生 HOUSHENG</div>
+        <div class="eco-ico">🌿</div>
+        <h3>健康管理服务方</h3>
+        <p>承接保险无法覆盖的<b>日常健康干预</b>，让赔付率与员工体验双向改善。</p>
+        <div class="eco-tag">无牌可做</div>
+      </div>
+    </div>
+
+    <div class="notice" style="margin-top:28px;">
+      <strong>角色边界：</strong>厚生是服务方，不是保险方。不做保险产品咨询与比价、不代办投保、不代收保费、不推荐具体保险产品。保险的承保与出证由持牌机构完成；我们负责让投保这件事发生得更久、更省。
+    </div>
+  </div>
+</section>
+
+<!-- 价值主张 -->
+<section style="padding: 56px 32px; background: var(--white); border-bottom: 1px solid var(--border);">
+  <div class="container">
+    <div class="corp-intro">
+      <div>
+        <div class="section-label">企业视角</div>
+        <h2 class="section-title" style="text-align:left; font-size:32px;">HR 最头疼的三件事</h2>
+        <p style="color: var(--gray); font-size: 15px; line-height: 1.8; margin-top: 14px;">
+          员工健康数据看不见、团险每年涨得凶、健康福利做了但员工没感觉。<br>
+          厚生把这三件事，用可交付、可验收的服务接住。
+        </p>
+        <div class="metric-block" style="grid-template-columns: repeat(3,1fr); margin-bottom:0;">
+          <div class="metric-item" style="box-shadow:none; background: var(--bg);">
+            <div class="metric-num" style="font-size:28px;">85%</div>
+            <div class="metric-label">团体赔付率超过此线<br>续保大概率显著涨价</div>
+          </div>
+          <div class="metric-item" style="box-shadow:none; background: var(--bg);">
+            <div class="metric-num" style="font-size:28px;">20-40%</div>
+            <div class="metric-label">赔付率超赔时<br>常见续保涨幅区间</div>
+          </div>
+          <div class="metric-item" style="box-shadow:none; background: var(--bg);">
+            <div class="metric-num" style="font-size:28px;">8-12%</div>
+            <div class="metric-label">医疗通胀年增速<br>零理赔也会推高保费</div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <ul class="pain-list" style="background: var(--white); border-radius:12px; padding: 8px 22px; box-shadow: 0 2px 12px rgba(0,0,0,.05);">
+          <li>
+            <div class="pain-icon cost">¥</div>
+            <div>
+              <strong>团险续保逐年上涨</strong>
+              <span>续保价格取决于本团体上一年的赔付率。一次肿瘤或移植的大额理赔，就可能拉高整团的续保成本，小团尤其明显。</span>
+            </div>
+          </li>
+          <li>
+            <div class="pain-icon cost">!</div>
+            <div>
+              <strong>健康福利做了，员工没感觉</strong>
+              <span>发一桶油、发一张卡，看起来是福利，用起来没人参与。健康福利的真正价值在参与率，不在采购金额。</span>
+            </div>
+          </li>
+          <li>
+            <div class="pain-icon cost">?</div>
+            <div>
+              <strong>员工健康状况，管理层看不见</strong>
+              <span>三高、结节、睡眠障碍的比例与趋势，通常只有体检报告当天才知道，之后就没有下文了。</span>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 保险关联服务矩阵 -->
+<section id="matrix" class="section-bg" style="padding: 72px 32px;">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-label">服务矩阵</div>
+      <h2 class="section-title">六类保险关联服务</h2>
+      <p class="section-desc">每项服务都对应保险链上的一个具体缺口。按企业现有团险配置，可单选、可打包。</p>
+    </div>
+
+    <div class="matrix-grid">
+      <div class="mx-card">
+        <div class="mx-num">01</div>
+        <h3>团险增值服务包</h3>
+        <div class="mx-gap">对应缺口：保单只赔不养</div>
+        <p>保险公司保单赔付的是医疗费用，无法覆盖员工日常的健康维护。把体检、课程、调理打包成增值服务，挂在保单之外，属于保险方主动采购的服务内容。</p>
+        <ul class="svc-points">
+          <li>可作为保险方健康增值服务采购</li>
+          <li>按人次 / 按人年计价，与保费完全分离</li>
+          <li>服务清单与频次写入独立服务协议</li>
+        </ul>
+      </div>
+
+      <div class="mx-card">
+        <div class="mx-num">02</div>
+        <h3>续保风险减量服务</h3>
+        <div class="mx-gap">对应缺口：续保涨幅不可控</div>
+        <p>团体续保价格取决于上一年度赔付率。管理好三高、慢病、门诊行为，是唯一能在续保前影响结果的动作，服务周期需覆盖续保前 6–9 个月。</p>
+        <ul class="svc-points">
+          <li>干预前置于续保窗口，提前 6–9 个月介入</li>
+          <li>用门诊次数与异常指标改善率作为验收</li>
+          <li>可按为雇主节省的涨幅比例结算</li>
+        </ul>
+      </div>
+
+      <div class="mx-card">
+        <div class="mx-num">03</div>
+        <h3>既往症人群管理</h3>
+        <div class="mx-gap">对应缺口：带病投保被除外或拒保</div>
+        <p>三高、结节、脂肪肝人群在商业健康险中常被除外或加费，却是赔付贡献最高的一群人。管理好这批人，是保险产品最稀缺的服务需求。</p>
+        <ul class="svc-points">
+          <li>针对带病体投保人群的专项干预</li>
+          <li>配合保险方的既往症管理方案落地</li>
+          <li>覆盖 MHD / L-MHD 类方案的随访需求</li>
+        </ul>
+      </div>
+
+      <div class="mx-card">
+        <div class="mx-num">04</div>
+        <h3>员工援助 EAP</h3>
+        <div class="mx-gap">对应缺口：心理与压力支出不可见</div>
+        <p>心理咨询、睡眠管理、危机干预通常是保险保障范围之外，但直接影响员工出勤、绩效与医疗支出。保险方与雇主都愿意为这块单独采购。</p>
+        <ul class="svc-points">
+          <li>1v1 咨询、压力疏导、睡眠改善</li>
+          <li>管理者沟通与团队压力干预</li>
+          <li>可对接保险方与工会双重采购</li>
+        </ul>
+      </div>
+
+      <div class="mx-card">
+        <div class="mx-num">05</div>
+        <h3>体检与风险分层</h3>
+        <div class="mx-gap">对应缺口：核保与理赔都缺健康底数</div>
+        <p>团险核保依赖基础体检数据，续保评估依赖理赔数据，中间缺一层持续的健康追踪。补上这层，保险公司和 HR 都看得见全局。</p>
+        <ul class="svc-points">
+          <li>基线数据整理与异常指标分层</li>
+          <li>脱敏后的团体健康风险画像</li>
+          <li>授权范围内与理赔数据做对照归因</li>
+        </ul>
+      </div>
+
+      <div class="mx-card">
+        <div class="mx-num">06</div>
+        <h3>理赔后健康延续</h3>
+        <div class="mx-gap">对应缺口：赔完就结束，出险即离场</div>
+        <p>员工出险理赔后，往往失去后续跟进与复健支持。这既是员工体验的断点，也是复发与二次出险的隐患，服务方在此处有明确价值。</p>
+        <ul class="svc-points">
+          <li>理赔后的复健与生活方式干预</li>
+          <li>降低复发与二次住院概率</li>
+          <li>经企业授权后与保险方衔接</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 服务内容 -->
+<section id="services" style="padding: 72px 32px;">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-label">交付能力</div>
+      <h2 class="section-title">六个板块，支撑上面六项服务</h2>
+      <p class="section-desc">可整体交付，也可按企业需求单选模块。所有服务由具备相应执业许可的第三方机构合作履约。</p>
+    </div>
+
+    <div class="grid-auto">
+      <div class="svc-card">
+        <div class="svc-icon">🔍</div>
+        <h3>健康筛查</h3>
+        <p>员工基线体检数据整理 + 异常指标分层，为后续干预和团险续保谈判提供依据。</p>
+        <ul class="svc-points">
+          <li>基础体成分与生化指标筛查</li>
+          <li>异常值分层：可控 / 需干预 / 需就医</li>
+          <li>形成团体健康风险画像（脱敏后交付）</li>
+        </ul>
+      </div>
+
+      <div class="svc-card">
+        <div class="svc-icon">🫀</div>
+        <h3>慢病干预</h3>
+        <p>三高、脂肪肝、代谢综合征的持续跟踪与生活方式干预，直接作用于推高赔付率的那部分人群。</p>
+        <ul class="svc-points">
+          <li>饮食与运动方案，1v1 定制</li>
+          <li>周期性指标复测与调整</li>
+          <li>用药依从性与复诊提醒</li>
+        </ul>
+      </div>
+
+      <div class="svc-card">
+        <div class="svc-icon">🌙</div>
+        <h3>心理与睡眠</h3>
+        <p>心理咨询与睡眠管理，是企业员工援助计划（EAP）中最被需要、也最难做好的一块。</p>
+        <ul class="svc-points">
+          <li>1v1 心理咨询与压力疏导</li>
+          <li>睡眠质量评估与改善</li>
+          <li>管理者沟通与团队压力干预</li>
+        </ul>
+      </div>
+
+      <div class="svc-card">
+        <div class="svc-icon">🧘</div>
+        <h3>运动养生</h3>
+        <p>有氧、无氧、太极八段锦等课程服务，把「健康福利」变成员工真的会参加的活动。</p>
+        <ul class="svc-points">
+          <li>每周固定课表，可驻场</li>
+          <li>零基础动作教学与安全指导</li>
+          <li>员工参与率与效果统计</li>
+        </ul>
+      </div>
+
+      <div class="svc-card">
+        <div class="svc-icon">🌿</div>
+        <h3>中医调理</h3>
+        <p>推拿、艾灸、刮痧等中医外治服务，缓解久坐，亚健康状态改善最直接。</p>
+        <ul class="svc-points">
+          <li>颈肩腰腿专项调理</li>
+          <li>体质辨识与个性化方案</li>
+          <li>驻场或预约制可选</li>
+        </ul>
+      </div>
+
+      <div class="svc-card">
+        <div class="svc-icon">🥗</div>
+        <h3>营养管理</h3>
+        <p>员工食堂与工位场景的营养改善，成本可控、感知强、见效快。</p>
+        <ul class="svc-points">
+          <li>企业食堂菜单营养标注与优化建议</li>
+          <li>健康餐与代餐选项</li>
+          <li>减重与营养不良干预</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 合作模式对比 -->
+<section style="padding: 72px 32px;">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-label">合作模式</div>
+      <h2 class="section-title">我们和保险公司，是两种角色</h2>
+      <p class="section-desc">厚生是健康管理服务方，不做保险销售、不代办投保、不代收保费。保险部分由企业自有渠道与持牌机构完成。</p>
+    </div>
+
+    <div class="vs-grid">
+      <div class="vs-col bad">
+        <h3>✕ 保险「只赔不养」</h3>
+        <ul>
+          <li>员工生病才启动，事前没有任何动作</li>
+          <li>赔付率被动接受，次年只能被动涨价</li>
+          <li>员工拿到理赔金，康复无人跟进</li>
+          <li>带病人群被除外，无人管理</li>
+          <li>健康福利与保单各做各的，互不相干</li>
+        </ul>
+      </div>
+      <div class="vs-col good">
+        <h3>✓ 保险 + 健康服务协同</h3>
+        <ul>
+          <li>事前干预：筛查分层，异常早发现早管理</li>
+          <li>续保前 6–9 个月介入，主动影响赔付率</li>
+          <li>理赔后有复健支持，降低复发与二次出险</li>
+          <li>带病人群有专属管理，补充保险除外部分</li>
+          <li>保单管赔付，服务管风险，衔接在同一批员工</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="notice" style="margin-top:28px;">
+      <strong>合规说明：</strong>厚生不提供保险产品咨询与比价、不代办投保、不代收保费、不推荐具体保险产品。企业已有团险的，保险部分维持原渠道不变；企业尚未配置团险的，请通过持牌保险机构办理。单独提供的健康管理服务不与保险产品捆绑销售。
+    </div>
+  </div>
+</section>
+
+<!-- 报价方案 -->
+<section id="pricing" class="section-bg" style="padding: 72px 32px;">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-label">服务方案</div>
+      <h2 class="section-title">三档方案，从试点开始</h2>
+      <p class="section-desc">最终报价按人数、服务频次、驻场方式与服务周期核定。以下为常见区间参考。</p>
+    </div>
+
+    <div class="grid-auto" style="grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));">
+      <div class="plan">
+        <h3>试点版</h3>
+        <div class="plan-for">适合首次合作，验证员工参与意愿</div>
+        <div class="plan-price"><span class="num">0</span><span class="unit">元 / 人</span></div>
+        <div class="plan-note">以效果换案例，通常限 50–100 人、单一周期</div>
+        <ul>
+          <li>一次全员健康筛查</li>
+          <li>一次健康风险讲座</li>
+          <li>两次体验课程（运动 / 功法）</li>
+          <li>一份团体健康画像报告</li>
+          <li class="no">无驻场与周期跟踪</li>
+        </ul>
+        <a href="#contact" class="btn btn-secondary btn-block">申请试点名额</a>
+      </div>
+
+      <div class="plan hot">
+        <div class="plan-flag">最常被选择</div>
+        <h3>标准版</h3>
+        <div class="plan-for">适合 100 人以上、年度常态化</div>
+        <div class="plan-price"><span class="num">50-200</span><span class="unit">元 / 人次</span></div>
+        <div class="plan-note">按实际服务人次核算，年度框架协议</div>
+        <ul>
+          <li>入职体检 + 周期健康筛查</li>
+          <li>每周驻场课程或固定课表</li>
+          <li>慢病干预专项（按人数配置）</li>
+          <li>心理咨询与睡眠专项（EAP）</li>
+          <li>季度健康报告与管理层汇报</li>
+          <li>中医调理（按需采购）</li>
+        </ul>
+        <a href="#contact" class="btn btn-primary btn-block">获取详细方案</a>
+      </div>
+
+      <div class="plan">
+        <h3>保险方定制版</h3>
+        <div class="plan-for">适合保险公司 / 经纪机构批量采购</div>
+        <div class="plan-price"><span class="num">面议</span><span class="unit">按项目核定</span></div>
+        <div class="plan-note">可含驻场团队与专属健康管家</div>
+        <ul>
+          <li>标准版全部内容</li>
+          <li>驻场健康服务团队</li>
+          <li>专属家庭健康顾问</li>
+          <li>多园区 / 多机构统一交付</li>
+          <li>与保险公司联合健康项目</li>
+          <li class="no">不含保险产品设计与投保服务</li>
+        </ul>
+        <a href="#contact" class="btn btn-secondary btn-block">联系方案顾问</a>
+      </div>
+    </div>
+
+    <div class="metric-block" style="margin-top:40px;">
+      <div class="metric-item">
+        <div class="metric-num">6</div>
+        <div class="metric-label">保险关联服务<br>增值·减量·既往症·EAP·分层·延续</div>
+      </div>
+      <div class="metric-item">
+        <div class="metric-num">6</div>
+        <div class="metric-label">可交付板块<br>营养·运动·功法·中医·心理·检测</div>
+      </div>
+      <div class="metric-item">
+        <div class="metric-num">3</div>
+        <div class="metric-label">合作步骤<br>试点 · 数据 · 续约</div>
+      </div>
+      <div class="metric-item">
+        <div class="metric-num">0</div>
+        <div class="metric-label">涉及保单、佣金<br>与代办投保</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 合作流程 -->
+<section style="padding: 72px 32px;">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-label">合作流程</div>
+      <h2 class="section-title">三步，从试点到年度合作</h2>
+      <p class="section-desc">第一阶段不收费，用真实数据证明服务效果，再谈长期合作。</p>
+    </div>
+
+    <div class="coop-flow">
+      <div class="coop-step">
+        <div class="n">1</div>
+        <h3>试点验证</h3>
+        <p>选 50–100 名员工参与一个完整周期，完成筛查、课程与跟踪，全程记录参与与效果数据。</p>
+        <div class="deliver">交付：<b>团体健康画像报告 + 参与率统计</b></div>
+      </div>
+      <div class="coop-step">
+        <div class="n">2</div>
+        <h3>数据对齐</h3>
+        <p>用试点数据与贵司现有团险理赔情况做对照，识别出推高赔付率的具体人群与原因，形成续保谈判依据。</p>
+        <div class="deliver">交付：<b>风险归因分析 + 续保改善建议</b></div>
+      </div>
+      <div class="coop-step">
+        <div class="n">3</div>
+        <h3>年度合作</h3>
+        <p>按周期与人数签订年度服务协议，明确服务频次、效果指标与续约条件，纳入企业福利预算，或由保险方纳入增值服务采购。</p>
+        <div class="deliver">交付：<b>年度服务协议 + 季度健康报告</b></div>
+      </div>
+    </div>
+
+    <div class="section-header" style="margin-bottom:28px;">
+      <div class="section-label">数据口径</div>
+      <h2 class="section-title" style="font-size:26px;">我们用什么衡量效果</h2>
+      <p class="section-desc">所有指标均可回溯到服务记录与授权后的体检数据，不做无法验证的承诺。</p>
+    </div>
+
+    <table class="data-tbl">
+      <thead>
+        <tr><th style="width:22%;">指标</th><th style="width:30%;">怎么测</th><th>对企业的意义</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><b>员工参与率</b><span class="sub">实际到课 / 咨询人次 ÷ 覆盖人数</span></td>
+          <td>签到记录、课程与咨询系统后台</td>
+          <td>最直观的福利真实感指标。参与率低，说明福利没被真正用起来。</td>
+        </tr>
+        <tr>
+          <td><b>异常指标改善率</b><span class="sub">复测达标人数 ÷ 首次异常人数</span></td>
+          <td>同口径体测前后对比</td>
+          <td>直接对应慢病人群风险下降，是长期赔付成本下降的先行信号。</td>
+        </tr>
+        <tr>
+          <td><b>门诊就诊趋势</b><span class="sub">人均年门诊次数变化</span></td>
+          <td>需企业授权后由保险公司提供理赔数据</td>
+          <td>门诊是团体医疗险最主要的支出项，趋势向好直接改善续保价格。</td>
+        </tr>
+        <tr>
+          <td><b>赔付率归因</b><span class="sub">费用集中在哪类人、哪类疾病</span></td>
+          <td>理赔数据与筛查数据交叉分析</td>
+          <td>直接回答「明年为什么涨」——把大额个案与可控的慢病人群分开看。</td>
+        </tr>
+        <tr>
+          <td><b>高风险人群识别量</b><span class="sub">需就医干预的人数与占比</span></td>
+          <td>筛查数据分层</td>
+          <td>提前发现，避免小病拖成大额理赔——这正是大额理赔拉高整团赔付率的根源。</td>
+        </tr>
+        <tr>
+          <td><b>员工满意度</b><span class="sub">服务后匿名评分</span></td>
+          <td>服务后问卷</td>
+          <td>决定员工是否愿意持续参与，也是福利续约的前置条件。</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="role-note" style="margin-top:24px;">
+      <b>关于数据授权：</b>体检数据与理赔数据的调取，需企业出具书面授权，我们仅在授权范围内使用；对外提供的团体报告均为脱敏汇总，不含个人身份信息。健康信息属于敏感个人信息，每位员工均可选择是否参与，全程不影响其任何既有权益。
+    </div>
+  </div>
+</section>
+
+<!-- 常见问题 -->
+<section id="faq" class="section-bg" style="padding: 72px 32px;">
+  <div class="container" style="max-width: 900px;">
+    <div class="section-header">
+      <div class="section-label">常见问题</div>
+      <h2 class="section-title">HR 常问的几个问题</h2>
+    </div>
+
+    <div class="faq">
+      <div class="faq-q">厚生和保险公司是什么关系？会不会绕开我们现有的渠道？</div>
+      <div class="faq-a">
+        没有代理关系，也不会绕开。厚生是健康管理服务方，不做保险销售、不代办投保、不代收保费、不推荐具体保险产品。贵司的团险维持原有渠道不变，我们只负责员工健康服务这一段，双方在续保沟通时可以协同。
+      </div>
+    </div>
+
+    <div class="faq">
+      <div class="faq-q">我们已经有团险了，为什么还需要单独买健康服务？</div>
+      <div class="faq-a">
+        保险解决的是「出险后赔多少」，它管不了「怎么少出事」。保单赔付的是医疗费用，而三高、慢病、睡眠障碍、门诊滥用这些真正推高赔付率的部分，保单本身管不了。单独配置健康服务，等于在保险前面加一道减量层——这是保险方和雇主都愿意单独采购的原因。
+      </div>
+    </div>
+
+    <div class="faq">
+      <div class="faq-q">能不能直接卖给保险公司？由他们采购我们的服务？</div>
+      <div class="faq-a">
+        可以，这也是最理想的合作形态。保险公司需要向客户披露健康管理服务合作机构名单，也需要有人把增值服务真正交付出去。我们提供的六类关联服务（增值服务包、续保风险减量、既往症人群管理、EAP、体检分层、理赔后延续）都落在保险方愿意采购的范围里。具体采购条件由保险公司或经纪机构洽谈，我们负责服务设计与交付质量。
+      </div>
+    </div>
+
+    <div class="faq">
+      <div class="faq-q">团险续保前要多久开始准备？</div>
+      <div class="faq-a">
+        建议续保前 6–9 个月开始。续保价格取决于上一年度赔付率，而赔付率是全年累积的结果——临近续保才做几个月的干预，已经来不及改变结果。这也是我们把试点放在第一步的原因：先用数据证明有效，再把它对齐到续保窗口上。
+      </div>
+    </div>
+
+    <div class="faq">
+      <div class="faq-q">员工不愿意参加怎么办？</div>
+      <div class="faq-a">
+        这是我们把「试点」放在第一步的原因。试点会先测真实参与意愿，而不是先签年度合同。常见的做法是：把课程排在工时内、结合食堂与工位场景做即时可参与的服务（如工位颈肩调理、营养餐），并让部门主管带头参与。参与率是第一个验收指标，达不到就不进入下一步。
+      </div>
+    </div>
+
+    <div class="faq">
+      <div class="faq-q">试点为什么免费？会不会是套路？</div>
+      <div class="faq-a">
+        不是套路，是双方都需要先看到数据。企业需要看到服务能带来什么，我们也需要证明干预有效——这是唯一能支撑长期合作与合理报价的依据。试点通常限 50–100 人、一个完整周期，双方各出很少的资源。
+      </div>
+    </div>
+
+    <div class="faq">
+      <div class="faq-q">服务需要员工提供体检数据吗？会不会侵犯隐私？</div>
+      <div class="faq-a">
+        数据的调取与使用全部基于企业书面授权和员工个人授权，我们只在授权范围内使用，对外一律提供脱敏汇总。员工可自主选择是否参与，参与与否不影响其任何既有权益。健康信息属敏感个人信息，我们在服务协议中单独约定保护条款与保存期限。
+      </div>
+    </div>
+
+    <div class="faq">
+      <div class="faq-q">体检、中医、心理这些资质要求怎么满足？</div>
+      <div class="faq-a">
+        由具备相应执业许可与经营资质的第三方机构合作履约，厚生负责项目设计、交付质量与数据管理。涉及医疗行为的环节（体检、中医外治、心理评估）均在持证机构内完成，服务人员具备相应资格。
+      </div>
+    </div>
+
+    <div class="faq">
+      <div class="faq-q">多少钱起？后续怎么涨价？</div>
+      <div class="faq-a">
+        试点免费；标准版按 50–200 元/人次核算，具体取决于人数、频次、是否驻场与服务周期。年度框架协议中会约定服务量与调整机制，避免逐年重新竞标带来的价格上浮。定制版按项目核定。
+      </div>
+    </div>
+
+    <div class="faq">
+      <div class="faq-q">我们的员工已经有体检了，还需要做这个吗？</div>
+      <div class="faq-a">
+        需要，但重点不同。常规体检是「查出来」，团健服务是「查出来之后管下去」——异常指标分层、干预、复测、趋势跟踪。真正推高赔付率的是那些没被管理起来的慢性病人群，只做体检不改变赔付率结构。
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 行动召唤 -->
+<section id="contact" class="section-primary" style="padding: 72px 32px;">
+  <div class="container" style="max-width: 760px; text-align:center;">
+    <h2 class="section-title">先做一个试点，用数据说话</h2>
+    <p class="section-desc" style="margin-bottom:28px;">
+      留下联系方式，我们会安排一次 30 分钟的沟通，了解贵司的人数规模、现有团险配置与员工结构，出一份针对性的试点建议。<br>
+      保险公司与经纪机构合作洽谈，同样欢迎直接联系。
+    </p>
+    <div class="hero-actions" style="justify-content:center;">
+      <a href="#" class="btn btn-primary" style="background: var(--white); color: var(--primary);">获取团险增值方案</a>
+      <a href="#matrix" class="btn btn-ghost">查看六类关联服务</a>
+    </div>
+    <p style="font-size:12.5px; color: var(--secondary); margin-top:24px;">
+      客服微信：（请补充） · 电话：400-XXX-XXXX · 邮箱：consult@yourbrand.com
+    </p>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div>
+      <div class="footer-brand">厚生 HOUSHENG</div>
+      <p class="footer-desc">厚生万物 · 养心养身<br>营养 · 运动 · 功法 · 中医 · 心理 · 检测</p>
+    </div>
+    <div>
+      <h4>业务板块</h4>
+      <ul>
+        <li><a href="shop/index.html">营养商城</a></li>
+        <li><a href="biz-gongfa.html">课程中心</a></li>
+        <li><a href="biz-tcm.html">调理服务</a></li>
+        <li><a href="biz-checkup.html">健康检测</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>企业服务</h4>
+      <ul>
+        <li><a href="corporate.html">保险关联服务总览</a></li>
+        <li><a href="corporate.html#matrix">六类关联服务</a></li>
+        <li><a href="corporate.html#services">交付能力</a></li>
+        <li><a href="corporate.html#pricing">服务方案</a></li>
+        <li><a href="corporate.html#faq">常见问题</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>联系</h4>
+      <ul>
+        <li>客服微信：（请补充）</li>
+        <li>电话：400-XXX-XXXX</li>
+        <li>邮箱：consult@yourbrand.com</li>
+        <li>工作时间：9:00-21:00</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">© 2026 厚生 HOUSHENG WELLNESS · 厚生万物 · 养心养身</div>
+</footer>
+
+<script>
+document.querySelectorAll('.faq').forEach(faq => {
+  faq.addEventListener('click', () => faq.classList.toggle('open'));
+});
+</script>
+
+<script src="./darkmode.js"></script>
+<script>
+if('serviceWorker' in navigator){
+  navigator.serviceWorker.register('./sw.js').catch(()=>{});
+}
+</script>
+</body>
+</html>

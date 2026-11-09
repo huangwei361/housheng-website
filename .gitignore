@@ -111,3 +111,5 @@ website/shop/README.md
 # 营养手册(独立项目,不入仓)
 营养手册/
 
+# 商城目录内的开发残留脚本(不随站点发布)
+website/shop/tools/

@@ -1,0 +1,176 @@
+{
+  "_comment": "30 张生成图 → 页面接入映射。seedream_gen.py 生成后由 apply_images.js 读取本文件自动接线。",
+  "rules": [
+    {
+      "file": "hero-family.jpg",
+      "targets": [
+        { "file": "website/index.html", "mode": "hero-bg", "selector": ".section-primary", "fallback": "保持原渐变" }
+      ]
+    },
+    {
+      "file": "biz-nutrition-consult.jpg",
+      "targets": [
+        { "file": "website/biz-nutrition.html", "mode": "insert-after-hero", "anchor": "公共营养学" },
+        { "file": "website/details/nutrition-cconsult-1v1.html", "mode": "insert-after-hero" }
+      ]
+    },
+    {
+      "file": "biz-nutrition-ingredients.jpg",
+      "targets": [
+        { "file": "website/biz-nutrition.html", "mode": "insert-after-hero" },
+        { "file": "website/details/nutrition-pbazheng-powder.html", "mode": "insert-after-hero" }
+      ]
+    },
+    {
+      "file": "biz-fitness-yoga.jpg",
+      "targets": [
+        { "file": "website/biz-fitness.html", "mode": "insert-after-hero" },
+        { "file": "website/details/fitness-cyoga-21day.html", "mode": "insert-after-hero" }
+      ]
+    },
+    {
+      "file": "biz-fitness-pt.jpg",
+      "targets": [
+        { "file": "website/biz-fitness.html", "mode": "insert-after-hero" },
+        { "file": "website/details/fitness-cpt-1v1.html", "mode": "insert-after-hero" }
+      ]
+    },
+    {
+      "file": "biz-fitness-outdoor.jpg",
+      "targets": [
+        { "file": "website/biz-fitness.html", "mode": "insert-after-hero" },
+        { "file": "website/details/fitness-cfat-loss-28d.html", "mode": "insert-after-hero" }
+      ]
+    },
+    {
+      "file": "biz-gongfa-morning.jpg",
+      "targets": [
+        { "file": "website/biz-gongfa.html", "mode": "insert-after-hero" },
+        { "file": "website/details/gongfa-cbaduanjin-21d.html", "mode": "insert-after-hero" }
+      ]
+    },
+    {
+      "file": "biz-gongfa-teacher.jpg",
+      "targets": [
+        { "file": "website/biz-gongfa.html", "mode": "insert-after-hero" },
+        { "file": "website/details/gongfa-ctaiji-8w.html", "mode": "insert-after-hero" }
+      ]
+    },
+    {
+      "file": "biz-tcm-massage.jpg",
+      "targets": [
+        { "file": "website/biz-tcm.html", "mode": "insert-after-hero" },
+        { "file": "website/details/tcm-cwomen-8w.html", "mode": "insert-after-hero" }
+      ]
+    },
+    {
+      "file": "biz-tcm-moxa.jpg",
+      "targets": [
+        { "file": "website/biz-tcm.html", "mode": "insert-after-hero" },
+        { "file": "website/details/tcm-pmoxibustion-box.html", "mode": "insert-after-hero" }
+      ]
+    },
+    {
+      "file": "biz-tcm-consult.jpg",
+      "targets": [
+        { "file": "website/biz-tcm.html", "mode": "insert-after-hero" },
+        { "file": "website/details/tcm-ctizhi-12w.html", "mode": "insert-after-hero" }
+      ]
+    },
+    {
+      "file": "biz-mind-therapy.jpg",
+      "targets": [
+        { "file": "website/biz-mind.html", "mode": "insert-after-hero" },
+        { "file": "website/details/mind-cpsy-1v1.html", "mode": "insert-after-hero" }
+      ]
+    },
+    {
+      "file": "biz-mind-sleep.jpg",
+      "targets": [
+        { "file": "website/biz-mind.html", "mode": "insert-after-hero" },
+        { "file": "website/details/mind-psleep-tea.html", "mode": "insert-after-hero" }
+      ]
+    },
+    {
+      "file": "biz-mind-meditation.jpg",
+      "targets": [
+        { "file": "website/biz-mind.html", "mode": "insert-after-hero" },
+        { "file": "website/details/mind-cmbsr-8w.html", "mode": "insert-after-hero" }
+      ]
+    },
+    {
+      "file": "biz-checkup-device.jpg",
+      "targets": [
+        { "file": "website/biz-checkup.html", "mode": "insert-after-hero" },
+        { "file": "website/details/checkup-pbody-scale-c.html", "mode": "insert-after-hero" }
+      ]
+    },
+    {
+      "file": "biz-checkup-consult.jpg",
+      "targets": [
+        { "file": "website/biz-checkup.html", "mode": "insert-after-hero" },
+        { "file": "website/details/checkup-cdeep-test.html", "mode": "insert-after-hero" }
+      ]
+    },
+    {
+      "file": "biz-checkup-team.jpg",
+      "targets": [
+        { "file": "website/biz-checkup.html", "mode": "insert-after-hero" },
+        { "file": "website/details/checkup-cchronic-12m.html", "mode": "insert-after-hero" }
+      ]
+    },
+    {
+      "file": "shop-banner.jpg",
+      "targets": [
+        { "file": "website/shop/index.html", "mode": "shop-hero-extra" }
+      ]
+    },
+    {
+      "file": "store-front.jpg",
+      "targets": [
+        { "file": "website/index.html", "mode": "insert-after-hero" },
+        { "file": "website/consult.html", "mode": "insert-after-hero" }
+      ]
+    },
+    {
+      "file": "consult-room.jpg",
+      "targets": [
+        { "file": "website/consult.html", "mode": "insert-after-hero" }
+      ]
+    },
+    {
+      "file": "news-tcm.jpg",
+      "targets": [
+        { "file": "website/news/detail-3-tcm-winter.html", "mode": "insert-after-hero" }
+      ]
+    },
+    {
+      "file": "news-sleep.jpg",
+      "targets": [
+        { "file": "website/news/detail-2-sleep-cbt.html", "mode": "insert-after-hero" }
+      ]
+    },
+    {
+      "file": "news-protein.jpg",
+      "targets": [
+        { "file": "website/news/detail-1-nutrition-protein.html", "mode": "insert-after-hero" }
+      ]
+    },
+    {
+      "file": "brand-team.jpg",
+      "targets": [
+        { "file": "website/index.html", "mode": "insert-after-hero" },
+        { "file": "website/brand.html", "mode": "insert-after-hero" }
+      ]
+    }
+  ],
+  "category_reuse": {
+    "_comment": "details 页按品类复用 6 张品类图(总 60 页)",
+    "cat-nutrition.jpg": { "prefix": "nutrition-", "cat": "公共营养学" },
+    "cat-fitness.jpg": { "prefix": "fitness-", "cat": "运动健康" },
+    "cat-gongfa.jpg": { "prefix": "gongfa-", "cat": "传统功法" },
+    "cat-tcm.jpg": { "prefix": "tcm-", "cat": "中医理疗" },
+    "cat-mind.jpg": { "prefix": "mind-", "cat": "心理+睡眠" },
+    "cat-checkup.jpg": { "prefix": "checkup-", "cat": "检测+慢病" }
+  }
+}

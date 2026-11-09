@@ -20,7 +20,7 @@
   <meta name="twitter:description" content="中产家庭的全周期健康管理伙伴 — 营养·运动·功法·中医·心理·检测">
   <meta name="twitter:image" content="https://huangwei361.github.io/housheng-website/website/og-cover.png">
   <link rel="canonical" href="https://huangwei361.github.io/housheng-website/website/biz-gongfa.html">
-  <link rel="manifest" href="website/manifest.json">
+  <link rel="manifest" href="manifest.json">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -52,7 +52,7 @@
 </nav>
 
 <!-- Hero -->
-<header class="hero" style="background: linear-gradient(135deg, #006d77 0%, #2a9d8f 50%, #83c5be 100%);">
+<header class="hero hero-photo" style="background-image:linear-gradient(135deg,rgba(0,63,70,.90) 0%,rgba(0,109,119,.76) 55%,rgba(42,157,143,.56) 100%),url('assets/generated/biz-gongfa-morning.jpg');background-size:cover;background-position:center 28%;background-repeat:no-repeat;">
   <div class="hero-inner">
     <span class="hero-tag">🧘 业务 ③ · 传统功法</span>
     <h1>千年智慧<br>每天 30 分钟，调身调心</h1>
@@ -91,17 +91,17 @@
 
     <div class="grid-3" style="margin-bottom: 48px;">
       <div class="card" style="padding: 32px;">
-        <div style="font-size: 36px; margin-bottom: 12px;">🌅</div>
+        <img class="feature-photo" src="assets/generated/biz-gongfa-morning.jpg" alt="入门三宝" loading="lazy">
         <h3 style="color: var(--primary); margin-bottom: 12px;">入门三宝</h3>
         <p style="color: var(--gray); font-size: 14px; line-height: 1.7;">八段锦、24 式简化太极、五禽戏。0 基础可学，节奏舒缓，调理气血。</p>
       </div>
       <div class="card" style="padding: 32px;">
-        <div style="font-size: 36px; margin-bottom: 12px;">☯️</div>
+        <img class="feature-photo" src="assets/generated/biz-gongfa-baduanjin.jpg" alt="进阶功法" loading="lazy">
         <h3 style="color: var(--primary); margin-bottom: 12px;">进阶功法</h3>
         <p style="color: var(--gray); font-size: 14px; line-height: 1.7;">金刚功、易筋经、42 式太极、陈氏太极。深入经络脏腑调理。</p>
       </div>
       <div class="card" style="padding: 32px;">
-        <div style="font-size: 36px; margin-bottom: 12px;">🧘</div>
+        <img class="feature-photo" src="assets/generated/biz-gongfa-meditation.jpg" alt="静坐冥想" loading="lazy">
         <h3 style="color: var(--primary); margin-bottom: 12px;">静坐冥想</h3>
         <p style="color: var(--gray); font-size: 14px; line-height: 1.7;">正念冥想、庄子坐忘、内观禅修。调心安神、改善睡眠。</p>
       </div>
@@ -134,7 +134,7 @@
       <h3 style="font-size: 22px; color: var(--primary); margin-bottom: 24px;">👘 练功服装</h3>
       <div class="grid-3">
         <div class="card">
-          <div class="card-image">🥋</div>
+          <div class="card-image"><img src="assets/generated/p-taiji-uniform.jpg" alt="厚生 · 棉麻练功服" loading="lazy"></div>
           <div class="card-body">
             <div class="card-tags"><span class="tag tag-accent">自有品牌</span></div>
             <div class="card-title">厚生 · 棉麻练功服</div>
@@ -149,7 +149,7 @@
           </div>
         </div>
         <div class="card">
-          <div class="card-image cool">👟</div>
+          <div class="card-image cool"><img src="assets/generated/p-taiji-shoes.jpg" alt="太极鞋 · 软底牛筋" loading="lazy"></div>
           <div class="card-body">
             <div class="card-tags"><span class="tag tag-accent">严选</span></div>
             <div class="card-title">太极鞋 · 软底牛筋</div>
@@ -164,7 +164,7 @@
           </div>
         </div>
         <div class="card">
-          <div class="card-image warm">🧦</div>
+          <div class="card-image warm"><img src="assets/generated/p-taiji-socks.jpg" alt="太极袜 · 竹纤维" loading="lazy"></div>
           <div class="card-body">
             <div class="card-tags"><span class="tag">严选</span></div>
             <div class="card-title">太极袜 · 竹纤维</div>
@@ -185,7 +185,7 @@
       <h3 style="font-size: 22px; color: var(--primary); margin-bottom: 24px;">📿 静坐与冥想</h3>
       <div class="grid-2" style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px;">
         <div class="card">
-          <div class="card-image green">🧘</div>
+          <div class="card-image green"><img src="assets/generated/p-meditation-cushion.jpg" alt="禅修坐垫 · 荞麦壳填充" loading="lazy"></div>
           <div class="card-body">
             <div class="card-tags"><span class="tag tag-accent">自有品牌</span></div>
             <div class="card-title">禅修坐垫 · 荞麦壳填充</div>
@@ -200,7 +200,7 @@
           </div>
         </div>
         <div class="card">
-          <div class="card-image dark">📚</div>
+          <div class="card-image dark"><img src="assets/generated/p-taiji-book.jpg" alt="《八段锦》《太极》精装书" loading="lazy"></div>
           <div class="card-body">
             <div class="card-tags"><span class="tag tag-accent">严选</span></div>
             <div class="card-title">《八段锦》《太极》精装书</div>
@@ -233,10 +233,7 @@
       <!-- 课程 1：八段锦 21 天 -->
       <div class="card" style="padding: 32px; border-left: 6px solid var(--primary);">
         <div style="display: flex; flex-wrap: wrap; align-items: start; gap: 24px;">
-          <div style="flex: 0 0 200px; text-align: center; background: linear-gradient(135deg, var(--primary), var(--secondary)); color: white; padding: 32px 16px; border-radius: 12px;">
-            <div style="font-size: 48px; margin-bottom: 8px;">🌅</div>
-            <div style="font-size: 14px; opacity: 0.9;">21 天训练营</div>
-          </div>
+          <div class="photo-tile"><img src="assets/generated/biz-gongfa-baduanjin.jpg" alt="21 天训练营" loading="lazy"><span>21 天训练营</span></div>
           <div style="flex: 1; min-width: 320px;">
             <div class="card-tags"><span class="tag tag-accent">爆款</span><span class="tag">0 基础</span><span class="tag">早晚带练</span></div>
             <h3 style="color: var(--primary); font-size: 24px; margin: 8px 0 12px 0;">八段锦 · 21 天入门训练营</h3>
@@ -288,10 +285,7 @@
       <!-- 课程 2：太极 8 周小班 -->
       <div class="card" style="padding: 32px; border-left: 6px solid var(--secondary);">
         <div style="display: flex; flex-wrap: wrap; align-items: start; gap: 24px;">
-          <div style="flex: 0 0 200px; text-align: center; background: linear-gradient(135deg, var(--secondary), #5fa89f); color: white; padding: 32px 16px; border-radius: 12px;">
-            <div style="font-size: 48px; margin-bottom: 8px;">☯️</div>
-            <div style="font-size: 14px; opacity: 0.9;">8 周小班</div>
-          </div>
+          <div class="photo-tile"><img src="assets/generated/biz-gongfa-teacher.jpg" alt="8 周小班" loading="lazy"><span>8 周小班</span></div>
           <div style="flex: 1; min-width: 320px;">
             <div class="card-tags"><span class="tag tag-accent">推荐</span><span class="tag">教练 1v8</span><span class="tag">线下</span></div>
             <h3 style="color: var(--primary); font-size: 24px; margin: 8px 0 12px 0;">24 式简化太极拳 · 8 周小班课</h3>
@@ -343,10 +337,7 @@
       <!-- 课程 3：金刚功 30 天 -->
       <div class="card" style="padding: 32px; border-left: 6px solid var(--accent);">
         <div style="display: flex; flex-wrap: wrap; align-items: start; gap: 24px;">
-          <div style="flex: 0 0 200px; text-align: center; background: linear-gradient(135deg, var(--accent), #c9816a); color: white; padding: 32px 16px; border-radius: 12px;">
-            <div style="font-size: 48px; margin-bottom: 8px;">🌄</div>
-            <div style="font-size: 14px; opacity: 0.9;">30 天深度</div>
-          </div>
+          <div class="photo-tile"><img src="assets/generated/biz-gongfa-morning.jpg" alt="30 天深度" loading="lazy"><span>30 天深度</span></div>
           <div style="flex: 1; min-width: 320px;">
             <div class="card-tags"><span class="tag tag-accent">进阶</span><span class="tag">道家功法</span><span class="tag">每日清晨</span></div>
             <h3 style="color: var(--primary); font-size: 24px; margin: 8px 0 12px 0;">金刚功 · 30 天深度练习</h3>
@@ -398,10 +389,7 @@
       <!-- 课程 4：冥想 14 天 -->
       <div class="card" style="padding: 32px; border-left: 6px solid #4a4a4a;">
         <div style="display: flex; flex-wrap: wrap; align-items: start; gap: 24px;">
-          <div style="flex: 0 0 200px; text-align: center; background: linear-gradient(135deg, #4a4a4a, #2d2d2d); color: white; padding: 32px 16px; border-radius: 12px;">
-            <div style="font-size: 48px; margin-bottom: 8px;">🧘</div>
-            <div style="font-size: 14px; opacity: 0.9;">14 天入门</div>
-          </div>
+          <div class="photo-tile"><img src="assets/generated/biz-gongfa-meditation.jpg" alt="14 天入门" loading="lazy"><span>14 天入门</span></div>
           <div style="flex: 1; min-width: 320px;">
             <div class="card-tags"><span class="tag tag-accent">推荐</span><span class="tag">失眠友好</span><span class="tag">1v1 引导</span></div>
             <h3 style="color: var(--primary); font-size: 24px; margin: 8px 0 12px 0;">正念冥想 · 14 天入门</h3>

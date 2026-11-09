@@ -19,7 +19,7 @@
   <meta name="twitter:description" content="中产家庭的全周期健康管理伙伴 — 营养·运动·功法·中医·心理·检测">
   <meta name="twitter:image" content="https://huangwei361.github.io/housheng-website/website/og-cover.png">
   <link rel="canonical" href="https://huangwei361.github.io/housheng-website/website/shop/user.html">
-  <link rel="manifest" href="website/shop/manifest.json">
+  <link rel="manifest" href="../manifest.json">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="css/style.css">
 <style>
@@ -264,7 +264,7 @@ function renderOrders(){
   const list = getOrders().filter(o => currentOrderFilter==="all" || o.status===currentOrderFilter);
   const box = $("#ordersList");
   if(list.length===0){
-    box.innerHTML = `<div class="empty-state"><div class="icon">📦</div><div class="text">暂无${currentOrderFilter==="all"?'':getStatusLabel(currentOrderFilter)}订单</div><a class="btn btn-primary" href="product.html">去逛逛</a></div>`;
+    box.innerHTML = `<div class="empty-state"><img class="empty-photo" src="../assets/generated/empty-order.jpg" alt="暂无订单" loading="lazy"><div class="text">暂无${currentOrderFilter==="all"?'':getStatusLabel(currentOrderFilter)}订单</div><a class="btn btn-primary" href="product.html">去逛逛</a></div>`;
     return;
   }
   const statusMap = {pending:"pending",shipped:"shipped",completed:"completed",aftersales:"aftersales"};

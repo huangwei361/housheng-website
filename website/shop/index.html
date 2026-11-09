@@ -20,7 +20,7 @@
   <meta name="twitter:description" content="中产家庭的全周期健康管理伙伴 — 营养·运动·功法·中医·心理·检测">
   <meta name="twitter:image" content="https://huangwei361.github.io/housheng-website/website/og-cover.png">
   <link rel="canonical" href="https://huangwei361.github.io/housheng-website/website/shop/index.html">
-  <link rel="manifest" href="website/shop/manifest.json">
+  <link rel="manifest" href="../manifest.json">
 <link rel="stylesheet" href="css/style.css"/>
 </head>
 <body>
@@ -28,11 +28,11 @@
 
 <!-- 横幅广告位 3 张轮播 -->
 <section style="background:linear-gradient(135deg,#e6f3f1,#c8e6e0);padding:30px 0">
-  <div class="container" style="display:grid;grid-template-columns:1.6fr 1fr;gap:20px">
-    <div id="heroBanners" style="position:relative;border-radius:14px;overflow:hidden;height:380px;box-shadow:0 8px 24px rgba(0,0,0,0.08)"></div>
+  <div class="container banner-grid">
+    <div id="heroBanners" style="position:relative;border-radius:14px;overflow:hidden;min-height:400px;box-shadow:0 8px 24px rgba(0,0,0,0.08)"></div>
     <div style="display:flex;flex-direction:column;gap:14px">
       <div style="background:linear-gradient(135deg,#e29578,#c0392b);color:#fff;padding:18px;border-radius:10px;flex:1;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden;min-height:150px">
-        <div style="position:absolute;right:-10px;top:-10px;width:150px;height:150px;background-image:url('assets/products/yixian-inulin.jpg');background-size:cover;background-position:center 25%;border-radius:50%;opacity:0.42;transform:rotate(-8deg)"></div>
+        <div style="position:absolute;right:-10px;top:-10px;width:150px;height:150px;background-image:url('assets/products/full-yixian-inulin.jpg');background-size:168%;background-position:50% 58%;border-radius:50%;opacity:0.42;transform:rotate(-8deg)"></div>
         <div style="position:relative;z-index:1">
           <div style="font-size:13px;opacity:0.9">新人首单</div>
           <div style="font-size:26px;font-weight:800;margin:6px 0">¥50 无门槛券</div>
@@ -41,7 +41,7 @@
         <button class="btn" style="background:#fff;color:var(--red);align-self:flex-start;position:relative;z-index:1" onclick="HS.Modal.open('loginModal')">立即领取 →</button>
       </div>
       <div style="background:linear-gradient(135deg,#006d77,#2a9d8f);color:#fff;padding:18px;border-radius:10px;flex:1;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden;min-height:150px">
-        <div style="position:absolute;right:-10px;bottom:-14px;width:150px;height:150px;background-image:url('assets/products/synutra-protein-red.jpg');background-size:cover;background-position:center 25%;border-radius:50%;opacity:0.42;transform:rotate(8deg)"></div>
+        <div style="position:absolute;right:-10px;bottom:-14px;width:150px;height:150px;background-image:url('assets/products/full-synutra-protein-red.jpg');background-size:178%;background-position:57% 52%;border-radius:50%;opacity:0.42;transform:rotate(8deg)"></div>
         <div style="position:relative;z-index:1">
           <div style="font-size:13px;opacity:0.9">营养师 1v1</div>
           <div style="font-size:22px;font-weight:800;margin:6px 0">免费咨询 1 次</div>
@@ -73,7 +73,7 @@
   <!-- 服务双入口:完整介绍 + 管理后台 -->
   <div style="display:grid;grid-template-columns:2fr 1fr;gap:14px;margin-top:20px">
     <a href="service.html" style="display:flex;align-items:center;gap:18px;padding:22px 26px;background:linear-gradient(135deg,#006d77,#2a9d8f);color:#fff;border-radius:12px;text-decoration:none;transition:transform 0.2s,box-shadow 0.2s" onmouseover="this.style.transform='translateY(-2px)';this.style.boxShadow='0 8px 20px rgba(0,109,119,0.25)'" onmouseout="this.style.transform='';this.style.boxShadow=''">
-      <div style="font-size:40px">🩺</div>
+      <img class="entry-photo" src="../assets/generated/store-front.jpg" alt="六大服务完整介绍" loading="lazy">
       <div style="flex:1">
         <div style="font-size:18px;font-weight:700;margin-bottom:4px">六大服务完整介绍</div>
         <div style="font-size:13px;opacity:0.9">营养学 · 运动 · 功法 · 理疗 · 心理 · 检测 · 每个服务的理念、范围、流程、价位一目了然</div>
@@ -117,10 +117,10 @@
   <h2 style="color:var(--primary);margin-bottom:8px">厚生 · 我们的承诺</h2>
   <p style="color:var(--gray);margin-bottom:24px">不卖焦虑 · 不卖承诺 · 不催单 · 用专业 + 真诚陪你走稳每一步</p>
   <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:20px">
-    <div><div style="font-size:36px">🔬</div><h4 style="margin:8px 0">注册营养师选品</h4><p style="font-size:12px;color:var(--gray)">每款经成分、剂量、资质审核</p></div>
-    <div><div style="font-size:36px">🛡️</div><h4 style="margin:8px 0">蓝帽子保健食品</h4><p style="font-size:12px;color:var(--gray)">国食健字 · 国家审批</p></div>
-    <div><div style="font-size:36px">📦</div><h4 style="margin:8px 0">48h 顺丰到家</h4><p style="font-size:12px;color:var(--gray)">7 天无理由退换</p></div>
-    <div><div style="font-size:36px">💬</div><h4 style="margin:8px 0">专业客服 7×24</h4><p style="font-size:12px;color:var(--gray)">营养师在线答疑</p></div>
+    <div><img class="round-photo" src="../assets/generated/biz-nutrition-consult.jpg" alt="注册营养师选品" loading="lazy"><h4 style="margin:8px 0">注册营养师选品</h4><p style="font-size:12px;color:var(--gray)">每款经成分、剂量、资质审核</p></div>
+    <div><img class="round-photo" src="../assets/generated/biz-nutrition-ingredients.jpg" alt="蓝帽子保健食品" loading="lazy"><h4 style="margin:8px 0">蓝帽子保健食品</h4><p style="font-size:12px;color:var(--gray)">国食健字 · 国家审批</p></div>
+    <div><img class="round-photo" src="../assets/generated/empty-order.jpg" alt="48h 顺丰到家" loading="lazy"><h4 style="margin:8px 0">48h 顺丰到家</h4><p style="font-size:12px;color:var(--gray)">7 天无理由退换</p></div>
+    <div><img class="round-photo" src="../assets/generated/biz-nutrition-family.jpg" alt="专业客服 7×24" loading="lazy"><h4 style="margin:8px 0">专业客服 7×24</h4><p style="font-size:12px;color:var(--gray)">营养师在线答疑</p></div>
   </div>
 </section>
 
@@ -131,26 +131,26 @@
 <script>
 // 横幅轮播(商城版 · 左文右图,真实商品实拍)
 const banners = [
-  {title:"厚生 HOUSHENG · 营养商城", sub:"精选基础营养 · 慢病养护 · 肠胃健康 · 运动营养 · 全场满 199 减 30", cta:"立即选购", link:"product.html", bg:"linear-gradient(135deg,#006d77,#2a9d8f)", img:"assets/products/synutra-protein-red.jpg", imgPos:"center 22%"},
-  {title:"骨骼健康专场 · D3K2 买 3 送 3", sub:"爱奇氏地衣 D3&K2 · 钙咀嚼片 · 中老年钙滴剂 · 满 299 减 50", cta:"查看活动", link:"product.html?cat=基础营养", bg:"linear-gradient(135deg,#1a5d52,#006d77)", img:"assets/products/aalkidz-d3k2.jpg", imgPos:"center 30%"},
-  {title:"肠道代谢专场 · 菊粉益生元", sub:"荷兰进口 95% 菊粉 · 1+5 复配益生元 · 新人首单立减 20", cta:"领取福利", link:"product.html?cat=肠胃健康", bg:"linear-gradient(135deg,#c0392b,#e29578)", img:"assets/products/yixian-inulin.jpg", imgPos:"center 28%"},
+  {title:"厚生 HOUSHENG · 营养商城", sub:"精选基础营养 · 慢病养护 · 肠胃健康 · 全场满 199 减 30", cta:"立即选购", link:"product.html", bg:"linear-gradient(135deg,#006d77,#2a9d8f)", img:"assets/products/full-synutra-protein-red.jpg", shotBg:"#2a9d8f"},
+  {title:"骨骼健康专场 · D3K2 买 3 送 3", sub:"爱奇氏地衣 D3&K2 · 钙咀嚼片 · 满 299 减 50", cta:"查看活动", link:"product.html?cat=基础营养", bg:"linear-gradient(135deg,#1a5d52,#006d77)", img:"assets/products/full-aalkidz-d3k2.jpg", shotBg:"#006d77"},
+  {title:"肠道代谢专场 · 菊粉益生元", sub:"荷兰进口 95% 菊粉 · 1+5 复配益生元 · 新人立减 20", cta:"领取福利", link:"product.html?cat=肠胃健康", bg:"linear-gradient(135deg,#c0392b,#e29578)", img:"assets/products/full-yixian-inulin.jpg", shotBg:"#e29578"},
 ];
 let cur = 0;
 const hero = document.getElementById("heroBanners");
 function renderBanner(i){
   const b = banners[i];
   hero.innerHTML = `
-    <div onclick="location.href='${b.link}'" style="position:absolute;inset:0;color:#fff;cursor:pointer;display:flex;transition:opacity 0.4s">
-      <div style="flex:1;min-width:0;background:${b.bg};padding:44px 36px;display:flex;flex-direction:column;justify-content:center">
-        <div style="font-size:13px;opacity:0.85;letter-spacing:2px">HOUSHENG · WELLNESS</div>
-        <h2 style="font-size:30px;margin:12px 0 14px;line-height:1.25">${b.title}</h2>
-        <p style="font-size:15px;opacity:0.92;margin-bottom:24px;line-height:1.7">${b.sub}</p>
+    <div onclick="location.href='${b.link}'" class="banner-row" style="color:#fff;cursor:pointer">
+      <div class="banner-copy" style="background:${b.bg}">
+        <div class="eyebrow">HOUSHENG · WELLNESS</div>
+        <h2>${b.title}</h2>
+        <p>${b.sub}</p>
         <button class="btn" style="background:#fff;color:var(--primary);align-self:flex-start;padding:12px 28px;font-size:15px">${b.cta} →</button>
       </div>
-      <div style="width:42%;flex-shrink:0;background-image:url('${b.img}');background-size:cover;background-position:${b.imgPos};background-repeat:no-repeat"></div>
+      <div class="banner-shot" style="background-image:url('${b.img}');background-color:${b.shotBg};background-size:contain;background-position:center;background-repeat:no-repeat"></div>
     </div>
     <div style="position:absolute;bottom:16px;left:50%;transform:translateX(-50%);display:flex;gap:8px;z-index:2">
-      ${banners.map((_,j) => `<span style="width:8px;height:8px;border-radius:50%;background:${j===i?'#fff':'rgba(255,255,255,0.5)'};cursor:pointer" onclick="HS.goBanner(${j})"></span>`).join("")}
+      ${banners.map((_,j) => `<span style="width:8px;height:8px;border-radius:50%;background:${j===i?'#fff':'rgba(255,255,255,.5)'};cursor:pointer" onclick="HS.goBanner(${j})"></span>`).join("")}
     </div>
   `;
 }
@@ -171,8 +171,8 @@ function tick(){
 }
 setInterval(tick, 1000); tick();
 
-// 限时秒杀（4 个）
-const flashIds = ["bcomplex","probiotic","sleeptime","protein"];
+// 限时秒杀（优先真实实拍商品）
+const flashIds = ["synutra-protein-red","aalkidz-d3k2","yixian-inulin","yuewo-oat"];
 document.getElementById("flashGrid").innerHTML = flashIds.map(id => {
   const p = HS.products.find(x => x.id===id);
   if(!p) return "";
@@ -210,16 +210,16 @@ document.getElementById("flashGrid").innerHTML = flashIds.map(id => {
 
 // 六大健康服务方向
 const services = [
-  {id:"nutrition", name:"公共营养学", desc:"1v1 营养师 · 基础/慢病营养", icon:"🥗", color:"#006d77", link:"service.html#nutrition"},
-  {id:"exercise",  name:"运动健康",   desc:"有氧 + 无氧 · 运动营养方案",   icon:"🏃", color:"#e29578", link:"service.html#exercise"},
-  {id:"gongfa",    name:"传统功法",   desc:"八段锦 · 太极 · 五禽戏",       icon:"🌿", color:"#2d6a4f", link:"service.html#gongfa"},
-  {id:"tcm",       name:"中医理疗",   desc:"推拿 · 艾灸 · 拔罐(调理养护)", icon:"💆", color:"#9d4edd", link:"service.html#tcm"},
-  {id:"psy",       name:"心理咨询+睡眠", desc:"心理咨询师 · 助眠方案",     icon:"💭", color:"#5a7d9a", link:"service.html#psy"},
-  {id:"check",     name:"健康检测+慢病", desc:"体检报告解读 · 慢病养护",   icon:"🩺", color:"#c0392b", link:"service.html#check"},
+  {id:"nutrition", name:"公共营养学", desc:"1v1 营养师 · 基础/慢病营养", icon:"🥗",img:"cat-nutrition", color:"#006d77", link:"service.html#nutrition"},
+  {id:"exercise",  name:"运动健康",   desc:"有氧 + 无氧 · 运动营养方案",   icon:"🏃",img:"cat-fitness", color:"#e29578", link:"service.html#exercise"},
+  {id:"gongfa",    name:"传统功法",   desc:"八段锦 · 太极 · 五禽戏",       icon:"🌿",img:"cat-gongfa", color:"#2d6a4f", link:"service.html#gongfa"},
+  {id:"tcm",       name:"中医理疗",   desc:"推拿 · 艾灸 · 拔罐(调理养护)", icon:"💆",img:"cat-tcm", color:"#9d4edd", link:"service.html#tcm"},
+  {id:"psy",       name:"心理咨询+睡眠", desc:"心理咨询师 · 助眠方案",     icon:"💭",img:"cat-mind", color:"#5a7d9a", link:"service.html#psy"},
+  {id:"check",     name:"健康检测+慢病", desc:"体检报告解读 · 慢病养护",   icon:"🩺",img:"cat-checkup", color:"#c0392b", link:"service.html#check"},
 ];
 document.getElementById("categoryGrid").innerHTML = services.map(s => `
   <a href="${s.link}" style="background:#fff;border-radius:12px;padding:28px 20px;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,0.05);transition:all 0.2s;border:1px solid var(--border)" onmouseover="this.style.transform='translateY(-4px)';this.style.boxShadow='0 8px 20px rgba(0,109,119,0.15)';this.style.borderColor='${s.color}'" onmouseout="this.style.transform='';this.style.boxShadow='';this.style.borderColor='var(--border)'">
-    <div style="font-size:46px">${s.icon}</div>
+    <img src="../assets/generated/${s.img}.jpg" alt="${s.name}" class="cat-photo" loading="lazy">
     <div style="font-size:17px;font-weight:700;margin-top:10px;color:var(--dark)">${s.name}</div>
     <div style="font-size:12px;color:var(--gray);margin-top:6px;line-height:1.5">${s.desc}</div>
     <div style="margin-top:12px;font-size:11px;color:${s.color};font-weight:600">了解详情 →</div>

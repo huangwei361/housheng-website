@@ -1,0 +1,27 @@
+feat(site): 全站真实摄影图接线 + 真实商品优先 + 修复 banner 截断与 SW 缓存
+
+图片资产
+- 接入火山方舟 Seedream 5.0 Pro,生成 124 张真实摄影感配图(统一"真实纪实摄影"风格,禁插画/3D/文字水印)
+- 裁出 9 张干净真实商品图(clean-*.jpg),从供应商详情页海报去除文案/角标/关闭按钮
+- 后处理统一转 progressive JPEG q82,最宽 1600px
+
+真实商品优先
+- 商城 24 个 SKU 重排:12 个真实授权实拍在前,12 个生成图在后
+- 商城首页限时秒杀改为真实商品
+- 内容站首页 13 张卡图:能上真实商品的位置一律用真实实拍
+
+占位图替换
+- 7 个页面 46 张 card-image 卡片大图 → 按出现顺序映射,避免同 emoji 歧义
+- 6 个业务页 18 处特性图标 → 卡片顶部 150px 照片
+- 内容站 7 处圆形图标、商城 4 处承诺图标、6 处服务图标、4 处空状态 → 真实照片
+- 商城首页六大分类栅格 → 6 张品类实拍图
+
+修复
+- 商城首页 banner 轮播文字截断:容器改 min-height+height:auto,文案提为 .banner-copy 独立层
+- 移动端回归:#heroBanners 固定 280px 会重新截断,改 height:auto+min-height
+- Service Worker 图片由 cache-first 改 stale-while-revalidate,缓存版本升 v2
+- 60 个详情页样式表路径 ../style.css、85 处 manifest 路径修正
+- 合规:失眠页"国际公认治疗失眠首选"等疗效宣称改为"非药物干预首选"
+
+清理
+- 移除会被发布到 GitHub Pages 的开发残留(website/shop/tools/ 测试脚本与日志)

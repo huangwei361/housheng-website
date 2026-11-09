@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>厚生 × 保险 — 结合路径与合规边界</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Outfit:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f7f5f0; --card:#fff; --line:#e9e3d6; --line-soft:#f1ece2;
+  --ink:#14171e; --body:#3a4256; --muted:#7c7a72;
+  --primary:#006d77; --primary-soft:rgba(0,109,119,.08); --primary-line:rgba(0,109,119,.22);
+  --accent:#c97b3f; --accent-soft:rgba(201,123,63,.10);
+  --danger:#b03a2e; --danger-soft:rgba(176,58,46,.08);
+  --ok:#2f6f5e; --ok-soft:rgba(47,111,94,.09);
+  --warn:#a9761c; --warn-soft:rgba(169,118,28,.10);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg); color:var(--body);
+  font-family:'Outfit','PingFang SC','Microsoft YaHei','Hiragino Sans GB',sans-serif;
+  font-size:14.5px; line-height:1.65; -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:1000px;margin:0 auto;padding:0 24px}
+.mono{font-family:'JetBrains Mono',monospace}
+
+/* ---------- header ---------- */
+header{padding:56px 0 40px;border-bottom:1px solid var(--line)}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--primary);font-weight:600;margin-bottom:20px;
+}
+.eyebrow .dot{width:6px;height:6px;border-radius:50%;background:var(--primary)}
+h1{
+  font-family:'DM Serif Display','Songti SC',serif;
+  font-size:34px;line-height:1.25;font-weight:400;color:var(--ink);
+  letter-spacing:-.005em;margin-bottom:16px;
+}
+h1 em{font-style:normal;color:var(--primary)}
+.lede{font-size:15.5px;max-width:70ch;color:var(--body)}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.chip{
+  font-size:11.5px;padding:4px 11px;border-radius:999px;
+  background:#fff;border:1px solid var(--line);color:var(--muted);
+}
+.chip.hot{background:var(--primary-soft);border-color:var(--primary-line);color:var(--primary);font-weight:600}
+
+/* ---------- sections ---------- */
+section{padding:46px 0;border-bottom:1px solid var(--line)}
+section:last-of-type{border-bottom:none}
+.sec-head{display:flex;align-items:baseline;gap:12px;margin-bottom:8px}
+.sec-head svg{width:19px;height:19px;color:var(--primary);flex:none;transform:translateY(2px)}
+h2{
+  font-family:'DM Serif Display','Songti SC',serif;
+  font-size:23px;font-weight:400;color:var(--ink);letter-spacing:-.003em;
+}
+.sec-sub{font-size:13.5px;color:var(--muted);margin-bottom:26px;max-width:74ch}
+
+/* ---------- conclusion band ---------- */
+.band{
+  background:var(--primary);color:#fff;border-radius:16px;padding:26px 28px;
+  box-shadow:0 4px 16px -2px rgba(0,109,119,.18);
+}
+.band .k{
+  font-size:11px;letter-spacing:.16em;text-transform:uppercase;
+  opacity:.72;margin-bottom:10px;font-weight:600;
+}
+.band p{font-size:16.5px;line-height:1.6;color:#fff}
+.band p strong{font-weight:600;background:rgba(255,255,255,.16);padding:1px 6px;border-radius:5px}
+
+/* ---------- reasons ---------- */
+.reasons{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}
+.reason{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 18px 16px;
+  box-shadow:0 2px 8px rgba(0,0,0,.035);transition:transform .2s,box-shadow .2s}
+.reason:hover{transform:translateY(-2px);box-shadow:0 8px 20px -6px rgba(0,0,0,.09)}
+.reason .n{
+  font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--accent);
+  border:1px solid var(--accent-soft);background:var(--accent-soft);
+  padding:2px 8px;border-radius:6px;display:inline-block;margin-bottom:11px;
+}
+.reason h3{font-size:15px;font-weight:600;color:var(--ink);margin-bottom:7px}
+.reason p{font-size:13px;line-height:1.62;color:var(--body)}
+
+/* ---------- table ---------- */
+.tbl-wrap{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;
+  box-shadow:0 2px 8px rgba(0,0,0,.035)}
+table{width:100%;border-collapse:collapse;font-size:13px}
+thead th{
+  text-align:left;padding:12px 16px;background:var(--line-soft);
+  font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600;
+  border-bottom:1px solid var(--line);
+}
+tbody td{padding:13px 16px;border-bottom:1px solid var(--line-soft);vertical-align:top}
+tbody tr:last-child td{border-bottom:none}
+tbody td:first-child{font-weight:600;color:var(--ink);min-width:130px}
+.state{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:600;white-space:nowrap}
+.state i{width:7px;height:7px;border-radius:50%;display:inline-block;flex:none}
+.state.ok{color:var(--ok)} .state.ok i{background:var(--ok)}
+.state.cond{color:var(--warn)} .state.cond i{background:var(--warn)}
+.state.no{color:var(--danger)} .state.no i{background:var(--danger)}
+td .req{display:block;color:var(--muted);font-size:12px;margin-top:3px}
+
+/* ---------- lanes ---------- */
+.lanes{display:flex;flex-direction:column;gap:12px}
+.lane{
+  display:grid;grid-template-columns:158px 26px 176px 26px 118px 1fr;
+  align-items:center;gap:0;
+  background:var(--card);border:1px solid var(--line);border-radius:13px;padding:14px 18px;
+  box-shadow:0 2px 8px rgba(0,0,0,.03);
+}
+.lane .cell{font-size:12.5px;line-height:1.5}
+.lane .cell b{display:block;color:var(--ink);font-weight:600;font-size:13px;margin-bottom:2px}
+.lane .cell span{color:var(--muted)}
+.lane .arrow{display:flex;align-items:center;justify-content:center;color:var(--primary-line)}
+.lane .arrow svg{width:20px;height:20px}
+.lane .cell.money b{color:var(--accent)}
+.lane .cell.role b{color:var(--primary)}
+
+/* ---------- svg figure ---------- */
+.figure{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px 20px 14px;
+  box-shadow:0 2px 8px rgba(0,0,0,.035)}
+.figure svg{width:100%;height:auto;display:block}
+.figcap{font-size:12.5px;color:var(--muted);text-align:center;margin-top:10px;padding-bottom:4px}
+
+/* ---------- bench ---------- */
+.bench{display:grid;grid-template-columns:132px 1fr 46px;gap:12px;align-items:center;padding:5px 0}
+.bench-label{font-size:12.5px;color:var(--body)}
+.bench-track{height:14px;background:var(--line-soft);border-radius:6px;overflow:hidden}
+.bench-fill{height:100%;border-radius:6px;background:var(--primary)}
+.bench-val{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--ink);text-align:right}
+.scoregrid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.scorecard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 18px 14px}
+.scorecard h3{font-size:14.5px;color:var(--ink);font-weight:600;margin-bottom:3px}
+.scorecard .tagline{font-size:12px;color:var(--muted);margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid var(--line-soft)}
+
+/* ---------- mapping ---------- */
+.map{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.035)}
+.map-row{display:grid;grid-template-columns:1fr 34px 1fr;align-items:center;gap:0;border-bottom:1px solid var(--line-soft)}
+.map-row:last-child{border-bottom:none}
+.map-row .side{padding:13px 18px}
+.map-row .side.a{background:var(--line-soft)}
+.map-row .side b{display:block;font-size:13px;color:var(--ink);font-weight:600}
+.map-row .side span{font-size:12px;color:var(--muted)}
+.map-row .mid{display:flex;align-items:center;justify-content:center;color:var(--primary-line)}
+.map-row .mid svg{width:18px;height:18px}
+.map-head{display:grid;grid-template-columns:1fr 34px 1fr;background:var(--primary);color:#fff}
+.map-head div{padding:9px 18px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:600}
+.map-head div:nth-child(2){display:flex;align-items:center;justify-content:center}
+
+/* ---------- timeline ---------- */
+.timeline{list-style:none;padding:0;margin:0;position:relative}
+.timeline::before{content:"";position:absolute;left:8px;top:8px;bottom:8px;width:2px;background:var(--primary);opacity:.3}
+.timeline li{position:relative;padding:0 0 26px 32px}
+.timeline li:last-child{padding-bottom:0}
+.timeline li::before{content:"";position:absolute;left:2px;top:5px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:2px solid var(--primary)}
+.timeline .ph{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--accent);letter-spacing:.08em}
+.timeline strong{display:block;font-size:14.5px;color:var(--ink);font-weight:600;margin:2px 0 5px}
+.timeline p{font-size:13.2px;color:var(--body);max-width:72ch}
+.timeline ul{margin:8px 0 0;padding-left:18px}
+.timeline li li{list-style:disc;padding:0 0 3px 0;font-size:12.8px;color:var(--body)}
+.timeline li li::before{display:none}
+
+/* ---------- notes ---------- */
+.note{
+  background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;
+  font-size:13px;color:var(--body);line-height:1.65;box-shadow:0 2px 8px rgba(0,0,0,.035);
+}
+.note.warn{background:var(--danger-soft);border-color:rgba(176,58,46,.22)}
+.note.warn strong{color:var(--danger)}
+.note strong{color:var(--ink)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+
+/* ---------- sources ---------- */
+.src{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.src li{font-size:12.8px;line-height:1.6;padding-left:16px;position:relative;color:var(--body)}
+.src li::before{content:"";position:absolute;left:0;top:9px;width:5px;height:5px;border-radius:50%;background:var(--primary-line)}
+.src a{color:var(--primary);text-decoration:none;border-bottom:1px solid var(--primary-line)}
+.src a:hover{border-bottom-color:var(--primary)}
+
+footer{padding:34px 0 60px;color:var(--muted);font-size:12px}
+footer .mono{font-size:11px}
+
+@media (max-width:820px){
+  h1{font-size:26px}
+  h2{font-size:20px}
+  .reasons,.scoregrid,.grid2{grid-template-columns:1fr}
+  .lane{grid-template-columns:1fr;gap:10px;padding:16px 18px}
+  .lane .arrow{justify-content:flex-start;transform:rotate(90deg);height:20px}
+  .map-row{grid-template-columns:1fr;gap:8px;padding:4px 0}
+  .map-row .mid{display:none}
+  .map-head{display:none}
+  .map-row .side{padding:8px 18px}
+  .map-row .side.a{background:transparent;padding-bottom:0}
+  .tbl-wrap{overflow-x:auto}
+  table{min-width:620px}
+}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+<header>
+  <div class="eyebrow"><span class="dot"></span>厚生 HOUSHENG · 战略方案</div>
+  <h1>大健康与保险，<em>该在哪一层结合</em></h1>
+  <p class="lede">
+    结论先行：把「卖保险」当成第七个业务板块是错的。保险与健康管理的真正结合点，在<strong>赔付率</strong>——
+    保险公司缺的不是销售员，是能持续降低发病与住院频率的健康服务履约方。本方案按你的合规身份约束，
+    给出三条可执行路径、一道不可越过的合规闸门，以及武汉本地可以直接对接的现成抓手。
+  </p>
+  <div class="meta">
+    <span class="chip hot">适用身份：央企在职</span>
+    <span class="chip">法规口径：2026-11</span>
+    <span class="chip">《金融产品网络营销管理办法》已生效 2026-09-30</span>
+    <span class="chip">本地抓手：武汉「福汉康」</span>
+  </div>
+</header>
+
+<!-- 1 -->
+<section>
+  <div class="sec-head">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></svg>
+    <h2>为什么是赔付率，不是佣金</h2>
+  </div>
+  <p class="sec-sub">保险生意里，钱有两个出口：卖保单的佣金，和管住支出的服务费。后者更稳定、更长久，而且完全不需要你拿保险牌照。</p>
+
+  <div class="band">
+    <div class="k">核心判断</div>
+    <p>厚生六大板块（营养·运动·功法·中医·心理·检测）本质是<strong>持续降低家庭疾病发生率</strong>的能力，
+    而这正是健康险定价最缺、赔付率最痛的那一环。谁能把用户的健康风险管下去，谁就同时握住了<strong>C 端留存</strong>和<strong>B 端订单</strong>。</p>
+  </div>
+
+  <div class="reasons">
+    <div class="reason">
+      <span class="n">01</span>
+      <h3>佣金是一次性的，服务费是长期的</h3>
+      <p>卖一张重疾险拿首年佣金，第二年要重新找客户。帮保险公司把赔付率降 1 个百分点，是签进合同的常年服务费，而且保险公司自己就在找供应商。</p>
+    </div>
+    <div class="reason">
+      <span class="n">02</span>
+      <h3>慢病人群是保险的死角，恰好是你的主场</h3>
+      <p>三高、脂肪肝、睡眠障碍人群在商业健康险里被除外或拒保，却是对赔付率贡献最高的一群人。厚生现有的慢病跟踪、心理睡眠板块，正是这批人唯一愿意买单的地方。</p>
+    </div>
+    <div class="reason">
+      <span class="n">03</span>
+      <h3>你的私域信任，是保险最贵的资产</h3>
+      <p>保险是家庭决策里最大的单笔支出，信任门槛极高。「9.9 元体验 → 企微 1v1 → 健康群」这条已经跑通的链路，正好补上保险成交最难的那一环——而且不需要你成为保险人。</p>
+    </div>
+  </div>
+</section>
+
+<!-- 2 -->
+<section>
+  <div class="sec-head">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l7.5 3v5.5c0 4.5-3.1 8.4-7.5 9.5-4.4-1.1-7.5-5-7.5-9.5V6z"/></svg>
+    <h2>合规闸门：这道线不能过</h2>
+  </div>
+  <p class="sec-sub">
+    保险是强监管行业。以下判定依据现行有效的三份规则：<span class="mono">《保险销售行为管理办法》</span>（2024-03-01 施行）、
+    <span class="mono">《互联网保险业务监管办法》</span>、<span class="mono">《金融产品网络营销管理办法》</span>（2026-09-30 施行）。
+    你的身份是央企在职，任何一条踩线都可能从合规问题变成纪律问题。
+  </p>
+
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>动作</th><th>判定</th><th>主体资质要求</th><th style="width:34%">你可行的做法</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>直接推荐 / 讲解具体保险产品</td>
+          <td><span class="state no"><i></i>不可做</span></td>
+          <td class="req">须为持牌机构从业人员或机构授权的销售人员，并完成执业登记</td>
+          <td>转为「保险知识科普 + 风险缺口自查」，不出现产品名、不报价、不做产品对比</td>
+        </tr>
+        <tr>
+          <td>代收保费 / 代办投保 / 出单</td>
+          <td><span class="state no"><i></i>不可做</span></td>
+          <td class="req">非保险机构不得代办投保、不得代收保费</td>
+          <td>全部交给持牌机构完成，投保与缴费在机构自有渠道闭环</td>
+        </tr>
+        <tr>
+          <td>比较产品 / 报价 / 保费试算</td>
+          <td><span class="state no"><i></i>不可做</span></td>
+          <td class="req">非保险机构不得提供产品咨询、比价、方案设计</td>
+          <td>只输出「健康风险画像」，由持牌顾问拿着画像去做方案</td>
+        </tr>
+        <tr>
+          <td>在公众号 / 短视频 / 直播讲保险</td>
+          <td><span class="state cond"><i></i>有条件</span></td>
+          <td class="req">须在机构自营平台或机构合法开设的账号下进行，内容由机构统一制作并审核授权</td>
+          <td>内容全部交机构统一制作与发布，页面显著位置标明机构全称、姓名、执业证编号</td>
+        </tr>
+        <tr>
+          <td>在微信群 / 企微群发保险内容</td>
+          <td><span class="state no"><i></i>不可做</span></td>
+          <td class="req">监管明令排查「在微信群等群聊中发送违规信息」</td>
+          <td>群里只谈健康，不谈保险；保险由 1v1 私聊转持牌顾问承接</td>
+        </tr>
+        <tr>
+          <td>提供健康管理服务给保险公司</td>
+          <td><span class="state ok"><i></i>可做</span></td>
+          <td class="req">服务人员需具备医学背景或健康管理师资格；合作机构需有相应执业许可或经营资质</td>
+          <td><strong>这就是主攻方向</strong>——服务侧，不需要保险牌照</td>
+        </tr>
+        <tr>
+          <td>自有保险中介牌照 / 代持</td>
+          <td><span class="state no"><i></i>不可做</span></td>
+          <td class="req">须设立持牌主体，且受股东与资本金限制</td>
+          <td>在职期间完全排除；退休或引入合规合伙人后单独立项</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="note warn" style="margin-top:16px">
+    <strong>另外三条容易漏掉的。</strong>
+    ① 你的内容站目前是<strong>个人 ICP · 非经营性类目</strong>，承载经营性保险导流页面会与备案类目冲突，只能做内容与免费工具。
+    ② 央企员工兼职取酬通常受劳动合同与单位兼职管理规定约束，<strong>任何形式的佣金收入都可能被认定违规兼职</strong>——这条比监管风险更现实。
+    ③ 不得利用职务之便、单位资源或内部信息牵合业务，尤其涉及单位团险、工会福利、同事客户。
+  </div>
+</section>
+
+<!-- 3 -->
+<section>
+  <div class="sec-head">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h12"/></svg>
+    <h2>三条路径，按合规度排序</h2>
+  </div>
+  <p class="sec-sub">每条路径的「钱从哪来」和「谁出面」完全不同。以今天的身份，路径 A 可立即启动；B 需要机构点头；C 是退休后的事。</p>
+
+  <div class="lanes">
+    <div class="lane">
+      <div class="cell role"><b>路径 A</b><span>健康服务履约方</span></div>
+      <div class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+      <div class="cell"><b>保险公司 / 惠民保项目组</b><span>把健康管理外包给你</span></div>
+      <div class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+      <div class="cell"><b>投保人</b><span>被服务</span></div>
+      <div class="cell money"><b>服务费（按人次 / 按人年）</b><span>不碰保单，不碰保费，零牌照要求</span></div>
+    </div>
+    <div class="lane">
+      <div class="cell role"><b>路径 B</b><span>内容与导流</span></div>
+      <div class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+      <div class="cell"><b>持牌保险经纪 / 代理公司</b><span>提供统一制作内容与顾问</span></div>
+      <div class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+      <div class="cell"><b>投保人</b><span>在机构渠道投保</span></div>
+      <div class="cell money"><b>导流服务费 / 分成</b><span>需机构书面授权，成交在机构闭环</span></div>
+    </div>
+    <div class="lane">
+      <div class="cell role"><b>路径 C</b><span>自建保险中介</span></div>
+      <div class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+      <div class="cell"><b>持牌保险中介主体</b><span>保险 + 健康一体打包</span></div>
+      <div class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+      <div class="cell"><b>家庭客户</b><span>一体方案</span></div>
+      <div class="cell money"><b>佣金 + 服务费</b><span>退休或合规合伙人到位后</span></div>
+    </div>
+  </div>
+
+  <div class="scoregrid" style="margin-top:22px">
+    <div class="scorecard">
+      <h3>路径 A · 健康服务履约</h3>
+      <div class="tagline">保单由持牌机构出，你只负责把人管好</div>
+      <div class="bench"><span class="bench-label">合规友好度</span><div class="bench-track"><div class="bench-fill" style="width:95%"></div></div><span class="bench-val">4.8</span></div>
+      <div class="bench"><span class="bench-label">启动门槛</span><div class="bench-track"><div class="bench-fill" style="width:35%;background:var(--accent)"></div></div><span class="bench-val">1.8</span></div>
+      <div class="bench"><span class="bench-label">收益潜力</span><div class="bench-track"><div class="bench-fill" style="width:80%"></div></div><span class="bench-val">4.0</span></div>
+      <div class="bench"><span class="bench-label">可持续性</span><div class="bench-track"><div class="bench-fill" style="width:90%"></div></div><span class="bench-val">4.5</span></div>
+    </div>
+    <div class="scorecard">
+      <h3>路径 B · 内容与导流</h3>
+      <div class="tagline">做「家庭保障体检」，成交交给持牌顾问</div>
+      <div class="bench"><span class="bench-label">合规友好度</span><div class="bench-track"><div class="bench-fill" style="width:70%"></div></div><span class="bench-val">3.5</span></div>
+      <div class="bench"><span class="bench-label">启动门槛</span><div class="bench-track"><div class="bench-fill" style="width:60%;background:var(--accent)"></div></div><span class="bench-val">3.0</span></div>
+      <div class="bench"><span class="bench-label">收益潜力</span><div class="bench-track"><div class="bench-fill" style="width:70%"></div></div><span class="bench-val">3.5</span></div>
+      <div class="bench"><span class="bench-label">可持续性</span><div class="bench-track"><div class="bench-fill" style="width:65%"></div></div><span class="bench-val">3.2</span></div>
+    </div>
+    <div class="scorecard">
+      <h3>路径 C · 自建牌照</h3>
+      <div class="tagline">在身份解禁前，全部排除</div>
+      <div class="bench"><span class="bench-label">合规友好度</span><div class="bench-track"><div class="bench-fill" style="width:15%;background:var(--danger)"></div></div><span class="bench-val">0.8</span></div>
+      <div class="bench"><span class="bench-label">启动门槛</span><div class="bench-track"><div class="bench-fill" style="width:95%;background:var(--danger)"></div></div><span class="bench-val">4.8</span></div>
+      <div class="bench"><span class="bench-label">收益潜力</span><div class="bench-track"><div class="bench-fill" style="width:90%"></div></div><span class="bench-val">4.5</span></div>
+      <div class="bench"><span class="bench-label">可持续性</span><div class="bench-track"><div class="bench-fill" style="width:85%"></div></div><span class="bench-val">4.2</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 3.5 -->
+<section>
+  <div class="sec-head">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M7 15l4-5 3 3 5-7"/></svg>
+    <h2>「越健康越便宜」在哪里成立</h2>
+  </div>
+  <p class="sec-sub">这个直觉在 C 端个人险和 B 端团险里，兑现机制完全不同。搞错位置，营销话术就会踩「销售误导」红线。</p>
+
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>场景</th><th>机制</th><th>客户实际获得</th><th style="width:26%">能不能作为你的销售话术</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>个人险 · 短期医疗险<br>（无保证续保）</td>
+          <td>次年重新核保</td>
+          <td class="req">理赔过可能加费、除外或无法续保</td>
+          <td><span class="state no"><i></i>不可</span> 讲「明年更便宜」——真实机制是「明年可能更难买」</td>
+        </tr>
+        <tr>
+          <td>个人险 · 保证续保医疗险</td>
+          <td>锁续保资格，费率对全体统一调整</td>
+          <td class="req">资格稳，但价格随年龄档位与整体费率调整，仍会上涨</td>
+          <td><span class="state no"><i></i>不可</span> 讲「不生病就不涨价」——零理赔≠保费不涨</td>
+        </tr>
+        <tr>
+          <td>个人险 · 无赔款优待</td>
+          <td>免赔额递减 / 降低</td>
+          <td class="req">起付线更低，报销更容易达标（如福汉康连续投保未赔付降 1000 元）</td>
+          <td><span class="state cond"><i></i>有条件</span> 需逐产品核对条款，且要由持牌顾问陈述</td>
+        </tr>
+        <tr>
+          <td>个人险 · 核保环节</td>
+          <td>健康状况决定体别</td>
+          <td class="req">健康者按标准体费率投保，异常者除外/加费/拒保</td>
+          <td><span class="state ok"><i></i>可用</span> 这是 C 端最强钩子：「趁健康把保障锁住」，且完全真实</td>
+        </tr>
+        <tr>
+          <td>团体险 · 经验费率</td>
+          <td>本团体赔付率直接决定续保涨幅</td>
+          <td class="req">赔付率 60–75% 健康区间，续保仅随医疗通胀；超 85% 显著涨价，超 100% 常涨 20–40%</td>
+          <td><span class="state ok"><i></i>最强</span> 雇主省的是白纸黑字的预算，你的服务直接对应这笔钱</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="note" style="margin-top:16px">
+    <strong>把结论翻译成你的产品语言。</strong>
+    C 端不要说「省保费」——说不准，而且容易构成误导；要说<strong>「保住资格」</strong>：你现在健康，是投保和续保时最便宜、最容易过的状态，等体检报告出来，一切都可能变。这句话对 35–55 岁人群杀伤力最大，因为他们正处于体检异常开始出现的年龄段。
+    <br><br>
+    B 端要说<strong>「省预算」</strong>：企业团险每年续保涨 10–40% 是常态，而赔付率超过 85% 就会触发大涨。你把三高、慢病、睡眠、门诊滥用这些真正推高赔付率的东西管住，雇主明年就少涨——<strong>这笔钱是可以拿计算器算给 HR 听的</strong>，也是所有销售话术里最硬的一种。
+  </div>
+</section>
+
+<!-- 4 -->
+<section>
+  <div class="sec-head">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+    <h2>价值链：保险与健康服务的闭环</h2>
+  </div>
+  <p class="sec-sub">这是路径 A 与 B 共同指向的结构。关键在于健康数据回流到保险方，赔付率下降后，续保率与再投保成本同时改善——这才是保险方愿意持续付费的原因。</p>
+
+  <div class="figure">
+    <svg viewBox="0 0 1000 268" role="img" aria-label="保险与健康管理价值链闭环图">
+      <defs>
+        <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M0 0L10 5L0 10z" fill="#006d77"/>
+        </marker>
+        <marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M0 0L10 5L0 10z" fill="#c97b3f"/>
+        </marker>
+      </defs>
+
+      <!-- boxes -->
+      <g>
+        <rect x="16" y="40" width="176" height="92" rx="12" fill="#fff" stroke="#e9e3d6"/>
+        <text x="104" y="78" text-anchor="middle" font-size="14" font-weight="600" fill="#14171e" font-family="Outfit, PingFang SC, sans-serif">家庭客户</text>
+        <text x="104" y="100" text-anchor="middle" font-size="11.5" fill="#7c7a72" font-family="Outfit, PingFang SC, sans-serif">35–55 岁中产</text>
+        <text x="104" y="118" text-anchor="middle" font-size="11.5" fill="#7c7a72" font-family="Outfit, PingFang SC, sans-serif">已有私域信任</text>
+      </g>
+      <g>
+        <rect x="214" y="40" width="176" height="92" rx="12" fill="#fff" stroke="#006d77" stroke-width="1.6"/>
+        <text x="302" y="74" text-anchor="middle" font-size="14" font-weight="600" fill="#14171e" font-family="Outfit, PingFang SC, sans-serif">保险保障</text>
+        <text x="302" y="96" text-anchor="middle" font-size="11.5" fill="#7c7a72" font-family="Outfit, PingFang SC, sans-serif">保司 / 持牌中介出单</text>
+        <text x="302" y="114" text-anchor="middle" font-size="11.5" fill="#7c7a72" font-family="Outfit, PingFang SC, sans-serif">大额兜底</text>
+      </g>
+      <g>
+        <rect x="412" y="40" width="176" height="92" rx="12" fill="#006d77"/>
+        <text x="500" y="78" text-anchor="middle" font-size="14" font-weight="600" fill="#fff" font-family="Outfit, PingFang SC, sans-serif">厚生健康服务</text>
+        <text x="500" y="100" text-anchor="middle" font-size="11.5" fill="rgba(255,255,255,.82)" font-family="Outfit, PingFang SC, sans-serif">慢病 · 睡眠 · 调理</text>
+        <text x="500" y="118" text-anchor="middle" font-size="11.5" fill="rgba(255,255,255,.82)" font-family="Outfit, PingFang SC, sans-serif">你在这里履约</text>
+      </g>
+      <g>
+        <rect x="610" y="40" width="176" height="92" rx="12" fill="#fff" stroke="#e9e3d6"/>
+        <text x="698" y="78" text-anchor="middle" font-size="14" font-weight="600" fill="#14171e" font-family="Outfit, PingFang SC, sans-serif">健康数据</text>
+        <text x="698" y="100" text-anchor="middle" font-size="11.5" fill="#7c7a72" font-family="Outfit, PingFang SC, sans-serif">风险画像 · 干预记录</text>
+        <text x="698" y="118" text-anchor="middle" font-size="11.5" fill="#7c7a72" font-family="Outfit, PingFang SC, sans-serif">复购与留存</text>
+      </g>
+      <g>
+        <rect x="808" y="40" width="176" height="92" rx="12" fill="#fff" stroke="#c97b3f" stroke-width="1.6"/>
+        <text x="896" y="74" text-anchor="middle" font-size="14" font-weight="600" fill="#14171e" font-family="Outfit, PingFang SC, sans-serif">商业结果</text>
+        <text x="896" y="96" text-anchor="middle" font-size="11.5" fill="#c97b3f" font-weight="600" font-family="Outfit, PingFang SC, sans-serif">赔付率 ↓</text>
+        <text x="896" y="114" text-anchor="middle" font-size="11.5" fill="#7c7a72" font-family="Outfit, PingFang SC, sans-serif">续保率 ↑ · 复购 ↑</text>
+      </g>
+
+      <!-- forward arrows -->
+      <line x1="194" y1="86" x2="210" y2="86" stroke="#006d77" stroke-width="1.6" marker-end="url(#ar)"/>
+      <line x1="392" y1="86" x2="408" y2="86" stroke="#006d77" stroke-width="1.6" marker-end="url(#ar)"/>
+      <line x1="590" y1="86" x2="606" y2="86" stroke="#006d77" stroke-width="1.6" marker-end="url(#ar)"/>
+      <line x1="788" y1="86" x2="804" y2="86" stroke="#006d77" stroke-width="1.6" marker-end="url(#ar)"/>
+
+      <!-- feedback -->
+      <path d="M698 132 C 698 210, 302 210, 302 134" fill="none" stroke="#c97b3f" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#ar2)"/>
+      <text x="500" y="228" text-anchor="middle" font-size="12" fill="#c97b3f" font-weight="500" font-family="Outfit, PingFang SC, sans-serif">健康数据回流 → 风险减量 → 保险方获得收益 → 采购你</text>
+
+      <text x="104" y="252" text-anchor="middle" font-size="11" fill="#7c7a72" font-family="Outfit, PingFang SC, sans-serif">需求方</text>
+      <text x="302" y="252" text-anchor="middle" font-size="11" fill="#7c7a72" font-family="Outfit, PingFang SC, sans-serif">持牌方</text>
+      <text x="500" y="252" text-anchor="middle" font-size="11" fill="#7c7a72" font-family="Outfit, PingFang SC, sans-serif">你的位置</text>
+      <text x="698" y="252" text-anchor="middle" font-size="11" fill="#7c7a72" font-family="Outfit, PingFang SC, sans-serif">你的资产</text>
+      <text x="896" y="252" text-anchor="middle" font-size="11" fill="#7c7a72" font-family="Outfit, PingFang SC, sans-serif">双方目标</text>
+    </svg>
+    <p class="figcap">保险方买的是「风险减量」，不是「一张保单」；你赚的是履约费与复购，不是佣金</p>
+  </div>
+
+  <div class="figure" style="margin-top:14px">
+    <svg viewBox="0 0 1000 176" role="img" aria-label="团体险经验费率下的雇主预算回路">
+      <defs>
+        <marker id="ar3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M0 0L10 5L0 10z" fill="#2f6f5e"/>
+        </marker>
+      </defs>
+
+      <text x="16" y="24" font-size="12.5" font-weight="600" fill="#14171e" font-family="Outfit, PingFang SC, sans-serif">团体险 · 经验费率回路（B 端最硬的支付逻辑）</text>
+
+      <!-- track -->
+      <rect x="16" y="44" width="968" height="34" rx="10" fill="#f1ece2"/>
+      <rect x="16" y="44" width="580" height="34" rx="10" fill="rgba(47,111,94,.18)"/>
+      <text x="306" y="66" text-anchor="middle" font-size="12" fill="#2f6f5e" font-weight="600" font-family="Outfit, PingFang SC, sans-serif">赔付率 60–75% 健康区间 → 仅随医疗通胀，甚至可争取不涨 / 微降</text>
+      <text x="802" y="66" text-anchor="middle" font-size="12" fill="#b03a2e" font-weight="600" font-family="Outfit, PingFang SC, sans-serif">&gt;85% 显著涨价</text>
+
+      <!-- labels -->
+      <g font-family="Outfit, PingFang SC, sans-serif">
+        <text x="16" y="102" font-size="11" fill="#7c7a72">续保报价用的是已发生赔付（含准备金），不只是实际到账金额</text>
+        <text x="16" y="120" font-size="11" fill="#7c7a72">医疗通胀：国内私立 / 特需 / 海外就医约 8–12% 年，即使零理赔续保也会涨 7–10%</text>
+        <text x="16" y="138" font-size="11" fill="#7c7a72">大额个案（肿瘤、移植、MHD 既往症）可直接拉高整团赔付率，小团尤甚</text>
+      </g>
+
+      <!-- return arrow -->
+      <path d="M500 148 C 500 168, 180 168, 180 150" fill="none" stroke="#2f6f5e" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#ar3)"/>
+      <text x="500" y="168" text-anchor="middle" font-size="11.5" fill="#2f6f5e" font-weight="500" font-family="Outfit, PingFang SC, sans-serif">你压住赔付率 → 雇主明年少涨 → 保费预算省下来 → 明年继续找你</text>
+    </svg>
+    <p class="figcap">雇主算的是预算，你卖的是「少涨的那部分」——这笔钱能用计算器摆到 HR 面前</p>
+  </div>
+</section>
+
+<!-- 5 -->
+<section>
+  <div class="sec-head">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6"/></svg>
+    <h2>武汉本地现成抓手：福汉康的 30 项权益</h2>
+  </div>
+  <p class="sec-sub">
+    「福汉康」是武汉市政府医保局、金融监管局湖北局、工会指导的定制型商业医疗险，126 元/年、310 万保额，
+    附<strong>30 项健康服务</strong>——免费健康管理、中医理疗、心理咨询、健身课程、陪诊、洁牙、中药茶饮等。
+    这份清单几乎逐条对应厚生六大板块，意味着服务履约方是真实存在、且有预算的需求。
+  </p>
+
+  <div class="map">
+    <div class="map-head"><div>福汉康健康服务权益</div><div></div><div>厚生现有板块（可承接）</div></div>
+    <div class="map-row">
+      <div class="side a"><b>免费健康管理 · 慢病干预</b><span>慢病跟踪、健康咨询、健康促进</span></div>
+      <div class="mid"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+      <div class="side"><b>⑥ 检测 + 慢病</b><span>体测、血检对接、慢病年度跟踪</span></div>
+    </div>
+    <div class="map-row">
+      <div class="side a"><b>免费中医理疗</b><span>推拿、艾灸、刮痧、拔罐、穴位</span></div>
+      <div class="mid"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+      <div class="side"><b>④ 中医理疗</b><span>6 大项目 + 3 个主题套餐</span></div>
+    </div>
+    <div class="map-row">
+      <div class="side a"><b>免费心理咨询</b><span>压力疏导、睡眠管理</span></div>
+      <div class="mid"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+      <div class="side"><b>⑤ 心理 + 睡眠</b><span>1v1 咨询、冥想、睡眠管理</span></div>
+    </div>
+    <div class="map-row">
+      <div class="side a"><b>免费健身课程</b><span>每周一周体验课</span></div>
+      <div class="mid"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+      <div class="side"><b>② 运动健康 + ③ 传统功法</b><span>有氧无氧、太极八段锦</span></div>
+    </div>
+    <div class="map-row">
+      <div class="side a"><b>中药茶饮 · 药食同源</b><span>免费饮品与体验</span></div>
+      <div class="mid"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+      <div class="side"><b>① 公共营养学</b><span>养生茶饮、调理产品、会员复购</span></div>
+    </div>
+  </div>
+
+  <div class="note" style="margin-top:16px">
+    <strong>两条延伸的商业机会。</strong>
+    ① <strong>团险 / 雇主福利</strong>：企业为员工采购团险或健康福利包，由保险公司出保单、你提供体检、EAP、慢病管理履约。订单稳定、金额确定，且完全不触碰个人保单销售。
+    ② <strong>保司的增值服务外包</strong>：银保监办发〔2020〕83 号明确保险公司可将无法自营的健康管理服务与健康管理服务机构合作，
+    并须在官网披露合作机构名单。这是一条官方留了口子的采购通道，你的六大板块就是服务目录。
+  </div>
+</section>
+
+<!-- 6 -->
+<section>
+  <div class="sec-head">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+    <h2>90 天行动清单</h2>
+  </div>
+  <p class="sec-sub">全程不接保单、不代收保费、不在群里发保险内容。前 60 天只做「找得到人」和「拿出东西」，不出单。</p>
+
+  <ol class="timeline">
+    <li>
+      <div class="ph">DAY 01 – 15</div>
+      <strong>把服务能力变成一份可投标的清单</strong>
+      <p>保险方采购看的是「你能不能履约、有没有资质」，不是品牌故事。产出一页《健康管理服务能力说明》，含：可提供的服务项目与标准（SLA）、服务人员资质（健康管理师 / 执业医师）、可覆盖区域与合作形式。
+      <ul>
+        <li>逐条列清六大板块中哪些可标准化交付，哪些必须到店／到家</li>
+        <li>核对中医理疗、心理、检测各自需要的前置资质与机构合作方</li>
+        <li>整理一份第三方合作机构清单（机构有资质、你做项目管理）——这是当前身份下唯一稳妥的签约方式</li>
+      </ul>
+    </li>
+    <li>
+      <div class="ph">DAY 16 – 30</div>
+      <strong>锁定四类目标对象</strong>
+      <p>不必海撒，重点看：<strong>本地险企健康险/团险部门</strong>（人保财险武汉、国寿武汉、平安产险湖北）、<strong>福汉康项目组的增值服务履约方</strong>、<strong>做慢病与带病体产品的经纪公司</strong>、<strong>园区与物业的团健福利采购</strong>。
+      <ul>
+        <li>每家只问三个问题：你们的健康增值服务是自己做还是外包？现有合作方是谁？下一年度有没有新增预算</li>
+        <li>找到「健康服务部」或「团险部」的具体对接人，不要找客服</li>
+      </ul>
+    </li>
+    <li>
+      <div class="ph">DAY 31 – 60</div>
+      <strong>用一个极小的试点换第一份合同</strong>
+      <p>不要一上来谈大框架。目标是跑通「一个小场景 + 一批真实用户 + 一次结算」。例如：为一家企业客户的 30–50 名员工做一次免费体测 + 一场八段锦体验课 + 一份健康风险报告，向对方证明你能承接。
+      <ul>
+        <li>试点免费或低价，用它换案例与推荐语</li>
+        <li>合同签在有资质的第三方机构与对方之间，你以项目管理 / 技术服务方身份参与</li>
+        <li>全程留存服务记录与用户授权，这是日后谈价格与谈赔付率改善的唯一凭证</li>
+      </ul>
+    </li>
+    <li>
+      <div class="ph">DAY 61 – 90</div>
+      <strong>上线「家庭保障缺口自查」内容产品（路径 B 预埋）</strong>
+      <p>这是把私域信任接到保险需求上的唯一合法接口：输入年龄、性别、家族史、社保状态、现有体检结果，输出<strong>健康风险画像与保障缺口提示</strong>，全程不出现任何产品名、价格和投保链接。
+      <ul>
+        <li>输出物是「健康报告」，不是「保险方案」——这一字之差是合规与违规的分界</li>
+        <li>报告末尾给一个中性的行动建议，并说明「具体保障方案请咨询持牌保险机构」</li>
+        <li>同步联系 2–3 家持牌经纪公司，谈内容统一制作与导流服务费分成</li>
+      </ul>
+    </li>
+  </ol>
+</section>
+
+<!-- 7 -->
+<section>
+  <div class="sec-head">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>
+    <h2>收入测算与注意</h2>
+  </div>
+  <p class="sec-sub">以下为量级测算，假设值，非承诺。真实价格取决于城市、客户规模、服务深度与对方预算，需以实际合同为准。</p>
+
+  <div class="note" style="margin-bottom:16px">
+    <strong>先厘清一件事：客户不为「更健康」付钱，为「更省钱」付钱——但这两者兑现的位置不一样。</strong>
+    <br><br>
+    <strong>个人险里，「客户越健康 → 次年保费越低」这个机制基本不成立。</strong>保证续保锁的是「续保资格」而非「价格」——条款明确保险公司不得因个人理赔或健康变化单独调费；费率调整只能针对同期全体被保险人整体进行。个人零理赔，同样要承受医疗通胀与年龄档位上浮，零理赔≠保费下降。真正存在的优惠形态是<strong>免赔额递减</strong>：福汉康对连续投保且上一保险年度未赔付人群，责任一免赔额降低 1000 元；部分百万医疗险（如人保金医保百万医疗险）前 3 年未出险免赔额可递减至 7000 元。
+    <br><br>
+    <strong>但「越健康越划算」在 C 端有另一个更强的兑现点：投保与续保核保时的标准体资格。</strong>一旦体检查出三高、结节、糖尿病等异常，往往从标准体变为次标准体，被除外、加费甚至无法投保；反之，趁健康尽早投保，既锁定更低费率档位，也保住后续续保资格。这是保险业主流的投保顺序逻辑，也是 C 端最强、且完全真实的钩子——但它的落点是<strong>投保时的核保</strong>，不是理赔记录。
+    <br><br>
+    <strong>真正让「赔付率下降 → 保费下降」成立的是团体险。</strong>团体高端医疗采用经验费率，续保涨幅的第一权重就是本团体自身的赔付率：赔付率 60–75% 属健康区间，通常仅承受医疗通胀涨幅，个别情况可争取不涨甚至微降；超过 85% 大概率显著涨价；超过 100% 时涨幅常落在 20–40%。<strong>雇主每年为团险 10–40% 的涨幅心疼——这是实打实的预算，也是最硬的支付理由。</strong>
+  </div>
+
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>收入来源</th><th>计价方式</th><th>保守量级（假设）</th><th style="width:30%">备注</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>团体险赔付率改善分成</td>
+          <td class="req">按为雇主节省的续保涨幅分成</td>
+          <td><span class="mono">节省额的 15–30%</span></td>
+          <td><strong>最硬的支付逻辑</strong>：雇主续保涨 20%，你帮它压到 5%，分成有据可依</td>
+        </tr>
+        <tr>
+          <td>企业团健 / 团险增值服务</td>
+          <td class="req">按人次结算，或年度打包</td>
+          <td><span class="mono">50–200 元</span> / 人次</td>
+          <td>500 人企业、每年 2–4 次服务 → 单企业年规模约 5–40 万元</td>
+        </tr>
+        <tr>
+          <td>保险公司的健康管理服务采购</td>
+          <td class="req">按人年 / 按项目合同</td>
+          <td><span class="mono">20–80 元</span> / 人年</td>
+          <td>规模取决于能否进供应商名录；这是路径 A 的天花板所在</td>
+        </tr>
+        <tr>
+          <td>导流分成（路径 B）</td>
+          <td class="req">按成交保单分成</td>
+          <td><span class="mono">首年保费的 10–30%</span></td>
+          <td>需机构书面授权，且受单位兼职规定约束——建议以服务费形式结算而非佣金</td>
+        </tr>
+        <tr>
+          <td>会员制捆绑权益</td>
+          <td class="req">年卡 / 家庭卡内含健康权益</td>
+          <td><span class="mono">1980 / 3980</span> 元档</td>
+          <td>可包含保障缺口体检，但不得与保险产品捆绑强制销售</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="note warn" style="margin-top:16px">
+    <strong>两条硬性禁止。</strong>
+    ① 单独提供的健康管理服务<strong>不得与保险产品捆绑强制销售</strong>，也不能强制要求买保险的人必须买你的服务（银保监办发〔2020〕83 号）。
+    ② 健康管理服务若包含在保险责任条款中，<strong>其分摊成本不得超过净保费的 20%</strong>——这直接约束了「保险送健康服务」的打法边界，务必在设计打包方案时先算这条线。
+  </div>
+</section>
+
+<!-- 8 -->
+<section>
+  <div class="sec-head">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 016.5 17H20V3H6.5A2.5 2.5 0 004 5.5z"/><path d="M8 7h8M8 11h6"/></svg>
+    <h2>依据与出处</h2>
+  </div>
+  <ul class="src">
+    <li><a href="https://www.nfra.gov.cn/cn/view/pages/rulesDetail.html?docId=1129945" target="_blank" rel="noopener">《保险销售行为管理办法》</a>（金融监管总局令 2023 年第 2 号，2024-03-01 施行）第三条：除保险公司、保险中介机构、保险销售人员外，其他机构和个人不得从事保险销售行为；第十八条：销售人员未经授权不得发布保险销售宣传信息。</li>
+    <li><a href="https://www.gov.cn/zhengce/zhengceku/2020-09/10/content_5542206.htm" target="_blank" rel="noopener">《关于规范保险公司健康管理服务的通知》</a>（银保监办发〔2020〕83 号）第五条：单独提供的健康管理服务不得与保险产品捆绑强制销售，含于责任条款中的成本不得超过净保费 20%；第九条：保险公司可与健康管理服务机构合作。</li>
+    <li><a href="https://www.peopleapp.com/rmharticle/30020332348" target="_blank" rel="noopener">《互联网保险业务监管办法》</a>口径：非保险机构不得提供产品咨询、比价、方案设计、代办投保、代收保费；从业人员经授权后开展互联网营销宣传，内容须由所属机构统一制作并标明机构与执业编号。</li>
+    <li>《金融产品网络营销管理办法》（2026 年 4 月公布，2026-09-30 施行）第十六条：直播、短视频、公众号营销金融产品的，营销人员应为金融机构从业人员，具备资格并获机构授权同意。</li>
+    <li><a href="https://m.app.dawuhanapp.com/p/46824823.html" target="_blank" rel="noopener">武汉「福汉康」</a>：政府指导定制型商业医疗险，126 元/年、310 万保额、30 项健康服务；2024 首年参保超 60 万人，截至 2025-05-31 累计赔付 8000 余人次、赔付超 5000 万元。</li>
+    <li><a href="https://www.cnstock.com/commonDetail/59724" target="_blank" rel="noopener">监管自查十条红线</a>：未经机构统一制作的产品介绍、未经审批的公司形象宣传、片面比较排名、承诺收益、微信群内发送违规信息等均在排查之列。</li>
+  </ul>
+</section>
+
+</div>
+
+<footer>
+  <div class="wrap">
+    <div>厚生 HOUSHENG · 保险结合路径方案 · 2026-11</div>
+    <div class="mono">方案基于公开监管文件与公开报道整理，不构成法律意见；实际签约前请就用工兼职、合同主体与税务口径另行咨询专业人士。</div>
+  </div>
+</footer>
+
+</body>
+</html>

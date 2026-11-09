@@ -20,7 +20,7 @@
   <meta name="twitter:description" content="中产家庭的全周期健康管理伙伴 — 营养·运动·功法·中医·心理·检测">
   <meta name="twitter:image" content="https://huangwei361.github.io/housheng-website/website/og-cover.png">
   <link rel="canonical" href="https://huangwei361.github.io/housheng-website/website/biz-mind.html">
-  <link rel="manifest" href="website/manifest.json">
+  <link rel="manifest" href="manifest.json">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -52,7 +52,7 @@
 </nav>
 
 <!-- Hero -->
-<header class="hero" style="background: linear-gradient(135deg, #006d77 0%, #2a9d8f 50%, #83c5be 100%);">
+<header class="hero hero-photo" style="background-image:linear-gradient(135deg,rgba(0,63,70,.90) 0%,rgba(0,109,119,.76) 55%,rgba(42,157,143,.56) 100%),url('assets/generated/biz-mind-therapy.jpg');background-size:cover;background-position:center 28%;background-repeat:no-repeat;">
   <div class="hero-inner">
     <span class="hero-tag">🧠 业务 ⑤ · 心理 + 睡眠</span>
     <h1>睡个好觉 · 安住当下<br>心理健康是最大的健康</h1>
@@ -91,17 +91,17 @@
 
     <div class="grid-3" style="margin-bottom: 48px;">
       <div class="card" style="padding: 32px;">
-        <div style="font-size: 36px; margin-bottom: 12px;">💭</div>
+        <img class="feature-photo" src="assets/generated/biz-mind-therapy.jpg" alt="心理咨询" loading="lazy">
         <h3 style="color: var(--primary); margin-bottom: 12px;">心理咨询</h3>
         <p style="color: var(--gray); font-size: 14px; line-height: 1.7;">焦虑、抑郁、关系、职场压力、原生家庭、儿童青少年。国家二级心理咨询师 1v1。</p>
       </div>
       <div class="card" style="padding: 32px;">
-        <div style="font-size: 36px; margin-bottom: 12px;">🌙</div>
+        <img class="feature-photo" src="assets/generated/biz-mind-sleep.jpg" alt="睡眠管理" loading="lazy">
         <h3 style="color: var(--primary); margin-bottom: 12px;">睡眠管理</h3>
         <p style="color: var(--gray); font-size: 14px; line-height: 1.7;">失眠、入睡困难、多梦易醒、早醒。CBT-I 认知行为疗法 + 冥想 + 食疗。</p>
       </div>
       <div class="card" style="padding: 32px;">
-        <div style="font-size: 36px; margin-bottom: 12px;">🧘</div>
+        <img class="feature-photo" src="assets/generated/biz-mind-meditation.jpg" alt="正念冥想" loading="lazy">
         <h3 style="color: var(--primary); margin-bottom: 12px;">正念冥想</h3>
         <p style="color: var(--gray); font-size: 14px; line-height: 1.7;">MBSR 正念减压、MBCT 认知转化、专注力训练。线上班 + 线下静修营。</p>
       </div>
@@ -134,7 +134,7 @@
       <h3 style="font-size: 22px; color: var(--primary); margin-bottom: 24px;">🌙 助眠用品</h3>
       <div class="grid-3">
         <div class="card">
-          <div class="card-image">🌙</div>
+          <div class="card-image"><img src="assets/generated/p-sleep-tea.jpg" alt="厚生 · 助眠花茶" loading="lazy"></div>
           <div class="card-body">
             <div class="card-tags"><span class="tag tag-accent">严选</span><span class="tag">自有品牌</span></div>
             <div class="card-title">厚生 · 助眠花茶</div>
@@ -149,7 +149,7 @@
           </div>
         </div>
         <div class="card">
-          <div class="card-image dark">💤</div>
+          <div class="card-image dark"><img src="assets/generated/p-sleep-band.jpg" alt="智能睡眠手环" loading="lazy"></div>
           <div class="card-body">
             <div class="card-tags"><span class="tag tag-accent">严选</span></div>
             <div class="card-title">智能睡眠手环</div>
@@ -164,7 +164,7 @@
           </div>
         </div>
         <div class="card">
-          <div class="card-image warm">🕯️</div>
+          <div class="card-image warm"><img src="assets/generated/p-lavender-diffuser.jpg" alt="薰衣草精油香薰" loading="lazy"></div>
           <div class="card-body">
             <div class="card-tags"><span class="tag">严选</span></div>
             <div class="card-title">薰衣草精油香薰</div>
@@ -185,7 +185,7 @@
       <h3 style="font-size: 22px; color: var(--primary); margin-bottom: 24px;">🧘 冥想辅助</h3>
       <div class="grid-2" style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px;">
         <div class="card">
-          <div class="card-image green">🧘</div>
+          <div class="card-image green"><img src="assets/generated/p-meditation-cushion.jpg" alt="禅修坐垫 · 荞麦壳填充" loading="lazy"></div>
           <div class="card-body">
             <div class="card-tags"><span class="tag tag-accent">自有品牌</span></div>
             <div class="card-title">禅修坐垫 · 荞麦壳填充</div>
@@ -200,7 +200,7 @@
           </div>
         </div>
         <div class="card">
-          <div class="card-image cool">🎧</div>
+          <div class="card-image cool"><img src="assets/generated/p-sleep-headphone.jpg" alt="睡眠耳机 · 眼罩二合一" loading="lazy"></div>
           <div class="card-body">
             <div class="card-tags"><span class="tag">严选</span></div>
             <div class="card-title">睡眠耳机 · 眼罩二合一</div>
@@ -233,10 +233,7 @@
       <!-- 服务 1：1v1 心理咨询 -->
       <div class="card" style="padding: 32px; border-left: 6px solid var(--primary);">
         <div style="display: flex; flex-wrap: wrap; align-items: start; gap: 24px;">
-          <div style="flex: 0 0 200px; text-align: center; background: linear-gradient(135deg, var(--primary), var(--secondary)); color: white; padding: 32px 16px; border-radius: 12px;">
-            <div style="font-size: 48px; margin-bottom: 8px;">💭</div>
-            <div style="font-size: 14px; opacity: 0.9;">1v1 咨询</div>
-          </div>
+          <div class="photo-tile"><img src="assets/generated/biz-mind-therapy.jpg" alt="1v1 咨询" loading="lazy"><span>1v1 咨询</span></div>
           <div style="flex: 1; min-width: 320px;">
             <div class="card-tags"><span class="tag tag-accent">推荐</span><span class="tag">国家二级</span><span class="tag">保密严格</span></div>
             <h3 style="color: var(--primary); font-size: 24px; margin: 8px 0 12px 0;">1v1 心理咨询 · 国家二级</h3>
@@ -288,14 +285,11 @@
       <!-- 服务 2：失眠 CBT-I 训练营 -->
       <div class="card" style="padding: 32px; border-left: 6px solid var(--secondary);">
         <div style="display: flex; flex-wrap: wrap; align-items: start; gap: 24px;">
-          <div style="flex: 0 0 200px; text-align: center; background: linear-gradient(135deg, var(--secondary), #5fa89f); color: white; padding: 32px 16px; border-radius: 12px;">
-            <div style="font-size: 48px; margin-bottom: 8px;">🌙</div>
-            <div style="font-size: 14px; opacity: 0.9;">失眠训练营</div>
-          </div>
+          <div class="photo-tile"><img src="assets/generated/biz-mind-sleep.jpg" alt="失眠训练营" loading="lazy"><span>失眠训练营</span></div>
           <div style="flex: 1; min-width: 320px;">
             <div class="card-tags"><span class="tag tag-accent">爆款</span><span class="tag">CBT-I 疗法</span><span class="tag">21 天</span></div>
             <h3 style="color: var(--primary); font-size: 24px; margin: 8px 0 12px 0;">失眠 CBT-I · 21 天训练营</h3>
-            <p style="color: var(--gray); margin-bottom: 20px;">国际公认治疗失眠首选。睡眠限制 + 刺激控制 + 认知重构，21 天改善睡眠</p>
+            <p style="color: var(--gray); margin-bottom: 20px;">国际公认的失眠非药物干预首选。睡眠限制 + 刺激控制 + 认知重构，21 天改善睡眠</p>
 
             <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; font-size: 14px;">
               <div>
@@ -343,10 +337,7 @@
       <!-- 服务 3：正念减压 8 周 -->
       <div class="card" style="padding: 32px; border-left: 6px solid var(--accent);">
         <div style="display: flex; flex-wrap: wrap; align-items: start; gap: 24px;">
-          <div style="flex: 0 0 200px; text-align: center; background: linear-gradient(135deg, var(--accent), #c9816a); color: white; padding: 32px 16px; border-radius: 12px;">
-            <div style="font-size: 48px; margin-bottom: 8px;">🧘</div>
-            <div style="font-size: 14px; opacity: 0.9;">正念 MBSR</div>
-          </div>
+          <div class="photo-tile"><img src="assets/generated/biz-mind-meditation.jpg" alt="正念 MBSR" loading="lazy"><span>正念 MBSR</span></div>
           <div style="flex: 1; min-width: 320px;">
             <div class="card-tags"><span class="tag tag-accent">MBSR 标准课</span><span class="tag">8 周</span><span class="tag">线下小班</span></div>
             <h3 style="color: var(--primary); font-size: 24px; margin: 8px 0 12px 0;">正念减压 · MBSR 8 周课</h3>
@@ -398,10 +389,7 @@
       <!-- 服务 4：青少年心理 -->
       <div class="card" style="padding: 32px; border-left: 6px solid #4a4a4a;">
         <div style="display: flex; flex-wrap: wrap; align-items: start; gap: 24px;">
-          <div style="flex: 0 0 200px; text-align: center; background: linear-gradient(135deg, #4a4a4a, #2d2d2d); color: white; padding: 32px 16px; border-radius: 12px;">
-            <div style="font-size: 48px; margin-bottom: 8px;">👨‍👩‍👧</div>
-            <div style="font-size: 14px; opacity: 0.9;">青少年</div>
-          </div>
+          <div class="photo-tile"><img src="assets/generated/biz-mind-youth.jpg" alt="青少年" loading="lazy"><span>青少年</span></div>
           <div style="flex: 1; min-width: 320px;">
             <div class="card-tags"><span class="tag tag-accent">新上线</span><span class="tag">亲子</span><span class="tag">厌学 / 焦虑</span></div>
             <h3 style="color: var(--primary); font-size: 24px; margin: 8px 0 12px 0;">青少年心理 · 家长 + 孩子双咨询</h3>
@@ -414,7 +402,7 @@
                   <li>孩子心理评估（沙盘 / 绘画）</li>
                   <li>家长沟通模式分析</li>
                   <li>家长 + 孩子分别咨询</li>
-                  <li>家庭治疗 4 次</li>
+                  <li>家庭辅导 4 次</li>
                 </ul>
               </div>
               <div>
@@ -423,7 +411,7 @@
                   <li>① 家长 30 分钟电话</li>
                   <li>② 孩子 60 分钟评估</li>
                   <li>③ 家长 60 分钟 + 孩子 60 分钟</li>
-                  <li>④ 4 次家庭治疗（90 分钟）</li>
+                  <li>④ 4 次家庭辅导（90 分钟）</li>
                 </ul>
               </div>
               <div>

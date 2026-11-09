@@ -2,8 +2,8 @@
 // 策略:
 //   - HTML:  network-first(回退 cache)  →  保留最新内容
 //   - CSS/JS/SVG/font: stale-while-revalidate  →  快速加载同时后台更新
-//   - 图片:  cache-first                  →  节省流量
-const CACHE = 'housheng-v1';
+//   - 图片:  stale-while-revalidate  →  换图后能自动更新(不再 cache-first 永久锁定旧图)
+const CACHE = 'housheng-v3';
 const PRECACHE = [
   './',
   './index.html',
@@ -47,16 +47,17 @@ self.addEventListener('fetch', e => {
     return;
   }
 
-  // 图片: cache-first
+  // 图片: stale-while-revalidate(先给缓存,后台悄悄换新)
   if (/\.(png|jpg|jpeg|webp|gif|svg)$/i.test(url.pathname)) {
     e.respondWith(
-      caches.match(req).then(cached =>
-        cached || fetch(req).then(res => {
+      caches.match(req).then(cached => {
+        const fetchPromise = fetch(req).then(res => {
           const copy = res.clone();
           caches.open(CACHE).then(c => c.put(req, copy)).catch(() => {});
           return res;
-        })
-      )
+        }).catch(() => cached);
+        return cached || fetchPromise;
+      })
     );
     return;
   }
