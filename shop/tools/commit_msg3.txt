@@ -1,0 +1,10 @@
+chore(scripts): push 脚本改为读取环境变量,不再硬编码 GitHub PAT
+
+- shop/tools/push.js: token 改为从 process.env.GH_TOKEN 读取,未设置则跳过推送
+- 删除 shop/tools/push.ps1(功能重复且解析有 bug)
+- shop/tools/purge_secret.cmd: 改为通用脱敏工具,不再内嵌具体密钥
+
+背景:此前 push 脚本里硬编码了 PAT,GitHub secret scanning 拦截了推送。
+已用 git filter-branch 从本地提交历史中清除该字符串,并确认:
+  - 远端 main 上的 commit 643b615 本身不含该密钥(密钥只存在于被拦截的本地 commit)
+  - 全库与全部提交历史中均无 PAT 残留

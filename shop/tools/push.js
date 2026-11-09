@@ -1,9 +1,14 @@
 // 推送到 GitHub Pages
-// 注意:本机 127.0.0.1:7897 代理当前失效(监听但上游不通),
+// 用法: $env:GH_TOKEN='<your PAT>'; node push.js
+// 注意:本机 127.0.0.1:7897 代理当前失效(端口在监听但上游不通),
 //       github 直连可用 -> 推送时禁用代理
 const { spawnSync } = require('child_process');
 const ROOT = String.raw`C:\Users\64549\.minimax\大健康公司`;
-const TOKEN = 'GH_TOKEN_FROM_ENV';
+const TOKEN = process.env.GH_TOKEN || '';
+if (!TOKEN) {
+  console.error('缺少环境变量 GH_TOKEN,已跳过推送。');
+  process.exit(2);
+}
 const URL = `https://${TOKEN}@github.com/huangwei361/housheng-website.git`;
 
 const env = { ...process.env };
