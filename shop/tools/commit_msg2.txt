@@ -1,0 +1,12 @@
+fix(shop): 修复首页栏目未居中 — .section 的 margin 覆盖了 .container 的 margin:0 auto
+
+问题:商城首页 <section class="container section"> 的水平外边距被
+      .section{margin:30px 0} 覆盖(同特异性、后定义优先),
+      导致所有栏目容器左贴边、右侧留白 134px,整页视觉不居中。
+修复:.section 改为 margin:30px auto,保留垂直 30px 间距同时恢复水平自动外边距。
+
+验证:CDP 量测 12 个 .container 与 6 个栅格容器
+     全部收敛到 left=67/right=1347,栅格 left=87/right=1327,与导航栏完全对齐。
+     内容站(website/)经同一量测确认无此问题。
+
+另:Service Worker 缓存版本 v3 -> v4,确保 CSS 立即生效。

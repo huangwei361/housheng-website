@@ -1,27 +1,32 @@
-feat(site): 全站真实摄影图接线 + 真实商品优先 + 修复 banner 截断与 SW 缓存
+feat(site): 全站真实摄影图 + 完整商品宣传图 + banner 截断修复
 
-图片资产
-- 接入火山方舟 Seedream 5.0 Pro,生成 124 张真实摄影感配图(统一"真实纪实摄影"风格,禁插画/3D/文字水印)
-- 裁出 9 张干净真实商品图(clean-*.jpg),从供应商详情页海报去除文案/角标/关闭按钮
-- 后处理统一转 progressive JPEG q82,最宽 1600px
+【商品宣传图 · 保持完整性】
+- 12 个授权商品改用完整供应商宣传图(full-*.jpg),不再用紧裁商品特写
+- 宣传图只抹除 UI 残留:右下角页码角标(1/11 等)用 OpenCV TELEA 内容感知修复,
+  右上角关闭按钮 × 用中值滤波抹除;商品本体、品牌 logo、卖点文案全部保留
+- 商城 banner 配图 / 商品卡 / 内容站首页卡位 全部改为整张宣传图不裁切
+  (内容站新增 .promo 样式 object-fit:contain + 白底留白)
 
-真实商品优先
+【真实摄影图】
+- 火山方舟 Seedream 5.0 Pro 生成 124 张真实纪实摄影图(禁插画/3D/文字水印),
+  后处理统一 progressive JPEG q82 / 最宽 1600px,共 9.74MB
+- 7 个页面 46 张 card-image 卡片大图 + 6 个业务页 18 处特性图标
+  + 商城 4 处承诺图标 / 6 处服务图标 / 4 处空状态 / 6 张分类栅格图
+  按出现顺序映射接线(避免同 emoji 歧义),共 88 处
+
+【真实商品优先】
 - 商城 24 个 SKU 重排:12 个真实授权实拍在前,12 个生成图在后
-- 商城首页限时秒杀改为真实商品
-- 内容站首页 13 张卡图:能上真实商品的位置一律用真实实拍
+- 商城首页限时秒杀、banner 全部换成真实商品
+- 内容站首页公共营养学 / 运动健康 / 营养商城 三张卡直接用真实商品宣传图
 
-占位图替换
-- 7 个页面 46 张 card-image 卡片大图 → 按出现顺序映射,避免同 emoji 歧义
-- 6 个业务页 18 处特性图标 → 卡片顶部 150px 照片
-- 内容站 7 处圆形图标、商城 4 处承诺图标、6 处服务图标、4 处空状态 → 真实照片
-- 商城首页六大分类栅格 → 6 张品类实拍图
-
-修复
-- 商城首页 banner 轮播文字截断:容器改 min-height+height:auto,文案提为 .banner-copy 独立层
-- 移动端回归:#heroBanners 固定 280px 会重新截断,改 height:auto+min-height
-- Service Worker 图片由 cache-first 改 stale-while-revalidate,缓存版本升 v2
+【修复】
+- 商城首页 banner 轮播文字截断:容器改 min-height + height:auto,
+  文案提为 .banner-copy 独立层;移动端 #heroBanners 固定 280px 重新截断改 height:auto
+- Service Worker 图片由 cache-first 改 stale-while-revalidate,缓存版本升 v3
 - 60 个详情页样式表路径 ../style.css、85 处 manifest 路径修正
-- 合规:失眠页"国际公认治疗失眠首选"等疗效宣称改为"非药物干预首选"
+- 合规:失眠页"国际公认治疗失眠首选"等疗效宣称改为"非药物干预首选",
+  "家庭治疗"改为"家庭辅导"
 
-清理
+【清理】
 - 移除会被发布到 GitHub Pages 的开发残留(website/shop/tools/ 测试脚本与日志)
+- .gitignore 补充 website/shop/tools/ 与 shop/smoke/
