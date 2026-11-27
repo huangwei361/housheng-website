@@ -38,6 +38,13 @@ preview-*.jpg
 preview_*.jpg
 ppt_preview-*.jpg
 website_preview/
+# 根目录一次性 node 修复/注入脚本(用完即弃)
+add_news_link.js
+fix_links.js
+fix_sw.js
+fix_sw2.js
+inject_darkmode.js
+upgrade_seo_pwa.js
 
 # 任何下划线开头的临时文件
 **/_*.py
@@ -110,6 +117,11 @@ website/shop/tools/_*.html
 website/shop/README.md
 # 营养手册(独立项目,不入仓)
 营养手册/
+
+# 每日营养跟踪(独立项目,暂不入仓;确定挂站时删掉下一行再提交)
+每日营养跟踪/
+# 原始订单截图仅作本地留档,不上传网站(即使上面那行删了也保持忽略)
+每日营养跟踪/原始记录/
 
 # 商城目录内的开发残留脚本(不随站点发布)
 website/shop/tools/
