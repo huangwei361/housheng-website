@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="auto">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>厚生 · 每日营养跟踪</title>
+<meta name="description" content="厚生 HOUSHENG 每日营养跟踪：记录一日三餐，核算热量与营养素，查看分析建议与长期趋势。">
+<meta name="theme-color" content="#006d77">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23006d77'/%3E%3Cpath d='M32 14c9 6 13 12 13 19s-5 12-13 17c-8-5-13-10-13-17s4-13 13-19z' fill='%2383c5be'/%3E%3Ccircle cx='32' cy='32' r='4.5' fill='%23edf6f9'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ============ 顶栏 ============ -->
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 64 64" width="34" height="34">
+          <circle cx="32" cy="32" r="30" fill="#006d77"/>
+          <path d="M32 13c9.5 6.4 13.5 12.6 13.5 19.6S40 44.6 32 50c-8-5.4-13.5-11.2-13.5-17.4S22.5 19.4 32 13z" fill="#83c5be"/>
+          <circle cx="32" cy="32" r="4.6" fill="#edf6f9"/>
+        </svg>
+      </span>
+      <span class="brand-txt">
+        <b>厚生 HOUSHENG</b>
+        <i>每日营养跟踪</i>
+      </span>
+    </div>
+    <div class="topbar-act">
+      <a class="topbar-back" href="../index.html" title="返回厚生官网首页">官网首页</a>
+      <button class="icon-btn" id="themeBtn" title="切换深浅色" aria-label="切换深浅色">◐</button>
+      <button class="icon-btn" id="dataBtn" title="数据管理（导入/导出）" aria-label="数据管理">⚙</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- ============ 用法提示 ============ -->
+  <section class="notice" id="usageNotice">
+    <span class="notice-ico">📌</span>
+    <div class="notice-txt">
+      <b>用法：</b>把今天吃的菜饭发给我（照片或文字都行）→ 我把营养估算与分析建议写进
+      <code>data.js</code> → 你刷新这个页面就能看到；你也可以自己手动添加食物，两边会按日期合并。
+    </div>
+    <button class="notice-x" id="noticeClose" title="收起">×</button>
+  </section>
+
+  <!-- ============ 日期条 ============ -->
+  <section class="datebar">
+    <button class="date-nav" id="prevDay" title="前一天">‹</button>
+    <div class="date-main">
+      <input type="date" id="datePick" class="date-input">
+      <span class="date-sub" id="dateSub"></span>
+    </div>
+    <button class="date-nav" id="nextDay" title="后一天">›</button>
+    <button class="btn-ghost" id="todayBtn">回到今天</button>
+  </section>
+
+  <!-- ============ 当日分析与建议（置顶） ============ -->
+  <section class="card analysis" id="analysisBox"></section>
+
+  <!-- ============ 今日总览 ============ -->
+  <section class="overview card">
+    <div class="ring-box">
+      <svg viewBox="0 0 120 120" class="ring" aria-hidden="true">
+        <circle cx="60" cy="60" r="50" class="ring-bg"/>
+        <circle cx="60" cy="60" r="50" class="ring-fg" id="ringFg"/>
+      </svg>
+      <div class="ring-center">
+        <b id="kcalNow">0</b>
+        <span>kcal</span>
+        <i id="kcalLeft">—</i>
+      </div>
+    </div>
+    <div class="ov-main">
+      <div class="ov-title">
+        <h2 id="ovTitle">今日总览</h2>
+        <span class="pill" id="kcalPill">—</span>
+      </div>
+      <p class="ov-target" id="ovTarget"></p>
+      <div class="macro-grid" id="macroGrid"></div>
+      <div class="warn-list" id="warnList"></div>
+    </div>
+  </section>
+
+  <!-- ============ 快捷添加 ============ -->
+  <section class="quick card">
+    <div class="quick-head">
+      <h3>快捷添加</h3>
+      <span class="quick-tip">点一下加到「当前选中餐次」，再在餐次里改分量</span>
+    </div>
+    <div class="quick-row" id="quickRow"></div>
+  </section>
+
+  <!-- ============ 餐次 ============ -->
+  <section class="meals" id="mealWrap"></section>
+
+  <!-- ============ 每日记录 ============ -->
+  <section class="card metrics">
+    <h3 class="sec-title">每日记录</h3>
+    <div class="metric-grid">
+      <label class="metric"><span>体重 (kg)</span><input type="number" step="0.1" id="mWeight" placeholder="70.0"></label>
+      <label class="metric"><span>饮水 (ml)</span><input type="number" step="100" id="mWater" placeholder="1500"></label>
+      <label class="metric"><span>睡眠 (h)</span><input type="number" step="0.5" id="mSleep" placeholder="7.0"></label>
+      <label class="metric"><span>运动</span><input type="text" id="mExercise" placeholder="快走 30 分钟"></label>
+    </div>
+    <label class="note-line">
+      <span>当天备注</span>
+      <textarea id="mNote" rows="2" placeholder="今天身体感受、应酬、加班、外食……"></textarea>
+    </label>
+  </section>
+
+  <!-- ============ 趋势 ============ -->
+  <section class="card trend">
+    <h3 class="sec-title">近 14 天趋势</h3>
+    <div class="trend-legend">
+      <span><i class="lg lg-kcal"></i>热量</span>
+      <span><i class="lg lg-target"></i>目标</span>
+      <span><i class="lg lg-pro"></i>蛋白达成率</span>
+    </div>
+    <div class="chart" id="chart"></div>
+    <div class="stat-row" id="statRow"></div>
+    <div class="hist-table-wrap">
+      <table class="hist-table">
+        <thead><tr><th>日期</th><th>热量</th><th>蛋白</th><th>碳水</th><th>脂肪</th><th>纤维</th><th>钠</th><th>达标</th></tr></thead>
+        <tbody id="histBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ============ 我的档案 ============ -->
+  <section class="card profile">
+    <h3 class="sec-title">我的档案与目标</h3>
+    <p class="sec-desc">填一次即可，之后热量和各项营养目标自动计算。所有数据只存在你自己的浏览器里。</p>
+    <div class="prof-grid">
+      <label class="metric"><span>性别</span>
+        <select id="pSex"><option value="male">男</option><option value="female">女</option></select>
+      </label>
+      <label class="metric"><span>年龄</span><input type="number" id="pAge" min="10" max="100" step="1"></label>
+      <label class="metric"><span>身高 (cm)</span><input type="number" id="pHeight" step="0.5"></label>
+      <label class="metric"><span>体重 (kg)</span><input type="number" id="pWeight" step="0.1"></label>
+      <label class="metric"><span>活动量</span>
+        <select id="pActivity">
+          <option value="1.2">久坐（几乎不运动）</option>
+          <option value="1.375">轻度（每周 1–3 次）</option>
+          <option value="1.55">中度（每周 3–5 次）</option>
+          <option value="1.725">高强度（每周 6–7 次）</option>
+          <option value="1.9">极高（体力劳动/双练）</option>
+        </select>
+      </label>
+      <label class="metric"><span>目标</span>
+        <select id="pMode">
+          <option value="cut">减脂（热量 ×0.8）</option>
+          <option value="keep">维持（热量 ×1.0）</option>
+          <option value="gain">增肌（热量 ×1.1）</option>
+        </select>
+      </label>
+    </div>
+    <div class="tcalc" id="tcalc"></div>
+    <details class="override">
+      <summary>手动覆盖目标值（不填就按公式自动算）</summary>
+      <div class="prof-grid">
+        <label class="metric"><span>热量 (kcal)</span><input type="number" id="oKcal" step="10" placeholder="自动"></label>
+        <label class="metric"><span>蛋白 (g)</span><input type="number" id="oProtein" step="5" placeholder="自动"></label>
+        <label class="metric"><span>碳水 (g)</span><input type="number" id="oCarbs" step="5" placeholder="自动"></label>
+        <label class="metric"><span>脂肪 (g)</span><input type="number" id="oFat" step="5" placeholder="自动"></label>
+      </div>
+    </details>
+  </section>
+
+  <footer class="foot">
+    <p>本页数据为家常饮食的估算值，仅用于日常自我管理参考，不构成医疗、诊断或营养处方建议。如有慢性病、孕期、术后恢复等情况，请以临床营养师或医生的方案为准。</p>
+    <p class="foot-sub">厚生 HOUSHENG · 厚生万物 · 养心养身</p>
+  </footer>
+</main>
+
+<!-- ============ 添加食物弹窗 ============ -->
+<div class="modal" id="foodModal" aria-hidden="true">
+  <div class="modal-back" data-close="1"></div>
+  <div class="modal-panel">
+    <header class="modal-head">
+      <h3 id="modalTitle">添加到 早餐</h3>
+      <button class="icon-btn" data-close="1" aria-label="关闭">×</button>
+    </header>
+
+    <div class="tabs">
+      <button class="tab active" data-tab="search">搜索食物</button>
+      <button class="tab" data-tab="manual">手动录入</button>
+    </div>
+
+    <div class="tab-body" id="tabSearch">
+      <input type="search" id="foodSearch" class="search" placeholder="输入食物名，如 鸡胸肉 / 米饭 / 奶茶">
+      <div class="cats" id="catRow"></div>
+      <div class="food-results" id="foodResults"></div>
+    </div>
+
+    <div class="tab-body hidden" id="tabManual">
+      <div class="mf-grid">
+        <label class="metric span2"><span>名称</span><input type="text" id="mfName" placeholder="如：妈妈做的红烧肉"></label>
+        <label class="metric"><span>重量 (g)</span><input type="number" id="mfGrams" step="1" value="200"></label>
+        <label class="metric"><span>热量 (kcal)</span><input type="number" id="mfKcal" step="1" value="0"></label>
+        <label class="metric"><span>蛋白 (g)</span><input type="number" id="mfProtein" step="0.1" value="0"></label>
+        <label class="metric"><span>碳水 (g)</span><input type="number" id="mfCarbs" step="0.1" value="0"></label>
+        <label class="metric"><span>脂肪 (g)</span><input type="number" id="mfFat" step="0.1" value="0"></label>
+        <label class="metric"><span>纤维 (g)</span><input type="number" id="mfFiber" step="0.1" value="0"></label>
+        <label class="metric"><span>钠 (mg)</span><input type="number" id="mfSodium" step="1" value="0"></label>
+        <label class="metric"><span>糖 (g)</span><input type="number" id="mfSugar" step="0.1" value="0"></label>
+      </div>
+    </div>
+
+    <div class="portion hidden" id="portionBox">
+      <div class="portion-head">
+        <span id="portionName"></span>
+        <span class="portion-base" id="portionBase"></span>
+      </div>
+      <div class="portion-ctrl">
+        <div class="mults" id="multRow"></div>
+        <label class="metric inline"><span>克数</span><input type="number" id="pfGrams" step="1" min="1"></label>
+      </div>
+      <div class="preview" id="pfPreview"></div>
+    </div>
+
+    <footer class="modal-foot">
+      <span class="modal-hint" id="modalHint">选择食物后按份量添加</span>
+      <button class="btn-ghost" data-close="1">取消</button>
+      <button class="btn-primary" id="confirmAdd" disabled>加入</button>
+    </footer>
+  </div>
+</div>
+
+<!-- ============ 数据管理弹窗 ============ -->
+<div class="modal" id="dataModal" aria-hidden="true">
+  <div class="modal-back" data-close="1"></div>
+  <div class="modal-panel narrow">
+    <header class="modal-head">
+      <h3>数据管理</h3>
+      <button class="icon-btn" data-close="1" aria-label="关闭">×</button>
+    </header>
+    <div class="modal-body">
+      <p class="modal-desc">你的记录存在浏览器本地。换设备、清缓存前先导出备份。</p>
+      <div class="data-btns">
+        <button class="btn-primary" id="btnExportJson">导出 JSON 备份</button>
+        <button class="btn-ghost" id="btnImportJson">导入 JSON</button>
+        <button class="btn-ghost" id="btnExportCsv">导出 CSV（近 30 天）</button>
+        <button class="btn-ghost" id="btnHideDemo">隐藏示例数据</button>
+        <button class="btn-danger" id="btnReset">清空我的记录</button>
+      </div>
+      <input type="file" id="fileImport" accept=".json,application/json" hidden>
+      <p class="modal-desc small" id="dataStat"></p>
+    </div>
+  </div>
+</div>
+
+<script src="foods.js"></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

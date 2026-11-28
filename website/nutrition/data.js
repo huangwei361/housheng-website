@@ -1,0 +1,141 @@
+/* 厚生 · 每日营养跟踪 —— 数据文件
+ *
+ * 这个文件由 Mavis（MiniMax 直连小秘书）维护：你把每天的菜饭发给我，
+ * 我把「营养估算 + 分析建议」写进这里，你在页面刷新就能看到。
+ *
+ * 页面同时支持你自己手动添加食物（存在浏览器本地），
+ * 两边按日期合并：本地手动记录优先，同一条目以本地为准。
+ *
+ * 结构：
+ *   days['YYYY-MM-DD'] = {
+ *     demo: true,            // 标记为示例数据，可在页面一键隐藏
+ *     meals: { breakfast:[], lunch:[], dinner:[], snack:[] },
+ *     analysis: { by, summary, tips:[], tags:[] },
+ *     metrics: { weight, water, sleep, exercise },
+ *     note: '当天备注'
+ *   }
+ *
+ * 单条记录字段：
+ *   { id, name, grams, kcal, protein, carbs, fat, fiber, sodium, sugar, source:'ai'|'self', note }
+ */
+window.NUTRITION_DATA = {
+  version: 1,
+  updatedAt: '2026-11-27',
+  profileHint: {
+    note: '页面「我的档案」里的默认值，已按本人情况填好（男 / 47 岁 / 170cm / 75kg / 中等活动 / 维持）。',
+    sex: 'male', age: 47, height: 170, weight: 75, activity: 1.55, mode: 'keep'
+  },
+
+  days: {
+    /* ===== 示例数据：看完可点页面顶部「隐藏示例数据」 ===== */
+    '2026-11-20': {
+      demo: true,
+      meals: {
+        breakfast: [
+          { id: 'd-b1', name: '小米南瓜粥', grams: 300, kcal: 156, protein: 3.9, carbs: 33.2, fat: 2.1, fiber: 2.4, sodium: 9, sugar: 2.4, source: 'ai' },
+          { id: 'd-b2', name: '鸡蛋（煮）', grams: 55, kcal: 79, protein: 7.3, carbs: 0.8, fat: 4.8, fiber: 0, sodium: 72, sugar: 0.4, source: 'ai' },
+          { id: 'd-b3', name: '全脂牛奶', grams: 250, kcal: 163, protein: 8.3, carbs: 12.3, fat: 9.0, fiber: 0, sodium: 108, sugar: 12.5, source: 'ai' },
+          { id: 'd-b4', name: '全麦面包', grams: 70, kcal: 172.2, protein: 6.3, carbs: 30.1, fat: 2.38, fiber: 4.55, sodium: 315, sugar: 2.8, source: 'ai' }
+        ],
+        lunch: [
+          { id: 'd-l1', name: '杂粮饭', grams: 200, kcal: 233.3, protein: 6.4, carbs: 46.93, fat: 1.87, fiber: 3.47, sodium: 5.3, sugar: 0.53, source: 'ai' },
+          { id: 'd-l2', name: '香煎鸡胸肉', grams: 120, kcal: 159.6, protein: 29.52, carbs: 3.0, fat: 6.0, fiber: 0, sodium: 72, sugar: 0, source: 'ai' },
+          { id: 'd-l3', name: '清炒西兰花', grams: 200, kcal: 160, protein: 9.0, carbs: 12.0, fat: 8.0, fiber: 4.0, sodium: 500, sugar: 5.0, source: 'ai' },
+          { id: 'd-l4', name: '凉拌黄瓜', grams: 150, kcal: 67.5, protein: 1.5, carbs: 6.0, fat: 3.75, fiber: 1.05, sodium: 450, sugar: 3.75, source: 'ai' }
+        ],
+        dinner: [
+          { id: 'd-d1', name: '米饭（熟）', grams: 200, kcal: 232, protein: 5.2, carbs: 51.8, fat: 0.6, fiber: 0.6, sodium: 4, sugar: 0.4, source: 'ai' },
+          { id: 'd-d2', name: '清蒸鲈鱼', grams: 150, kcal: 157.5, protein: 27.9, carbs: 0, fat: 5.1, fiber: 0, sodium: 216, sugar: 0, source: 'ai' },
+          { id: 'd-d3', name: '蒜蓉菠菜', grams: 150, kcal: 68, protein: 3.9, carbs: 6.8, fat: 2.6, fiber: 2.6, sodium: 128, sugar: 0.6, source: 'ai' },
+          { id: 'd-d4', name: '蒸蛋羹', grams: 150, kcal: 127.5, protein: 12.0, carbs: 2.25, fat: 7.5, fiber: 0, sodium: 180, sugar: 0.75, source: 'ai' }
+        ],
+        snack: [
+          { id: 'd-s1', name: '苹果', grams: 200, kcal: 106, protein: 0.4, carbs: 27.0, fat: 0.4, fiber: 3.4, sodium: 6, sugar: 20.8, source: 'ai' },
+          { id: 'd-s2', name: '无糖酸奶', grams: 150, kcal: 108, protein: 3.75, carbs: 13.95, fat: 4.05, fiber: 0, sodium: 60, sugar: 9, source: 'ai' },
+          { id: 'd-s3', name: '核桃仁', grams: 15, kcal: 98.1, protein: 2.24, carbs: 2.06, fat: 8.82, fiber: 1.43, sodium: 3, sugar: 0.39, source: 'ai' }
+        ]
+      },
+      analysis: {
+        by: 'Mavis · MiniMax 直连小秘书',
+        summary: '结构很干净的一天：三餐定时、每餐都有优质蛋白、没有外食和含糖饮料，蔬菜约 500g 达标。热量 2087 kcal，比目标低一点，整体偏精简；蛋白 128 g、纤维 23.5 g 都很好。小问题只有钠 2128 mg，略超上限。',
+        tips: [
+          '钠 2128 mg 略超上限，主要来自午餐两道菜的酱汁（950 mg）。同样做法的菜少放蚝油和酱油，能降 300–400 mg。',
+          '总糖 59 g 里有 45 g 是水果、牛奶、酸奶的天然糖，不用刻意减。真正要盯的添加糖今天一点都没有，保持住。',
+          '纤维 23.5 g，离 25 g 还差一点。加半根玉米或一份秋葵就够。',
+          '饮水 1600 ml 偏少，建议补到 1800–2200 ml。'
+        ],
+        tags: ['结构优秀', '蛋白充足', '纤维接近达标', '钠略超', '无添加糖']
+      },
+      metrics: { weight: 70.4, water: 1600, sleep: 7.0, exercise: '快走 35 分钟' },
+      note: '示例数据，用于展示页面效果'
+    },
+
+    /* ===== 2026-11-25（周二）—— 全天外卖：老乡鸡 + 茶百道×2 + 绿茶餐厅 ===== */
+    '2026-11-25': {
+      meals: {
+        breakfast: [],
+        lunch: [
+          { id: 'd2511', name: '鸡汤清爽冒菜（不含米饭）', grams: 450, kcal: 330, protein: 18.0, carbs: 12.0, fat: 21.0, fiber: 4.0, sodium: 1600, sugar: 2.0, source: 'ai', note: '11:48 下单' },
+          { id: 'd2512', name: '小份米饭（180-200g）', grams: 190, kcal: 220, protein: 4.9, carbs: 49.2, fat: 0.6, fiber: 0.6, sodium: 4, sugar: 0.4, source: 'ai' },
+          { id: 'd2513', name: '红烧茄子（单人份·不配饭）', grams: 200, kcal: 280, protein: 2.2, carbs: 18.0, fat: 20.0, fiber: 3.5, sodium: 700, sugar: 9.0, source: 'ai' }
+        ],
+        dinner: [
+          { id: 'd2514', name: '东北大米饭', grams: 200, kcal: 232, protein: 5.2, carbs: 51.8, fat: 0.6, fiber: 0.6, sodium: 4, sugar: 0.4, source: 'ai', note: '17:47 下单' },
+          { id: 'd2515', name: '番茄炒鸡蛋', grams: 250, kcal: 210, protein: 11.0, carbs: 8.0, fat: 14.0, fiber: 1.5, sodium: 600, sugar: 5.0, source: 'ai' },
+          { id: 'd2516', name: '下饭土豆丝', grams: 200, kcal: 200, protein: 3.0, carbs: 32.0, fat: 8.0, fiber: 2.5, sodium: 550, sugar: 2.0, source: 'ai' },
+          { id: 'd2517', name: '家烧丝瓜', grams: 250, kcal: 180, protein: 2.5, carbs: 8.0, fat: 14.0, fiber: 2.5, sodium: 500, sugar: 5.0, source: 'ai' },
+          { id: 'd2518', name: '梅干菜红烧肉（迷你份）', grams: 100, kcal: 330, protein: 15.0, carbs: 4.0, fat: 27.0, fiber: 0.5, sodium: 800, sugar: 6.0, source: 'ai' }
+        ],
+        snack: [
+          { id: 'd2519', name: '茶百道「富得流油」（常规/小西米/0卡糖）', grams: 500, kcal: 190, protein: 5.0, carbs: 32.0, fat: 3.5, fiber: 0, sodium: 150, sugar: 6.0, source: 'ai', note: '12:01 下单' },
+          { id: 'd2520', name: '奶麻薯（分装）', grams: 50, kcal: 100, protein: 1.5, carbs: 17.0, fat: 2.5, fiber: 0, sodium: 40, sugar: 10.0, source: 'ai', note: '12:01 下单' },
+          { id: 'd2521', name: '杨枝甘露（大杯/0卡糖）', grams: 700, kcal: 270, protein: 3.0, carbs: 45.0, fat: 9.5, fiber: 0, sodium: 120, sugar: 32.0, source: 'ai', note: '20:48 下单' }
+        ]
+      },
+      analysis: {
+        by: 'Mavis · MiniMax 直连小秘书',
+        summary: '热量 2542 kcal，基本踩在目标上，蔬菜约 600 g 也不少见。但有两个问题：钠 5070 mg，是上限的 2.5 倍（约 13 g 盐）；早餐没吃，蛋白质只有 71 g，离目标 113 g 差不少。热量不用管，盐和吃饭节奏才是问题。',
+        tips: [
+          '钠 5070 mg 的大头：冒菜汤底 1600 mg、红烧菜酱汁 700 mg、卤汁 800 mg。点餐备注「少盐少油、汤别喝」，一天能降 400–600 mg。',
+          '明天早上补一顿：一碗粥 + 1 个蛋 + 1 杯奶，约 300 kcal、蛋白 15 g，全天就稳了。',
+          '奶茶一天只留一杯，小料（西米、奶麻薯）去掉，糖 78 g 能降到 40 g 左右。',
+          '纤维只有 15.7 g，不到目标 25 g 的一半。把一顿白米饭换成杂粮饭或红薯，能补 5–8 g。'
+        ],
+        tags: ['全外食', '钠严重超标', '无早餐', '蛋白偏低', '蔬菜充足']
+      }
+    },
+
+    /* ===== 2026-11-26（周三）—— 德华楼早餐 + 桃兔井晚餐 + 茶百道 ===== */
+    '2026-11-26': {
+      meals: {
+        breakfast: [
+          { id: 'd2611', name: '茶叶卤鸡蛋（3个）', grams: 165, kcal: 480, protein: 40.5, carbs: 4.8, fat: 27.6, fiber: 0, sodium: 1200, sugar: 1.8, source: 'ai', note: '10:51 下单' },
+          { id: 'd2612', name: '高蛋白豆浆拿铁', grams: 500, kcal: 150, protein: 8.0, carbs: 12.0, fat: 6.0, fiber: 0, sodium: 50, sugar: 1.0, source: 'ai' },
+          { id: 'd2613', name: '原汤宽粉（1碗·不辣）', grams: 500, kcal: 330, protein: 5.0, carbs: 70.0, fat: 1.5, fiber: 2.0, sodium: 1200, sugar: 3.0, source: 'ai' }
+        ],
+        lunch: [],
+        dinner: [
+          { id: 'd2614', name: '肥牛鸡排双拼饭（1人份）', grams: 500, kcal: 700, protein: 40.0, carbs: 75.0, fat: 25.0, fiber: 3.0, sodium: 1200, sugar: 4.0, source: 'ai', note: '18:15 下单' },
+          { id: 'd2615', name: '深海鳕鱼排（2个）', grams: 120, kcal: 200, protein: 18.0, carbs: 12.0, fat: 10.0, fiber: 0.5, sodium: 450, sugar: 1.0, source: 'ai' },
+          { id: 'd2616', name: '爆浆豆腐（4个）', grams: 160, kcal: 190, protein: 8.5, carbs: 15.0, fat: 10.5, fiber: 1.0, sodium: 520, sugar: 2.0, source: 'ai' },
+          { id: 'd2617', name: '温泉蛋（2个）', grams: 110, kcal: 288, protein: 26.6, carbs: 3.0, fat: 17.6, fiber: 0, sodium: 262, sugar: 0.8, source: 'ai' }
+        ],
+        snack: [
+          { id: 'd2618', name: '维斯那苹果奶绿（大杯/常规）', grams: 700, kcal: 310, protein: 5.0, carbs: 50.0, fat: 11.0, fiber: 0, sodium: 130, sugar: 40.0, source: 'ai', note: '20:04 下单' },
+          { id: 'd2619', name: '椰果（分装）', grams: 30, kcal: 25, protein: 0, carbs: 6.0, fat: 0, fiber: 0, sodium: 5, sugar: 3.0, source: 'ai', note: '20:04 下单' }
+        ]
+      },
+      analysis: {
+        by: 'Mavis · MiniMax 直连小秘书',
+        summary: '蛋白质 152 g，很充足。热量 2673 kcal，比目标高一点。但蔬菜只有约 250 g、纤维 6.5 g，离 25 g 下限差得远；钠 5020 mg，还是上限的 2.5 倍。最该改的是午饭——早餐 10:51 吃完，到 18:15 才有晚饭，中间空着 7 个多小时。',
+        tips: [
+          '今天最该改的是午饭：中间空着 7 个多小时。加班再忙也塞一口面包或一盒牛奶，别让晚饭硬扛。',
+          '钠 5020 mg 的三个大头：茶叶卤蛋 3 个约 1200 mg、原汤宽粉汤底约 1200 mg、双拼饭酱汁约 1200 mg。卤蛋换白水蛋省 600–700 mg，汤别喝光、酱汁少一半。',
+          '蔬菜约 250 g、纤维 6.5 g 都偏低。加一份深色蔬菜，或把一半白米饭换成杂粮饭，约能补 3–5 g 纤维。',
+          '糖 57 g 几乎全来自那杯苹果奶绿。换无糖茶或纯牛奶，能省下大半。'
+        ],
+        tags: ['蛋白质充足', '钠严重超标', '纤维很低', '蔬菜偏少', '漏一顿午饭']
+      }
+    }
+  }
+};

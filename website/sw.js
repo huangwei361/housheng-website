@@ -3,7 +3,7 @@
 //   - HTML:  network-first(回退 cache)  →  保留最新内容
 //   - CSS/JS/SVG/font: stale-while-revalidate  →  快速加载同时后台更新
 //   - 图片:  stale-while-revalidate  →  换图后能自动更新(不再 cache-first 永久锁定旧图)
-const CACHE = 'housheng-v5';
+const CACHE = 'housheng-v6';
 const PRECACHE = [
   './',
   './index.html',
@@ -12,6 +12,7 @@ const PRECACHE = [
   './logo-mark.svg',
   './manifest.json',
   './corporate.html',
+  './nutrition/index.html',
 ];
 
 self.addEventListener('install', e => {
