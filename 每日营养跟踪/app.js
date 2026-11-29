@@ -285,22 +285,81 @@
     return out;
   }
 
+  /* ---------------- 单道菜：营养组成 + 优缺点 ----------------
+     优缺点按「当天缺什么 / 当天超什么」来算：
+       优点 = 这道菜补上了当天的缺口（蛋白/碳水/纤维），或本身低钠、低糖、热量不高
+       缺点 = 这道菜把当天的超标项推高（钠/糖/脂肪/热量），或一点纤维都没有
+     这样任何一道菜、以后新加的菜都能自动有分析，不必手写。 */
+  function dishVerdict(it, day, tg) {
+    const t = totals(day.meals);
+    const pros = [], cons = [];
+    const pct = (v, base) => base > 0 ? Math.round(v / base * 100) : 0;
+    const gapP = Math.max(0, tg.protein - t.protein);
+    const gapC = Math.max(0, tg.carbs - t.carbs);
+    const gapF = Math.max(0, tg.fiber - t.fiber);
+
+    /* 优点：补上当天缺的东西 */
+    if (it.protein >= 8 && gapP >= 5) pros.push({ l: '补蛋白', t: '补蛋白：' + r1(it.protein) + ' g，全天还差 ' + r0(gapP) + ' g' });
+    if (it.carbs >= 15 && gapC >= 20) pros.push({ l: '补碳水', t: '补碳水：' + r1(it.carbs) + ' g，全天还差 ' + r0(gapC) + ' g' });
+    if (it.fiber >= 1.5 && gapF >= 5) pros.push({ l: '补纤维', t: '补纤维：' + r1(it.fiber) + ' g，全天还差 ' + r0(gapF) + ' g' });
+    if (it.sodium <= 150) pros.push({ l: '低钠', t: '钠很少：' + r0(it.sodium) + ' mg，不给盐分添负担' });
+    if (it.sugar <= 3) pros.push({ l: '低糖', t: '糖很少：' + r1(it.sugar) + ' g' });
+    if (it.kcal <= 200) pros.push({ l: '热量不高', t: '热量不高：' + r0(it.kcal) + ' kcal' });
+
+    /* 缺点：把当天的超标项推高 */
+    if (it.sodium >= 500) cons.push({ l: '钠高', t: '钠高：' + r0(it.sodium) + ' mg，占全天 ' + pct(it.sodium, t.sodium) + '%' });
+    if (it.sugar >= 10) cons.push({ l: '糖多', t: '糖多：' + r1(it.sugar) + ' g' });
+    if (it.fat >= 15) cons.push({ l: '脂肪高', t: '脂肪高：' + r1(it.fat) + ' g，占全天 ' + pct(it.fat, t.fat) + '%' });
+    if (it.kcal >= 400) cons.push({ l: '热量占大头', t: '热量占大头：' + r0(it.kcal) + ' kcal，占全天 ' + pct(it.kcal, t.kcal) + '%' });
+    if (!it.fiber && it.grams >= 100) cons.push({ l: '没有纤维', t: '没有膳食纤维，这道菜得配一份蔬菜' });
+
+    return { pros: pros.slice(0, 2), cons: cons.slice(0, 2), t: t };
+  }
+
+  function dishDetailHTML(it, day, tg) {
+    const v = dishVerdict(it, day, tg);
+    const pct = (x, base) => base > 0 ? Math.round(x / base * 100) : 0;
+    const cells = [
+      ['热量', r0(it.kcal) + ' kcal', '占全天 ' + pct(it.kcal, v.t.kcal) + '%'],
+      ['蛋白质', r1(it.protein) + ' g', '占全天 ' + pct(it.protein, v.t.protein) + '%'],
+      ['碳水', r1(it.carbs) + ' g', '占全天 ' + pct(it.carbs, v.t.carbs) + '%'],
+      ['脂肪', r1(it.fat) + ' g', '占全天 ' + pct(it.fat, v.t.fat) + '%'],
+      ['膳食纤维', r1(it.fiber) + ' g', '目标 ' + tg.fiber],
+      ['糖', r1(it.sugar) + ' g', '参考 ' + tg.sugar],
+      ['钠', r0(it.sodium) + ' mg', '上限 ' + tg.sodium],
+      ['份量', (it.grams || '—') + ' g', it.source === 'ai' ? '估算' : '自己录的']
+    ];
+    const verdict = (v.pros.length ? v.pros[0].l : '其他方面正常') +
+      (v.cons.length ? '，但' + v.cons[0].l : '，没有明显短板');
+    return '<div class="fr-detail">' +
+      '<div class="fd-verdict">' + esc(verdict) + '</div>' +
+      '<div class="fd-grid">' + cells.map(c =>
+        '<div class="fd-cell"><span>' + c[0] + '</span><b>' + c[1] + '</b><i>' + c[2] + '</i></div>').join('') + '</div>' +
+      '<div class="fd-line good"><span class="fd-tag">优点</span><p>' +
+      (v.pros.length ? v.pros.map(x => esc(x.t)).join('；') : '没有明显优点') + '</p></div>' +
+      '<div class="fd-line bad"><span class="fd-tag">缺点</span><p>' +
+      (v.cons.length ? v.cons.map(x => esc(x.t)).join('；') : '没有明显缺点') + '</p></div>' +
+      '</div>';
+  }
+
   /* ---------------- 渲染：餐次 ---------------- */
-  function renderMeals(day) {
+  function renderMeals(day, tg) {
     $('#mealWrap').innerHTML = MEAL_DEFS.map(m => {
       const items = day.meals[m.key] || [];
       const s = totals({ x: items });
       const rows = items.length ? items.map(it =>
         '<li class="food-row" data-meal="' + m.key + '" data-id="' + esc(it.id) + '">' +
-        '<div class="fr-main"><span class="fr-name">' + esc(it.name) +
+        '<div class="fr-main" title="点一下看这道菜的营养组成和优缺点"><span class="fr-name">' + esc(it.name) +
         (it.source === 'ai' ? ' <i class="fr-est">· 估算</i>' : '') +
-        '</span><span class="fr-portion">' + esc(it.grams || '—') + 'g' + (it.note ? ' · ' + esc(it.note) : '') + '</span></div>' +
+        '<span class="fr-caret">▾</span></span><span class="fr-portion">' + esc(it.grams || '—') + 'g' + (it.note ? ' · ' + esc(it.note) : '') + '</span></div>' +
         '<div class="fr-nums"><b>' + r0(it.kcal) + '</b><span>kcal</span>' +
         '<span class="fr-macro">P ' + r1(it.protein) + ' · C ' + r1(it.carbs) + ' · F ' + r1(it.fat) + '</span></div>' +
         '<div class="fr-act">' +
         '<button class="btn-icon" data-action="edit" title="修改">改</button>' +
         '<button class="btn-icon danger" data-action="del" title="删除">删</button>' +
-        '</div></li>'
+        '</div>' +
+        dishDetailHTML(it, day, tg) +
+        '</li>'
       ).join('') : '<li class="food-empty">还没有记录 —— 发给我，或点「+ 加食物」</li>';
       return '<section class="meal-card">' +
         '<header class="meal-head"><span class="meal-icon">' + m.icon + '</span><h3>' + m.label + '</h3>' +
@@ -533,7 +592,7 @@
     const day = getDay(state.date);
     const tg = computeTargets(state.profile);
     renderOverview(day, tg);
-    renderMeals(day);
+    renderMeals(day, tg);
     renderAnalysis(day, tg);
     renderMetrics(day);
     renderTrend(tg);
@@ -792,6 +851,13 @@
       if (e.target.closest('[data-close]')) {
         const m = e.target.closest('.modal');
         if (m) closeModal(m.id);
+        return;
+      }
+      /* 点菜名展开这道菜的「营养组成 + 优缺点」 */
+      const frMain = e.target.closest('.fr-main');
+      if (frMain) {
+        const row = frMain.closest('.food-row');
+        if (row) row.classList.toggle('open');
       }
     });
 
