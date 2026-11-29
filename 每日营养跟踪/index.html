@@ -256,5 +256,22 @@
 <script src="foods.js"></script>
 <script src="data.js"></script>
 <script src="app.js"></script>
+<script>
+/* 官网的 Service Worker 会缓存本目录的文件。饮食数据每天都在变，
+   所以这里主动检查更新：一旦新版本装好，自动刷新一次，保证看到的是最新记录。 */
+if ('serviceWorker' in navigator) {
+  var reloading = false;
+  navigator.serviceWorker.addEventListener('controllerchange', function () {
+    if (reloading) return;
+    reloading = true;
+    location.reload();
+  });
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.getRegistration().then(function (reg) {
+      if (reg) reg.update();
+    }).catch(function () {});
+  });
+}
+</script>
 </body>
 </html>
