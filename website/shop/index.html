@@ -269,7 +269,7 @@ document.getElementById("advisorGrid").innerHTML = HS.advisors.map(a => `
 document.getElementById("careGrid").innerHTML = HS.products.filter(p => p.cat==="慢病养护").map(HS.productCard).join("");
 </script>
 
-<script src="../darkmode.js"></script>
+<script src="../darkmode.js?v=10"></script>
 <script>
 if('serviceWorker' in navigator){
   navigator.serviceWorker.register('../sw.js').catch(()=>{});

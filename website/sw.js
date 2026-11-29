@@ -1,13 +1,18 @@
 // 厚生 HOUSHENG - Service Worker
 // 策略:
-//   - HTML:  network-first(回退 cache)  →  保留最新内容
-//   - CSS/JS/SVG/font: stale-while-revalidate  →  快速加载同时后台更新
-//   - 图片:  stale-while-revalidate  →  换图后能自动更新(不再 cache-first 永久锁定旧图)
-const CACHE = 'housheng-v9';
+//   - HTML / CSS / JS / 数据文件: network-first(回退 cache)
+//     GitHub Pages 的响应头是 Cache-Control: max-age=600(10 分钟),
+//     浏览器 HTTP 缓存 + 旧的 stale-while-revalidate 会把上一个版本的
+//     样式和脚本发给用户,表现为「网站改了但手机上看不到」。
+//     这里一律先走网络拿最新的,断网再回退本地缓存。
+//   - 所有 fetch 都带 cache:'reload',绕开 HTTP 缓存,保证拿到服务器上的真文件
+//   - 图片: stale-while-revalidate(先给缓存,后台悄悄换新)
+const CACHE = 'housheng-v10';
 const PRECACHE = [
   './',
   './index.html',
-  './style.css',
+  './style.css?v=10',
+  './darkmode.js?v=10',
   './logo.svg',
   './logo-mark.svg',
   './manifest.json',
@@ -16,10 +21,19 @@ const PRECACHE = [
   './nutrition/data.js',
 ];
 
+// 预缓存也走 cache:'reload',否则可能把 HTTP 缓存里的旧文件存进 Cache
+async function precache(){
+  const c = await caches.open(CACHE);
+  await Promise.all(PRECACHE.map(async u => {
+    try {
+      const res = await fetch(new Request(u, {cache: 'reload'}));
+      if (res && res.ok) await c.put(u, res);
+    } catch (e) { /* 某个文件拿不到就跳过,不影响其余 */ }
+  }));
+}
+
 self.addEventListener('install', e => {
-  e.waitUntil(
-    caches.open(CACHE).then(c => c.addAll(PRECACHE).catch(() => {}))
-  );
+  e.waitUntil(precache());
   self.skipWaiting();
 });
 
@@ -38,10 +52,10 @@ self.addEventListener('fetch', e => {
   const url = new URL(req.url);
   if (url.origin !== location.origin) return;
 
-  // HTML: network-first
+  // HTML: network-first(回退 cache)
   if (req.headers.get('accept')?.includes('text/html') || req.mode === 'navigate') {
     e.respondWith(
-      fetch(req).then(res => {
+      fetch(req, {cache: 'reload'}).then(res => {
         const copy = res.clone();
         caches.open(CACHE).then(c => c.put(req, copy)).catch(() => {});
         return res;
@@ -55,7 +69,7 @@ self.addEventListener('fetch', e => {
   // 离线时回退缓存,保证断网也能打开。
   if (/\/data\.js$/i.test(url.pathname)) {
     e.respondWith(
-      fetch(req).then(res => {
+      fetch(req, {cache: 'reload'}).then(res => {
         const copy = res.clone();
         caches.open(CACHE).then(c => c.put(req, copy)).catch(() => {});
         return res;
@@ -68,7 +82,7 @@ self.addEventListener('fetch', e => {
   if (/\.(png|jpg|jpeg|webp|gif|svg)$/i.test(url.pathname)) {
     e.respondWith(
       caches.match(req).then(cached => {
-        const fetchPromise = fetch(req).then(res => {
+        const fetchPromise = fetch(req, {cache: 'reload'}).then(res => {
           const copy = res.clone();
           caches.open(CACHE).then(c => c.put(req, copy)).catch(() => {});
           return res;
@@ -79,15 +93,15 @@ self.addEventListener('fetch', e => {
     return;
   }
 
-  // JS/CSS/字体: stale-while-revalidate
+  // JS/CSS/字体: network-first(断网才回退缓存)
+  // 以前是 stale-while-revalidate —— 先给旧缓存,后台才更新,
+  // 用户会看到上一个版本的脚本(比如新加的浮动按钮没出现)。
+  // 改成先走网络,保证拿到的永远是服务器上的最新版本。
   e.respondWith(
-    caches.match(req).then(cached => {
-      const fetchPromise = fetch(req).then(res => {
-        const copy = res.clone();
-        caches.open(CACHE).then(c => c.put(req, copy)).catch(() => {});
-        return res;
-      }).catch(() => cached);
-      return cached || fetchPromise;
-    })
+    fetch(req, {cache: 'reload'}).then(res => {
+      const copy = res.clone();
+      caches.open(CACHE).then(c => c.put(req, copy)).catch(() => {});
+      return res;
+    }).catch(() => caches.match(req))
   );
 });
