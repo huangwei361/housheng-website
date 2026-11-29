@@ -101,6 +101,25 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 }
 .nav-cta:hover { background: var(--accent-dark); }
 
+/* 移动端菜单按钮（桌面端不显示，由 darkmode.js 注入） */
+.nav-toggle {
+  display: none;
+  width: 40px; height: 40px;
+  flex: none;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+.nav-toggle span {
+  display: block; width: 18px; height: 2px;
+  background: var(--dark); border-radius: 2px;
+  transition: transform .2s, opacity .2s;
+}
+
 /* ============== Hero 通用 ============== */
 .hero {
   background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
@@ -576,7 +595,30 @@ section {
   .footer-inner { grid-template-columns: 1fr 1fr; }
 }
 @media (max-width: 768px) {
-  .nav-menu { display: none; }
+  /* 手机端：主导航原本整块隐藏，手机上没有任何入口。
+     改成顶栏下方的可展开菜单，点右上角按钮就能看到全部导航。 */
+  .nav-toggle { display: flex; }
+  .nav-menu {
+    display: flex;
+    position: absolute;
+    top: 100%; left: 0; right: 0;
+    flex-direction: column;
+    gap: 2px;
+    padding: 10px 16px 18px;
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, .12);
+    max-height: calc(100vh - 64px);
+    overflow-y: auto;
+    opacity: 0; visibility: hidden;
+    transform: translateY(-10px);
+    transition: opacity .2s, transform .2s, visibility .2s;
+  }
+  .nav-menu a { padding: 11px 12px; font-size: 15px; }
+  body.nav-open .nav-menu { opacity: 1; visibility: visible; transform: translateY(0); }
+  body.nav-open .nav-toggle span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  body.nav-open .nav-toggle span:nth-child(2) { opacity: 0; }
+  body.nav-open .nav-toggle span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
   .hero h1 { font-size: 36px; }
   .hero .subtitle { font-size: 18px; }
   .section-title { font-size: 28px; }
