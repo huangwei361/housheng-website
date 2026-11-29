@@ -196,7 +196,7 @@ python -m http.server 8899 --bind 127.0.0.1
 
 ```powershell
 cd C:\Users\64549\.minimax\大健康公司\每日营养跟踪
-python _publish.py     # 自动自检 + 同步 5 个文件到 website\nutrition\
+python _publish.py     # 自动自检 + 同步 5 个文件到 website\nutrition\（并按内容哈希给发布副本打 ?v= 版本戳）
 cd ..
 git add 每日营养跟踪 website .gitignore
 git commit -m "feat(nutrition): 更新每日营养跟踪发布内容"
@@ -204,6 +204,24 @@ git push
 ```
 
 页面全部用相对路径，放在 `website/` 的任何子目录都能正常加载。
+
+### 缓存与版本戳（重要，2026-11-29 加）
+
+GitHub Pages 的响应头是 `Cache-Control: max-age=600`（10 分钟），浏览器会把 CSS/JS 缓存住。
+以前 Service Worker 对 JS/CSS 用 stale-while-revalidate（**先给旧缓存、后台才更新**），
+结果就是「代码改了、手机上还是旧的」——最典型的是移动端浮动按钮加了却不出现。
+
+现在有两道保险：
+
+1. **`website/sw.js`**：HTML / JS / CSS / data.js 一律 **network-first**（断网才回退缓存），
+   且所有 fetch 带 `cache:'reload'` 绕开 HTTP 缓存；预缓存同样带 `reload`，
+   不会把浏览器缓存里的旧文件存进 Cache。
+   **改了 sw.js 必须把 `CACHE` 版本号 +1**（现在 `housheng-v10`），否则浏览器不会换掉旧 SW。
+2. **版本戳**：全站 86 个 HTML 引用公共资源时带 `?v=10`（`style.css` / `darkmode.js`）。
+   **改了这两个文件，就跑一次 `python website\_stamp.py 11`（版本号 +1）再提交。**
+   营养跟踪页自己的 5 个文件由 `_publish.py` 按内容哈希自动打戳，不用手记版本号。
+
+线上核验时**不要加随机 `?v=xxx`** 参数（GH Pages 会限流返回 404），直接请求原路径。
 
 
 ---
