@@ -3,7 +3,7 @@
 //   - HTML:  network-first(回退 cache)  →  保留最新内容
 //   - CSS/JS/SVG/font: stale-while-revalidate  →  快速加载同时后台更新
 //   - 图片:  stale-while-revalidate  →  换图后能自动更新(不再 cache-first 永久锁定旧图)
-const CACHE = 'housheng-v6';
+const CACHE = 'housheng-v7';
 const PRECACHE = [
   './',
   './index.html',
@@ -13,6 +13,7 @@ const PRECACHE = [
   './manifest.json',
   './corporate.html',
   './nutrition/index.html',
+  './nutrition/data.js',
 ];
 
 self.addEventListener('install', e => {
@@ -45,6 +46,20 @@ self.addEventListener('fetch', e => {
         caches.open(CACHE).then(c => c.put(req, copy)).catch(() => {});
         return res;
       }).catch(() => caches.match(req).then(r => r || caches.match('./index.html')))
+    );
+    return;
+  }
+
+  // 数据文件(data.js): network-first
+  // 饮食数据每天都在变,必须永远读最新的,否则用户看到的是昨天的记录。
+  // 离线时回退缓存,保证断网也能打开。
+  if (/\/data\.js$/i.test(url.pathname)) {
+    e.respondWith(
+      fetch(req).then(res => {
+        const copy = res.clone();
+        caches.open(CACHE).then(c => c.put(req, copy)).catch(() => {});
+        return res;
+      }).catch(() => caches.match(req))
     );
     return;
   }
