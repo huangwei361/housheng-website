@@ -120,6 +120,31 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   transition: transform .2s, opacity .2s;
 }
 
+/* 浮动入口：手机上常驻右下角，一点直达「每日营养跟踪」
+   （桌面端导航里本来就有这个入口，就不重复加了，免得挡内容） */
+.fab-nutrition {
+  display: none;
+  position: fixed;
+  left: 14px;
+  bottom: 20px;
+  z-index: 900;
+  align-items: center;
+  gap: 6px;
+  padding: 11px 16px;
+  border-radius: 999px;
+  background: var(--primary);
+  color: var(--white);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+  border: 1px solid rgba(255, 255, 255, .28);
+  box-shadow: 0 6px 20px rgba(0, 109, 119, .38);
+  transition: transform .15s, box-shadow .15s;
+}
+.fab-nutrition:active { transform: scale(.96); }
+.fab-nutrition .fab-ico { font-size: 17px; line-height: 1; }
+
 /* ============== Hero 通用 ============== */
 .hero {
   background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
@@ -598,6 +623,7 @@ section {
   /* 手机端：主导航原本整块隐藏，手机上没有任何入口。
      改成顶栏下方的可展开菜单，点右上角按钮就能看到全部导航。 */
   .nav-toggle { display: flex; }
+  .fab-nutrition { display: inline-flex; }
   .nav-menu {
     display: flex;
     position: absolute;

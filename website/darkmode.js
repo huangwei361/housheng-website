@@ -70,6 +70,33 @@
   }
 })();
 
+// ============ 浮动入口：手机上常驻直达「每日营养跟踪」 ============
+// 手机上导航条窄，入口容易被挤掉，所以右下角再放一个常驻按钮，
+// 什么时候打开官网都能一步点到营养跟踪页。
+(function(){
+  function init(){
+    const path = location.pathname;
+    if(path.indexOf('/nutrition/') >= 0) return;   // 跟踪页自己不需要跳自己
+    if(document.querySelector('.fab-nutrition')) return;
+
+    // 各页面所在目录深浅不一，统一按站点 website 目录拼绝对路径
+    const m = path.match(/^(.*\/website\/)/);
+    const href = (m ? m[1] : '/') + 'nutrition/index.html';
+
+    const a = document.createElement('a');
+    a.className = 'fab-nutrition';
+    a.href = href;
+    a.setAttribute('aria-label', '每日营养跟踪');
+    a.innerHTML = '<span class="fab-ico">🍱</span><span>营养跟踪</span>';
+    document.body.appendChild(a);
+  }
+  if(document.readyState === 'loading'){
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
+
 // ============ 新版本自动刷新 ============
 // Service Worker 更新后，页面可能还拿着旧缓存的脚本和样式。
 // 检测到新版本装好就自动刷新一次，保证用户看到的是最新内容。
