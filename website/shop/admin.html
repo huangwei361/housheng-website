@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <title>厚生后台 - HOUSHENG Admin</title>
-  <meta name="description" content="中产家庭的全周期健康管理伙伴 — 营养·运动·功法·中医·心理·检测">
+  <meta name="description" content="厚生营养商城后台管理：商品、订单、用户、优惠券与内容配置的管理入口（演示环境）。">
   <meta name="keywords" content="厚生,健康管理">
   <meta name="author" content="厚生 HOUSHENG">
   <meta name="theme-color" content="#006d77">
@@ -21,7 +21,7 @@
   <link rel="canonical" href="https://huangwei361.github.io/housheng-website/website/shop/admin.html">
   <link rel="manifest" href="../manifest.json">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/style.css?v=11">
 <style>
 body{background:#f5fafa;margin:0;font-family:"PingFang SC","Microsoft YaHei",sans-serif}
 .admin-page{margin:0;min-height:100vh;background:#f5fafa}
@@ -522,7 +522,7 @@ body{background:#f5fafa;margin:0;font-family:"PingFang SC","Microsoft YaHei",san
       <div class="left" style="display:flex;align-items:center;gap:12px">
         <button class="admin-menu-btn" onclick="HS.toggleAdminSidebar()" title="菜单">☰</button>
         <div>
-          <h2 id="pageTitle">📊 仪表盘</h2>
+          <h1 id="pageTitle">📊 仪表盘</h1>
           <span class="breadcrumb-mini" id="pageSub">实时数据 · 今日 2026-09-04</span>
         </div>
       </div>
@@ -1751,7 +1751,7 @@ body{background:#f5fafa;margin:0;font-family:"PingFang SC","Microsoft YaHei",san
           <select><option>上架</option><option>下架</option><option>草稿</option></select>
         </label>
         <label>是否推荐<select><option>否</option><option>是 · 首页</option><option>是 · 分类页</option></select></label>
-        <label class="full">商品图片 URL<input type="text" id="pImg" placeholder="assets/products/xxx.svg" /></label>
+        <label class="full">商品图片 URL<input type="text" id="pImg" placeholder="assets/products/protein.svg" /></label>
         <label class="full">商品简介<textarea id="pBlurb" placeholder="如:MK-7 型 K2 + D3..."></textarea></label>
         <label class="full">营养成分(每行一项)<textarea placeholder="每份:5000IU D3 + 90mcg K2&#10;基础营养 6 大类&#10;0 防腐剂 0 添加糖"></textarea></label>
         <label class="full">SEO 关键词<input type="text" placeholder="维生素D, K2, 骨骼, 补钙" /></label>
@@ -2047,7 +2047,7 @@ function saveProduct(){
     price: parseFloat($("#pfPrice").value)||0,
     was: parseFloat($("#pfWas").value)||0,
     stock: parseInt($("#pfStock").value)||0,
-    img: $("#pfImg").value.trim() || "assets/products/p1.svg",
+    img: $("#pfImg").value.trim() || "assets/products/protein.svg",
     tags: $("#pfTag").value ? [$("#pfTag").value] : [],
     sales: 0, rating: 5.0
   };
@@ -2297,7 +2297,7 @@ $("#topSearch")?.addEventListener("keydown", e => {
 });
 </script>
 
-<script src="../darkmode.js?v=10"></script>
+<script src="../darkmode.js?v=11"></script>
 <script>
 if('serviceWorker' in navigator){
   navigator.serviceWorker.register('../sw.js').catch(()=>{});

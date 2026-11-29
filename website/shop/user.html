@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <title>会员中心 - 厚生 HOUSHENG 营养商城</title>
-  <meta name="description" content="中产家庭的全周期健康管理伙伴 — 营养·运动·功法·中医·心理·检测">
+  <meta name="description" content="厚生营养商城会员中心：查看我的订单、收藏、优惠券与健康积分，领取新人权益与积分奖励。">
   <meta name="keywords" content="厚生,健康管理">
   <meta name="author" content="厚生 HOUSHENG">
   <meta name="theme-color" content="#006d77">
@@ -21,7 +21,7 @@
   <link rel="canonical" href="https://huangwei361.github.io/housheng-website/website/shop/user.html">
   <link rel="manifest" href="../manifest.json">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/style.css?v=11">
 <style>
 .tab-pane.active{display:block;animation:fadeIn 0.3s}
 @keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
@@ -32,6 +32,10 @@
 <div id="navMount"></div>
 
 <div class="container" style="padding:20px">
+
+  <div class="page-photo"><img src="../assets/generated/consult-room.jpg" alt="会员中心 · 订单、收藏、优惠券与健康积分" loading="lazy"></div>
+
+  <h1 class="shop-h1">会员中心</h1>
 
   <!-- 用户头 -->
   <div class="user-hero" id="userHero">
@@ -68,6 +72,7 @@
     <div class="user-tab" data-tab="advisor">🩺 营养师</div>
     <div class="user-tab" data-tab="quiz">📋 体质测试</div>
     <div class="user-tab" data-tab="addresses">📍 收货地址</div>
+  <a class="user-tab" href="account.html" style="text-decoration:none">💰 财务中心</a>
   </div>
 
   <!-- Tab 内容 -->
@@ -702,7 +707,7 @@ document.addEventListener("DOMContentLoaded", () => {
 </div>
 
 
-<script src="../darkmode.js?v=10"></script>
+<script src="../darkmode.js?v=11"></script>
 <script>
 if('serviceWorker' in navigator){
   navigator.serviceWorker.register('../sw.js').catch(()=>{});

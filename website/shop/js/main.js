@@ -85,7 +85,7 @@
         </div>
         <div>
           <h4>个人中心</h4>
-          <ul><li><a href="user.html">会员中心</a></li><li><a href="user.html?tab=orders">我的订单</a></li><li><a href="user.html?tab=favorites">我的收藏</a></li><li><a href="user.html?tab=coupons">优惠券</a></li></ul>
+          <ul><li><a href="user.html">会员中心</a></li><li><a href="user.html?tab=orders">我的订单</a></li><li><a href="user.html?tab=favorites">我的收藏</a></li><li><a href="user.html?tab=coupons">优惠券</a></li><li><a href="account.html">财务中心</a></li></ul>
         </div>
         <div>
           <h4>联系我们</h4>

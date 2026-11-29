@@ -4,7 +4,7 @@
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
 <title>商品列表 · 厚生营养商城</title>
-  <meta name="description" content="中产家庭的全周期健康管理伙伴 — 营养·运动·功法·中医·心理·检测">
+  <meta name="description" content="厚生营养商城商品列表：按基础营养、慢病养护、肠胃健康、运动营养分类筛选，可查看成分、价格、评分与用户评价。">
   <meta name="keywords" content="厚生,健康管理">
   <meta name="author" content="厚生 HOUSHENG">
   <meta name="theme-color" content="#006d77">
@@ -21,13 +21,18 @@
   <meta name="twitter:image" content="https://huangwei361.github.io/housheng-website/website/og-cover.png">
   <link rel="canonical" href="https://huangwei361.github.io/housheng-website/website/shop/product.html">
   <link rel="manifest" href="../manifest.json">
-<link rel="stylesheet" href="css/style.css"/>
+<link rel="stylesheet" href="css/style.css?v=11"/>
 </head>
 <body>
 <div id="navMount"></div>
 
 <div class="container">
+  <div class="page-photo"><img src="../assets/generated/shop-banner.jpg" alt="商城首页 · 严选全球好物与授权经销商品" loading="lazy"></div>
   <div class="breadcrumb" id="breadcrumb"></div>
+  </div>
+
+  <div class="container">
+  <h1 class="shop-h1">全部商品</h1>
 </div>
 
 <div class="container">
@@ -76,6 +81,7 @@
         <div class="sort-tools">
           <span id="pageInfo">第 1 页</span>
           <button class="btn btn-ghost btn-sm" onclick="HS.Modal.open('compareModal')">🔍 对比 (<span id="cmpCount">0</span>)</button>
+          <a class="btn btn-ghost btn-sm" href="compare.html">⚖️ 对比页</a>
         </div>
       </div>
 
@@ -217,7 +223,7 @@ document.getElementById("onlyDiscount").addEventListener("change", e => { state.
 render();
 </script>
 
-<script src="../darkmode.js?v=10"></script>
+<script src="../darkmode.js?v=11"></script>
 <script>
 if('serviceWorker' in navigator){
   navigator.serviceWorker.register('../sw.js').catch(()=>{});

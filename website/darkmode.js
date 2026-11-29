@@ -28,7 +28,7 @@
 })();
 
 // ============ 移动端导航（汉堡菜单） ============
-// 窄屏(≤768px)下主导航整块隐藏，手机上打开网站一条导航都看不到，
+// 窄屏(≤1150px)下主导航整块隐藏，平板上打开网站一条导航都看不到，
 // 「每日营养跟踪」这类入口自然也点不到。这里自动注入一个菜单按钮，
 // 点开就是完整导航 —— 不必每个页面单独改 HTML。
 (function(){
@@ -60,8 +60,8 @@
     // 点菜单外面收起
     document.addEventListener('click', e => { if(!inner.contains(e.target)) setOpen(false); });
     document.addEventListener('keydown', e => { if(e.key === 'Escape') setOpen(false); });
-    // 转成桌面宽度时收起，避免残留展开状态
-    window.addEventListener('resize', () => { if(window.innerWidth > 768) setOpen(false); });
+    // 转成桌面宽度时收起，避免残留展开状态（断点与 style.css 的 1150px 保持一致）
+    window.addEventListener('resize', () => { if(window.innerWidth > 1150) setOpen(false); });
   }
   if(document.readyState === 'loading'){
     document.addEventListener('DOMContentLoaded', init);

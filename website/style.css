@@ -613,17 +613,14 @@ section {
 }
 
 /* ============== 响应式 ============== */
-@media (max-width: 1024px) {
-  .grid-4 { grid-template-columns: repeat(2, 1fr); }
-  .grid-5 { grid-template-columns: repeat(3, 1fr); }
-  .metric-block { grid-template-columns: repeat(2, 1fr); }
-  .footer-inner { grid-template-columns: 1fr 1fr; }
+/* 导航已统一为 12 项（首页/商城/营养跟踪/资讯 + 六大业务 + 品牌/团健），
+   宽度比原来紧。1280px 以下先收紧间距，1150px 以下直接收起成汉堡菜单。 */
+@media (max-width: 1280px) {
+  .nav-menu a { padding: 8px 8px; font-size: 13px; }
+  .nav-cta { padding: 8px 14px; font-size: 13px; }
 }
-@media (max-width: 768px) {
-  /* 手机端：主导航原本整块隐藏，手机上没有任何入口。
-     改成顶栏下方的可展开菜单，点右上角按钮就能看到全部导航。 */
+@media (max-width: 1150px) {
   .nav-toggle { display: flex; }
-  .fab-nutrition { display: inline-flex; }
   .nav-menu {
     display: flex;
     position: absolute;
@@ -645,6 +642,15 @@ section {
   body.nav-open .nav-toggle span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
   body.nav-open .nav-toggle span:nth-child(2) { opacity: 0; }
   body.nav-open .nav-toggle span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+}
+@media (max-width: 1024px) {
+  .grid-4 { grid-template-columns: repeat(2, 1fr); }
+  .grid-5 { grid-template-columns: repeat(3, 1fr); }
+  .metric-block { grid-template-columns: repeat(2, 1fr); }
+  .footer-inner { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 768px) {
+  .fab-nutrition { display: inline-flex; }
   .hero h1 { font-size: 36px; }
   .hero .subtitle { font-size: 18px; }
   .section-title { font-size: 28px; }

@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <title>商品对比 - 厚生 HOUSHENG 营养商城</title>
-  <meta name="description" content="中产家庭的全周期健康管理伙伴 — 营养·运动·功法·中医·心理·检测">
+  <meta name="description" content="厚生营养商城商品对比：把多件商品的成分、营养含量、价格与适用人群放在一张表里横向比较。">
   <meta name="keywords" content="厚生,健康管理">
   <meta name="author" content="厚生 HOUSHENG">
   <meta name="theme-color" content="#006d77">
@@ -21,13 +21,15 @@
   <link rel="canonical" href="https://huangwei361.github.io/housheng-website/website/shop/compare.html">
   <link rel="manifest" href="../manifest.json">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/style.css?v=11">
 </head>
 <body>
 
 <div id="navMount"></div>
 
 <div class="container" style="padding:20px">
+
+  <div class="page-photo"><img src="../assets/generated/hero-family.jpg" alt="商品对比 · 成分、营养与价格横向比较" loading="lazy"></div>
 
   <div class="breadcrumb">
     <a href="index.html">首页</a> <span class="sep">/</span>
@@ -39,7 +41,7 @@
     <!-- 顶部工具栏 -->
     <div class="compare-toolbar">
       <div>
-        <h2 style="font-size:22px;font-weight:700">🔍 商品对比</h2>
+        <h1 style="font-size:22px;font-weight:700;margin:0 0 14px">🔍 商品对比</h1>
         <p style="font-size:13px;color:var(--gray);margin-top:4px" id="cmpIntro">最多可同时对比 4 款商品</p>
       </div>
       <div class="add-picker">
@@ -198,7 +200,7 @@ document.addEventListener("DOMContentLoaded", renderCompare);
 </div>
 
 
-<script src="../darkmode.js?v=10"></script>
+<script src="../darkmode.js?v=11"></script>
 <script>
 if('serviceWorker' in navigator){
   navigator.serviceWorker.register('../sw.js').catch(()=>{});

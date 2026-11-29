@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <title>消息中心 - 厚生 HOUSHENG</title>
-  <meta name="description" content="中产家庭的全周期健康管理伙伴 — 营养·运动·功法·中医·心理·检测">
+  <meta name="description" content="厚生营养商城消息中心：查看营养师与客服的回复，以及系统通知与订单提醒。">
   <meta name="keywords" content="厚生,健康管理">
   <meta name="author" content="厚生 HOUSHENG">
   <meta name="theme-color" content="#006d77">
@@ -21,13 +21,15 @@
   <link rel="canonical" href="https://huangwei361.github.io/housheng-website/website/shop/chat.html">
   <link rel="manifest" href="../manifest.json">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/style.css?v=11">
 </head>
 <body>
 
 <div id="navMount"></div>
 
 <div class="container" style="padding:20px">
+
+  <div class="page-photo"><img src="../assets/generated/biz-checkup-consult.jpg" alt="消息中心 · 营养师与客服回复" loading="lazy"></div>
 
   <div class="breadcrumb">
     <a href="index.html">首页</a> <span class="sep">/</span>
@@ -39,7 +41,7 @@
     <!-- 左:会话列表 -->
     <div class="chat-sidebar">
       <div class="chat-sidebar-head">
-        <div style="font-weight:700;font-size:16px">💬 消息中心</div>
+        <h1 style="font-weight:700;font-size:16px;margin:0">💬 消息中心</h1>
         <div style="font-size:12px;color:var(--gray);margin-top:2px" id="unreadTotal">0 条未读</div>
       </div>
       <div class="chat-sidebar-tabs">
@@ -199,7 +201,7 @@ document.addEventListener("DOMContentLoaded", () => {
 </script>
 
 
-<script src="../darkmode.js?v=10"></script>
+<script src="../darkmode.js?v=11"></script>
 <script>
 if('serviceWorker' in navigator){
   navigator.serviceWorker.register('../sw.js').catch(()=>{});

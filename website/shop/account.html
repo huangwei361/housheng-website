@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <title>财务中心 - 厚生 HOUSHENG</title>
-  <meta name="description" content="中产家庭的全周期健康管理伙伴 — 营养·运动·功法·中医·心理·检测">
+  <meta name="description" content="厚生营养商城财务中心：储值充值、账单明细、健康积分与优惠券管理、发票抬头设置与发票记录。">
   <meta name="keywords" content="厚生,健康管理">
   <meta name="author" content="厚生 HOUSHENG">
   <meta name="theme-color" content="#006d77">
@@ -21,7 +21,7 @@
   <link rel="canonical" href="https://huangwei361.github.io/housheng-website/website/shop/account.html">
   <link rel="manifest" href="../manifest.json">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/style.css?v=11">
 <style>
 .tab-pane.active{display:block;animation:fadeIn 0.3s}
 @keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
@@ -33,8 +33,11 @@
 
 <div class="container" style="padding:20px">
 
+  <h1 class="shop-h1">财务中心</h1>
+
   <!-- 财务 Hero -->
   <div class="account-hero">
+    <div style="position:absolute;right:-16px;bottom:-18px;width:180px;height:180px;background-image:url('../assets/generated/biz-nutrition-consult.jpg');background-size:cover;background-position:center;border-radius:50%;opacity:.22;transform:rotate(8deg);pointer-events:none"></div>
     <div style="display:flex;justify-content:space-between;align-items:flex-start;position:relative;z-index:1">
       <div>
         <div class="balance-label">💰 储值余额</div>
@@ -164,28 +167,28 @@
       <h3 style="font-size:15px;margin:14px 0">🎁 积分兑换</h3>
       <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px">
         <div class="admin-section" style="margin:0;text-align:center;padding:18px">
-          <div style="font-size:36px">🥛</div>
+          <img src="../assets/generated/prod-protein.jpg" alt="蛋白粉试用装" style="width:100%;height:96px;object-fit:cover;border-radius:10px;margin-bottom:8px" loading="lazy">
           <div style="font-weight:600;margin-top:8px">蛋白粉试用装</div>
           <div style="font-size:12px;color:var(--gray);margin:4px 0">3 天装体验</div>
           <div style="color:var(--red);font-weight:700">800 积分</div>
           <button class="btn btn-outline btn-sm" style="margin-top:8px" onclick="redeemPoints(800, '蛋白粉试用装')">立即兑换</button>
         </div>
         <div class="admin-section" style="margin:0;text-align:center;padding:18px">
-          <div style="font-size:36px">🍵</div>
+          <img src="../assets/generated/p-herb-tea.jpg" alt="酸枣仁茶 1 盒" style="width:100%;height:96px;object-fit:cover;border-radius:10px;margin-bottom:8px" loading="lazy">
           <div style="font-weight:600;margin-top:8px">酸枣仁茶 1 盒</div>
           <div style="font-size:12px;color:var(--gray);margin:4px 0">安神助眠</div>
           <div style="color:var(--red);font-weight:700">1200 积分</div>
           <button class="btn btn-outline btn-sm" style="margin-top:8px" onclick="redeemPoints(1200, '酸枣仁茶 1 盒')">立即兑换</button>
         </div>
         <div class="admin-section" style="margin:0;text-align:center;padding:18px">
-          <div style="font-size:36px">📋</div>
+          <img src="../assets/generated/biz-checkup-device.jpg" alt="体质检测 1 次" style="width:100%;height:96px;object-fit:cover;border-radius:10px;margin-bottom:8px" loading="lazy">
           <div style="font-weight:600;margin-top:8px">体质检测 1 次</div>
           <div style="font-size:12px;color:var(--gray);margin:4px 0">专业评估</div>
           <div style="color:var(--red);font-weight:700">2000 积分</div>
           <button class="btn btn-outline btn-sm" style="margin-top:8px" onclick="redeemPoints(2000, '体质检测 1 次')">立即兑换</button>
         </div>
         <div class="admin-section" style="margin:0;text-align:center;padding:18px">
-          <div style="font-size:36px">💆</div>
+          <img src="../assets/generated/biz-nutrition-consult.jpg" alt="营养师 30 分钟" style="width:100%;height:96px;object-fit:cover;border-radius:10px;margin-bottom:8px" loading="lazy">
           <div style="font-weight:600;margin-top:8px">营养师 30 分钟</div>
           <div style="font-size:12px;color:var(--gray);margin:4px 0">1v1 咨询</div>
           <div style="color:var(--red);font-weight:700">3500 积分</div>
@@ -406,7 +409,7 @@ document.addEventListener("DOMContentLoaded", () => {
 </script>
 
 
-<script src="../darkmode.js?v=10"></script>
+<script src="../darkmode.js?v=11"></script>
 <script>
 if('serviceWorker' in navigator){
   navigator.serviceWorker.register('../sw.js').catch(()=>{});

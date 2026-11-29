@@ -4,7 +4,7 @@
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
 <title>购物车 · 厚生营养商城</title>
-  <meta name="description" content="中产家庭的全周期健康管理伙伴 — 营养·运动·功法·中医·心理·检测">
+  <meta name="description" content="厚生营养商城购物车：确认已选商品的数量与金额、查看优惠凑单提示，可一键进入结算或继续挑选。">
   <meta name="keywords" content="厚生,健康管理">
   <meta name="author" content="厚生 HOUSHENG">
   <meta name="theme-color" content="#006d77">
@@ -21,7 +21,7 @@
   <meta name="twitter:image" content="https://huangwei361.github.io/housheng-website/website/og-cover.png">
   <link rel="canonical" href="https://huangwei361.github.io/housheng-website/website/shop/cart.html">
   <link rel="manifest" href="../manifest.json">
-<link rel="stylesheet" href="css/style.css"/>
+<link rel="stylesheet" href="css/style.css?v=11"/>
 </head>
 <body>
 <div id="navMount"></div>
@@ -87,7 +87,7 @@
           <span>应付</span>
           <span class="price-now" id="sumTotal" style="font-size:28px">¥0</span>
         </div>
-        <button class="btn btn-primary btn-block btn-lg" onclick="HS.checkout()">去结算 (<span id="btnCount">0</span>)</button>
+        <a class="btn btn-primary btn-block btn-lg" href="checkout.html" onclick="HS.checkout();return false;">去结算 (<span id="btnCount">0</span>)</a>
         <p style="font-size:11px;color:var(--gray);text-align:center;margin-top:10px">支持微信 / 支付宝 / 银联</p>
       </div>
 
@@ -311,7 +311,7 @@ HS.checkout = () => {
 render();
 </script>
 
-<script src="../darkmode.js?v=10"></script>
+<script src="../darkmode.js?v=11"></script>
 <script>
 if('serviceWorker' in navigator){
   navigator.serviceWorker.register('../sw.js').catch(()=>{});
