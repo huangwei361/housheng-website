@@ -232,5 +232,46 @@ window.NUTRITION_DATA = {
       },
       note: '今天只吃两餐：早餐（德华楼）+ 晚餐（避风塘浓汤花胶鸡），午饭没吃'
     }
+  },
+
+  /* ===== 爸爸的记录：独立档案、独立数据，页面顶部可切换 ===== */
+  father: {
+    label: '爸爸',
+    profileHint: {
+      note: '页面「我的档案」里的默认值，已按爸爸情况填好（男 / 79 岁 / 165cm / 65kg / 轻度活动 / 维持）。',
+      sex: 'male', age: 79, height: 165, weight: 65, activity: 1.375, mode: 'keep'
+    },
+    days: {
+      /* ===== 2026-11-29（周日）—— 三镇民生甜食馆：上午 面+豆浆+卤蛋，晚餐 炒腊肉+糯米饭 ===== */
+      '2026-11-29': {
+        meals: {
+          breakfast: [
+            { id: 'f2901', name: '榨菜肉丝面（1碗）', grams: 550, kcal: 390, protein: 14.0, carbs: 62.0, fat: 8.0, fiber: 2.0, sodium: 1150, sugar: 2.0, source: 'ai', note: '上午 · 三镇民生甜食馆' },
+            { id: 'f2902', name: '经典黄豆浆（1杯）', grams: 300, kcal: 100, protein: 4.5, carbs: 14.0, fat: 2.5, fiber: 0.5, sodium: 40, sugar: 10.0, source: 'ai', note: '上午 · 三镇民生甜食馆' },
+            { id: 'f2903', name: '香卤鸡蛋（3个）', grams: 165, kcal: 450, protein: 40.5, carbs: 4.8, fat: 27.6, fiber: 0, sodium: 1100, sugar: 1.8, source: 'ai', note: '上午 · 三镇民生甜食馆' }
+          ],
+          lunch: [],
+          dinner: [
+            { id: 'f2904', name: '红菜苔炒腊肉（1份）', grams: 220, kcal: 290, protein: 13.0, carbs: 4.0, fat: 24.0, fiber: 4.0, sodium: 950, sugar: 2.0, source: 'ai', note: '晚餐 · 三镇民生甜食馆' },
+            { id: 'f2905', name: '茭白炒肉（1份）', grams: 200, kcal: 255, protein: 13.0, carbs: 5.0, fat: 20.0, fiber: 2.5, sodium: 700, sugar: 2.0, source: 'ai', note: '晚餐 · 三镇民生甜食馆' },
+            { id: 'f2906', name: '香糯米饭（1份）', grams: 200, kcal: 270, protein: 5.0, carbs: 60.0, fat: 0.6, fiber: 0.6, sodium: 5, sugar: 0.3, source: 'ai', note: '晚餐 · 三镇民生甜食馆' }
+          ],
+          snack: []
+        },
+        analysis: {
+          by: 'Mavis · MiniMax 直连小秘书',
+          summary: '热量 1755 kcal，踩在目标里；蛋白 90 g，差一点。钠 3945 mg 是上限 2000 mg 的 2 倍（约 10 g 盐），脂肪 82.7 g 是目标 49 g 的 1.7 倍。',
+          tips: [
+            '钠 3945 mg 的大头：榨菜肉丝面 1150 mg、香卤鸡蛋 1100 mg、炒腊肉 950 mg。面汤少喝、卤蛋换白水蛋，能降 600–800 mg。',
+            '脂肪 82.7 g 超了：腊肉和两道炒菜的油是大头。这一周腊肉、炒肉合计别超过 2 次，其余日子换清蒸鱼或白灼虾。',
+            '纤维 9.6 g，不到目标 25 g 的一半。红菜苔那顿做得对，明天再加一份炒青菜或凉拌黄瓜，能补 4 g。',
+            '糖 18 g 在参考线内，主要来自那杯豆浆，不用减。蛋白差 8 g，加 1 个鸡蛋就够了。',
+            '午饭还没看到记录。吃了就发我；没吃的话明天中午补一顿，蛋白还能再上 15 g。'
+          ],
+          tags: ['钠严重超标', '脂肪超标', '纤维很低', '热量达标', '午饭未记']
+        },
+        note: '今天收到上午和晚餐的订单，午饭还没记'
+      }
+    }
   }
 };

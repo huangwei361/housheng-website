@@ -9,7 +9,22 @@
   'use strict';
 
   /* ---------------- 常量 ---------------- */
-  const SEED_DAYS = (window.NUTRITION_DATA && window.NUTRITION_DATA.days) || {};
+  /* 页面可以记录多个人（我 / 爸爸）：各自独立的档案、独立的记录、独立的分析 */
+  const DATA = window.NUTRITION_DATA || {};
+  const PEOPLE = {
+    me: {
+      key: 'me', label: '我',
+      profileHint: DATA.profileHint || {},
+      days: DATA.days || {}
+    },
+    father: {
+      key: 'father',
+      label: (DATA.father && DATA.father.label) || '爸爸',
+      profileHint: (DATA.father && DATA.father.profileHint) || {},
+      days: (DATA.father && DATA.father.days) || {}
+    }
+  };
+  const PERSON_KEYS = Object.keys(PEOPLE);
   const FOODS = window.FOOD_DB || [];
   const MEAL_DEFS = [
     { key: 'breakfast', label: '早餐', icon: '🌅' },
@@ -18,12 +33,13 @@
     { key: 'snack', label: '加餐', icon: '🍎' }
   ];
   const STORE = {
-    profile: 'nt.profile.v1',
-    days: 'nt.days.v1',
+    people: 'nt.people.v1',   // 各人的档案 + 本地记录（按人分开存）
+    person: 'nt.person.v1',   // 上次在看谁
     theme: 'nt.theme.v1',
-    hidden: 'nt.hidden.v1',
     notice: 'nt.notice.closed.v1'
   };
+  /* 旧版本只有一份数据，首次运行时迁移到「我」名下，避免丢已有的手动记录 */
+  const LEGACY_STORE = { profile: 'nt.profile.v1', days: 'nt.days.v1', hidden: 'nt.hidden.v1' };
   const DEFAULT_PROFILE = {
     sex: 'male', age: 47, height: 170, weight: 75, activity: 1.55, mode: 'keep',
     override: { kcal: '', protein: '', carbs: '', fat: '' }
@@ -72,38 +88,73 @@
   }
 
   /* ---------------- 状态 ---------------- */
-  const savedProfile = lsGet(STORE.profile, {});
+  const savedPeople = lsGet(STORE.people, null);
+  const legacy = {
+    profile: lsGet(LEGACY_STORE.profile, {}),
+    days: lsGet(LEGACY_STORE.days, {}),
+    hidden: lsGet(LEGACY_STORE.hidden, [])
+  };
+  /* 一个人的本地数据：档案 + 记录 + 已隐藏的日期 */
+  function bucket(key) {
+    const src = (savedPeople && savedPeople[key]) || {};
+    const mine = key === 'me';
+    return {
+      profile: src.profile || (mine ? legacy.profile : {}),
+      days: src.days || (mine ? legacy.days : {}),
+      hidden: src.hidden || (mine ? legacy.hidden : [])
+    };
+  }
   const state = {
+    person: lsGet(STORE.person, 'me'),
     date: fmtDate(new Date()),
-    profile: {
-      sex: savedProfile.sex || DEFAULT_PROFILE.sex,
-      age: num(savedProfile.age, DEFAULT_PROFILE.age),
-      height: num(savedProfile.height, DEFAULT_PROFILE.height),
-      weight: num(savedProfile.weight, DEFAULT_PROFILE.weight),
-      activity: num(savedProfile.activity, DEFAULT_PROFILE.activity),
-      mode: savedProfile.mode || DEFAULT_PROFILE.mode,
-      override: {
-        kcal: savedProfile.override && savedProfile.override.kcal != null ? savedProfile.override.kcal : '',
-        protein: savedProfile.override && savedProfile.override.protein != null ? savedProfile.override.protein : '',
-        carbs: savedProfile.override && savedProfile.override.carbs != null ? savedProfile.override.carbs : '',
-        fat: savedProfile.override && savedProfile.override.fat != null ? savedProfile.override.fat : ''
-      }
+    people: {
+      me: bucket('me'),
+      father: bucket('father')
     },
-    days: lsGet(STORE.days, {}),
-    hidden: lsGet(STORE.hidden, []),
     currentMeal: 'lunch'
   };
+  if (!PEOPLE[state.person]) state.person = 'me';
+
+  /* 当前在看谁 */
+  const cur = () => state.people[state.person];
+  /* 当前这个人的种子数据（data.js 里写的那些） */
+  const seedDays = () => (PEOPLE[state.person] || {}).days || {};
+
+  /* 档案默认值：data.js 里给的 profileHint（本人情况）→ 本机保存过的值优先 */
+  function buildProfile(key) {
+    const hint = (PEOPLE[key] && PEOPLE[key].profileHint) || {};
+    const saved = (state.people[key] && state.people[key].profile) || {};
+    const ov = saved.override || {};
+    return {
+      sex: saved.sex || hint.sex || DEFAULT_PROFILE.sex,
+      age: num(saved.age, num(hint.age, DEFAULT_PROFILE.age)),
+      height: num(saved.height, num(hint.height, DEFAULT_PROFILE.height)),
+      weight: num(saved.weight, num(hint.weight, DEFAULT_PROFILE.weight)),
+      activity: num(saved.activity, num(hint.activity, DEFAULT_PROFILE.activity)),
+      mode: saved.mode || hint.mode || DEFAULT_PROFILE.mode,
+      override: {
+        kcal: ov.kcal != null ? ov.kcal : '',
+        protein: ov.protein != null ? ov.protein : '',
+        carbs: ov.carbs != null ? ov.carbs : '',
+        fat: ov.fat != null ? ov.fat : ''
+      }
+    };
+  }
+  PERSON_KEYS.forEach(k => { state.people[k].profile = buildProfile(k); });
+
+  /* 把所有人的数据写回本机 */
+  function savePeople() { lsSet(STORE.people, state.people); }
 
   /* ---------------- 数据合并 ----------------
    * data.js（seed）  +  localStorage（本地改动）
    * 合并规则：seed 条目为准，本地同 id 条目覆盖；本地 removed 名单里的 seed 条目视为已删除。
    * 本地只存「与 seed 不同」的条目，seed 永远保持权威。
    */
-  function isHidden(date) { return state.hidden.indexOf(date) >= 0; }
+  function isHidden(date) { return cur().hidden.indexOf(date) >= 0; }
 
   function getDay(date) {
-    const seed = SEED_DAYS[date] || {};
-    const loc = state.days[date] || {};
+    const seed = seedDays()[date] || {};
+    const loc = cur().days[date] || {};
     const meals = {};
     MEAL_DEFS.forEach(m => {
       const items = [];
@@ -128,7 +179,7 @@
 
   /* 把合并后的视图回写成本地最小改动集 */
   function diffDay(date, day) {
-    const seed = (SEED_DAYS[date] && SEED_DAYS[date].meals) || {};
+    const seed = (seedDays()[date] && seedDays()[date].meals) || {};
     const meals = {};
     const removed = {};
     MEAL_DEFS.forEach(m => {
@@ -148,13 +199,13 @@
 
   function saveDay() {
     const d = getDay(state.date);
-    const loc = state.days[state.date] || {};
+    const loc = cur().days[state.date] || {};
     const diff = diffDay(state.date, d);
     const out = { meals: diff.meals, removed: diff.removed, metrics: d.metrics, updatedAt: new Date().toISOString() };
     if (loc.analysis !== undefined) out.analysis = loc.analysis;
     if (loc.note !== undefined) out.note = loc.note;
-    state.days[state.date] = out;
-    lsSet(STORE.days, state.days);
+    cur().days[state.date] = out;
+    savePeople();
   }
 
   function totals(meals) {
@@ -498,8 +549,8 @@
   /* ---------------- 渲染：趋势 + 历史 ---------------- */
   function allDates() {
     const set = {};
-    Object.keys(SEED_DAYS).forEach(d => { set[d] = 1; });
-    Object.keys(state.days).forEach(d => { set[d] = 1; });
+    Object.keys(seedDays()).forEach(d => { set[d] = 1; });
+    Object.keys(cur().days).forEach(d => { set[d] = 1; });
     return Object.keys(set).filter(d => {
       if (isHidden(d)) return false;
       const day = getDay(d);
@@ -565,22 +616,41 @@
     }).join('');
   }
 
+  /* ---------------- 渲染：人物切换条 ---------------- */
+  function renderPeople() {
+    const bar = $('#whoSwitch');
+    if (!bar) return;
+    bar.innerHTML = PERSON_KEYS.map(k => {
+      const p = PEOPLE[k];
+      const prof = state.people[k].profile;
+      const tg = computeTargets(prof);
+      const on = k === state.person;
+      return '<button class="pbtn' + (on ? ' on' : '') + '" data-person="' + k + '"' +
+        (on ? ' aria-current="true"' : '') + '>' +
+        '<span class="pname">' + esc(p.label) + '</span>' +
+        '<span class="pmeta">' + prof.age + ' 岁 · ' + prof.weight + ' kg · 目标 ' + tg.kcal + ' kcal</span>' +
+        '</button>';
+    }).join('');
+  }
+
   /* ---------------- 渲染：档案 ---------------- */
   function renderProfile(tg) {
-    $('#pSex').value = state.profile.sex;
-    $('#pAge').value = state.profile.age;
-    $('#pHeight').value = state.profile.height;
-    $('#pWeight').value = state.profile.weight;
-    $('#pActivity').value = String(state.profile.activity);
-    $('#pMode').value = state.profile.mode;
-    $('#oKcal').value = state.profile.override.kcal;
-    $('#oProtein').value = state.profile.override.protein;
-    $('#oCarbs').value = state.profile.override.carbs;
-    $('#oFat').value = state.profile.override.fat;
+    const who = (PEOPLE[state.person] || {}).label || '我';
+    $('#profTitle').textContent = who === '我' ? '我的档案与目标' : who + '的档案与目标';
+    $('#pSex').value = cur().profile.sex;
+    $('#pAge').value = cur().profile.age;
+    $('#pHeight').value = cur().profile.height;
+    $('#pWeight').value = cur().profile.weight;
+    $('#pActivity').value = String(cur().profile.activity);
+    $('#pMode').value = cur().profile.mode;
+    $('#oKcal').value = cur().profile.override.kcal;
+    $('#oProtein').value = cur().profile.override.protein;
+    $('#oCarbs').value = cur().profile.override.carbs;
+    $('#oFat').value = cur().profile.override.fat;
 
-    const modeName = { cut: '减脂', keep: '维持', gain: '增肌' }[state.profile.mode] || '维持';
+    const modeName = { cut: '减脂', keep: '维持', gain: '增肌' }[cur().profile.mode] || '维持';
     $('#tcalc').innerHTML =
-      '按 <b>Mifflin-St Jeor</b> 公式：基础代谢 <b>' + tg.bmr + '</b> kcal × 活动系数 <b>' + state.profile.activity +
+      '按 <b>Mifflin-St Jeor</b> 公式：基础代谢 <b>' + tg.bmr + '</b> kcal × 活动系数 <b>' + cur().profile.activity +
       '</b> = 每日消耗 <b>' + tg.tdee + '</b> kcal；' + modeName + '模式 <b>×' + tg.factor + '</b> → 目标 <b>' + tg.kcal +
       '</b> kcal。<br>蛋白 <b>' + tg.protein + 'g</b> · 碳水 <b>' + tg.carbs + 'g</b> · 脂肪 <b>' + tg.fat +
       'g</b> · 纤维 <b>' + tg.fiber + 'g</b> · 钠上限 <b>' + tg.sodium + 'mg</b> · 糖上限 <b>' + tg.sugar +
@@ -590,7 +660,8 @@
   /* ---------------- 主渲染 ---------------- */
   function render() {
     const day = getDay(state.date);
-    const tg = computeTargets(state.profile);
+    const tg = computeTargets(cur().profile);
+    renderPeople();
     renderOverview(day, tg);
     renderMeals(day, tg);
     renderAnalysis(day, tg);
@@ -755,13 +826,13 @@
     if (i >= 0) list[i] = item; else list.push(item);
     day.meals[mealKey] = list;
 
-    const loc = state.days[state.date] || {};
+    const loc = cur().days[state.date] || {};
     const diff = diffDay(state.date, day);
-    state.days[state.date] = Object.assign({}, loc, {
+    cur().days[state.date] = Object.assign({}, loc, {
       meals: diff.meals, removed: diff.removed, metrics: day.metrics,
       updatedAt: new Date().toISOString()
     });
-    lsSet(STORE.days, state.days);
+    savePeople();
 
     closeModal('foodModal');
     render();
@@ -769,6 +840,19 @@
 
   /* ---------------- 事件绑定 ---------------- */
   function bind() {
+    /* 切换人物（我 / 爸爸） */
+    $('#whoSwitch').addEventListener('click', function (e) {
+      const b = e.target.closest('[data-person]');
+      if (!b) return;
+      const k = b.dataset.person;
+      if (!PEOPLE[k] || k === state.person) return;
+      state.person = k;
+      lsSet(STORE.person, k);
+      savePeople();
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
     /* 日期 */
     $('#prevDay').addEventListener('click', function () { state.date = shiftDate(state.date, -1); render(); });
     $('#nextDay').addEventListener('click', function () { state.date = shiftDate(state.date, 1); render(); });
@@ -809,10 +893,10 @@
           if (!mealKey || !itemId) return;
           const day = getDay(state.date);
           day.meals[mealKey] = (day.meals[mealKey] || []).filter(x => x.id !== itemId);
-          const loc = state.days[state.date] || {};
+          const loc = cur().days[state.date] || {};
           const diff = diffDay(state.date, day);
-          state.days[state.date] = Object.assign({}, loc, { meals: diff.meals, removed: diff.removed, metrics: day.metrics });
-          lsSet(STORE.days, state.days);
+          cur().days[state.date] = Object.assign({}, loc, { meals: diff.meals, removed: diff.removed, metrics: day.metrics });
+          savePeople();
           render();
           return;
         }
@@ -828,10 +912,10 @@
             fiber: f[5] * k, sodium: f[6] * k, sugar: f[7] * k, source: 'self'
           });
           day.meals[state.currentMeal] = list;
-          const loc = state.days[state.date] || {};
+          const loc = cur().days[state.date] || {};
           const diff = diffDay(state.date, day);
-          state.days[state.date] = Object.assign({}, loc, { meals: diff.meals, removed: diff.removed, metrics: day.metrics });
-          lsSet(STORE.days, state.days);
+          cur().days[state.date] = Object.assign({}, loc, { meals: diff.meals, removed: diff.removed, metrics: day.metrics });
+          savePeople();
           render();
           return;
         }
@@ -892,12 +976,12 @@
         day.metrics.water = num($('#mWater').value, '') || null;
         day.metrics.sleep = num($('#mSleep').value, '') || null;
         day.metrics.exercise = $('#mExercise').value.trim();
-        const loc = state.days[state.date] || {};
+        const loc = cur().days[state.date] || {};
         const diff = diffDay(state.date, day);
         const out = Object.assign({}, loc, { meals: diff.meals, removed: diff.removed, metrics: day.metrics });
         if (loc.note !== undefined || $('#mNote').value) out.note = $('#mNote').value;
-        state.days[state.date] = out;
-        lsSet(STORE.days, state.days);
+        cur().days[state.date] = out;
+        savePeople();
         render();
       });
     });
@@ -905,8 +989,8 @@
     /* 档案 */
     const pBind = function (sel, key, isNum) {
       $(sel).addEventListener('change', function () {
-        state.profile[key] = isNum ? num(this.value, state.profile[key]) : this.value;
-        lsSet(STORE.profile, state.profile);
+        cur().profile[key] = isNum ? num(this.value, cur().profile[key]) : this.value;
+        savePeople();
         render();
       });
     };
@@ -919,8 +1003,8 @@
     ['#oKcal', '#oProtein', '#oCarbs', '#oFat'].forEach((sel, i) => {
       const keys = ['kcal', 'protein', 'carbs', 'fat'];
       $(sel).addEventListener('change', function () {
-        state.profile.override[keys[i]] = this.value === '' ? '' : num(this.value, '');
-        lsSet(STORE.profile, state.profile);
+        cur().profile.override[keys[i]] = this.value === '' ? '' : num(this.value, '');
+        savePeople();
         render();
       });
     });
@@ -936,19 +1020,21 @@
 
     /* 数据管理 */
     $('#dataBtn').addEventListener('click', function () {
-      const days = Object.keys(state.days).length;
-      const items = Object.keys(state.days).reduce((a, d) => a + (state.days[d].meals ? Object.keys(state.days[d].meals).reduce((x, k) => x + state.days[d].meals[k].length, 0) : 0), 0);
-      $('#dataStat').textContent = '本地已有 ' + days + ' 天记录、约 ' + items + ' 条食物；data.js 里有 ' + Object.keys(SEED_DAYS).length + ' 天。';
+      const days = Object.keys(cur().days).length;
+      const items = Object.keys(cur().days).reduce((a, d) => a + (cur().days[d].meals ? Object.keys(cur().days[d].meals).reduce((x, k) => x + cur().days[d].meals[k].length, 0) : 0), 0);
+      $('#dataStat').textContent = '本地已有 ' + days + ' 天记录、约 ' + items + ' 条食物；data.js 里有 ' + Object.keys(seedDays()).length + ' 天。';
       $('#dataModal').classList.add('open');
       $('#dataModal').setAttribute('aria-hidden', 'false');
     });
 
     $('#btnExportJson').addEventListener('click', function () {
+      const who = (PEOPLE[state.person] || {}).label || '我';
       const payload = {
-        app: 'housheng-nutrition-tracker', version: 1, exportedAt: new Date().toISOString(),
-        profile: state.profile, days: state.days
+        app: 'housheng-nutrition-tracker', version: 2, person: state.person,
+        exportedAt: new Date().toISOString(),
+        profile: cur().profile, days: cur().days
       };
-      download('营养记录-' + fmtDate(new Date()) + '.json', JSON.stringify(payload, null, 2), 'application/json');
+      download('营养记录-' + who + '-' + fmtDate(new Date()) + '.json', JSON.stringify(payload, null, 2), 'application/json');
     });
 
     $('#btnImportJson').addEventListener('click', function () { $('#fileImport').click(); });
@@ -959,16 +1045,21 @@
       reader.onload = function () {
         try {
           const obj = JSON.parse(reader.result);
-          if (obj.profile) { state.profile = Object.assign(state.profile, obj.profile); lsSet(STORE.profile, state.profile); }
+          /* 备份文件里带 person 就导回给那个人，没带就导给当前在看的人 */
+          const target = (obj.person && PEOPLE[obj.person]) ? obj.person : state.person;
+          const tb = state.people[target];
+          if (obj.profile) { tb.profile = Object.assign(tb.profile, obj.profile); }
           if (obj.days) {
             Object.keys(obj.days).forEach(d => {
-              state.days[d] = Object.assign({}, state.days[d], obj.days[d]);
+              tb.days[d] = Object.assign({}, tb.days[d], obj.days[d]);
             });
-            lsSet(STORE.days, state.days);
           }
+          savePeople();
           closeModal('dataModal');
+          state.person = target;
+          lsSet(STORE.person, target);
           render();
-          alert('导入完成，共 ' + Object.keys(obj.days || {}).length + ' 天。');
+          alert('导入完成，共 ' + Object.keys(obj.days || {}).length + ' 天（' + PEOPLE[target].label + '）。');
         } catch (err) {
           alert('导入失败：文件格式不对');
         }
@@ -988,23 +1079,23 @@
     });
 
     $('#btnHideDemo').addEventListener('click', function () {
-      const demos = Object.keys(SEED_DAYS).filter(d => SEED_DAYS[d].demo);
+      const demos = Object.keys(seedDays()).filter(d => seedDays()[d].demo);
       if (!demos.length) { alert('当前没有示例数据。'); return; }
       if (!confirm('隐藏 ' + demos.length + ' 天示例数据？该日期在本机上的记录也会一并清除。')) return;
       demos.forEach(d => {
-        if (state.hidden.indexOf(d) < 0) state.hidden.push(d);
-        if (state.days[d]) delete state.days[d];
+        if (cur().hidden.indexOf(d) < 0) cur().hidden.push(d);
+        if (cur().days[d]) delete cur().days[d];
       });
-      lsSet(STORE.hidden, state.hidden);
-      lsSet(STORE.days, state.days);
+      savePeople();
+      savePeople();
       render();
       closeModal('dataModal');
     });
 
     $('#btnReset').addEventListener('click', function () {
       if (!confirm('确定清空你在这台设备上的全部记录？（data.js 里的示例和分析不受影响）')) return;
-      state.days = {};
-      lsSet(STORE.days, state.days);
+      cur().days = {};
+      savePeople();
       closeModal('dataModal');
       render();
     });
