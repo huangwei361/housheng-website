@@ -20,7 +20,7 @@
  */
 window.NUTRITION_DATA = {
   version: 1,
-  updatedAt: '2026-11-27',
+  updatedAt: '2026-11-29',
   profileHint: {
     note: '页面「我的档案」里的默认值，已按本人情况填好（男 / 47 岁 / 170cm / 75kg / 中等活动 / 维持）。',
     sex: 'male', age: 47, height: 170, weight: 75, activity: 1.55, mode: 'keep'
@@ -136,6 +136,97 @@ window.NUTRITION_DATA = {
         ],
         tags: ['蛋白质充足', '钠严重超标', '纤维很低', '蔬菜偏少', '漏一顿午饭']
       }
+    },
+
+    /* ===== 2026-11-27（周五）—— 老乡鸡午餐 + 避风塘晚餐 ===== */
+    '2026-11-27': {
+      meals: {
+        breakfast: [],
+        lunch: [
+          { id: 'd2701', name: '红米糙米饭（小份）', grams: 180, kcal: 202, protein: 4.9, carbs: 41.4, fat: 1.6, fiber: 2.9, sodium: 5, sugar: 0.4, source: 'ai', note: '11:40 下单 · 老乡鸡' },
+          { id: 'd2702', name: '金汤酸菜鱼（单人份·不配饭）', grams: 400, kcal: 260, protein: 20.0, carbs: 5.0, fat: 15.0, fiber: 1.5, sodium: 1600, sugar: 3.0, source: 'ai', note: '11:40 下单 · 老乡鸡' },
+          { id: 'd2703', name: '鱼香肉丝（单人份·不配饭）', grams: 200, kcal: 240, protein: 13.0, carbs: 14.0, fat: 15.0, fiber: 2.0, sodium: 900, sugar: 9.0, source: 'ai', note: '11:40 下单 · 老乡鸡' },
+          { id: 'd2704', name: '红烧茄子（单人份·不配饭）', grams: 200, kcal: 280, protein: 2.2, carbs: 18.0, fat: 20.0, fiber: 3.5, sodium: 700, sugar: 9.0, source: 'ai', note: '11:40 下单 · 老乡鸡' },
+          { id: 'd2705', name: '青椒炒豆芽（单人份·不配饭）', grams: 180, kcal: 90, protein: 5.5, carbs: 6.5, fat: 5.0, fiber: 2.5, sodium: 550, sugar: 2.5, source: 'ai', note: '11:40 下单 · 老乡鸡' }
+        ],
+        dinner: [
+          { id: 'd2706', name: '避风塘八仙腿仔粥', grams: 500, kcal: 330, protein: 16.0, carbs: 48.0, fat: 7.0, fiber: 1.5, sodium: 1100, sugar: 3.0, source: 'ai', note: '18:02 下单 · 避风塘' },
+          { id: 'd2707', name: '鲜虾云吞港式汤面（一人食）', grams: 600, kcal: 470, protein: 26.0, carbs: 55.0, fat: 13.0, fiber: 1.5, sodium: 1300, sugar: 4.0, source: 'ai', note: '18:02 下单 · 避风塘' }
+        ],
+        snack: []
+      },
+      analysis: {
+        by: 'Mavis · MiniMax 直连小秘书',
+        summary: '热量 1872 kcal，比目标低一点。蛋白只有 87 g、纤维 15 g，都不到目标；糖 31 g 没问题。蔬菜约 450 g 还行，但钠 6155 mg 是上限的 3 倍（约 16 g 盐）。盐重、早餐缺、蛋白纤维都不够，三件事得改。',
+        tips: [
+          '钠 6155 mg 是上限的 3 倍，大头是金汤酸菜鱼 1600 mg、鲜虾云吞汤面 1300 mg、八仙腿仔粥 1100 mg。点餐备注「少盐少油、汤别喝」，一天能降 600–900 mg。',
+          '早餐又没吃，11:40 才有第一餐。明天早上补一顿：粥 + 1 个蛋 + 1 杯奶，约 300 kcal、蛋白 15 g，全天就稳了。',
+          '鱼香肉丝和红烧茄子都是油多酱汁重，脂肪占 35 g。只留一道，另一半换成清炒时蔬，能省 200 kcal 和 700 mg 钠。',
+          '纤维 15 g 不到目标 25 g 的一半。红米糙米饭保留，再加一份深色蔬菜，约能补 5 g。'
+        ],
+        tags: ['全外食', '钠严重超标', '无早餐', '纤维偏低', '热量略低']
+      }
+    },
+
+    /* ===== 2026-11-28（周六）—— 德华楼早餐 + 茶百道 + 南京大牌档晚餐 ===== */
+    '2026-11-28': {
+      meals: {
+        breakfast: [
+          { id: 'd2801', name: '茶叶卤鸡蛋（3个）', grams: 165, kcal: 480, protein: 40.5, carbs: 4.8, fat: 27.6, fiber: 0, sodium: 1200, sugar: 1.8, source: 'ai', note: '09:34 下单 · 德华楼' },
+          { id: 'd2802', name: '原汤宽粉（1碗·不辣）', grams: 500, kcal: 330, protein: 5.0, carbs: 70.0, fat: 1.5, fiber: 2.0, sodium: 1200, sugar: 3.0, source: 'ai', note: '09:34 下单 · 德华楼' },
+          { id: 'd2803', name: '高蛋白豆浆拿铁', grams: 500, kcal: 150, protein: 8.0, carbs: 12.0, fat: 6.0, fiber: 0, sodium: 50, sugar: 1.0, source: 'ai', note: '09:34 下单 · 德华楼' },
+          { id: 'd2804', name: '黑麦香菇鲜肉饺子（12个）', grams: 240, kcal: 530, protein: 22.0, carbs: 64.0, fat: 19.0, fiber: 4.0, sodium: 1100, sugar: 2.0, source: 'ai', note: '09:34 下单 · 德华楼' }
+        ],
+        lunch: [],
+        snack: [
+          { id: 'd2805', name: '维斯那苹果奶绿（大杯/常规）', grams: 700, kcal: 310, protein: 5.0, carbs: 50.0, fat: 11.0, fiber: 0, sodium: 130, sugar: 40.0, source: 'ai', note: '15:56 下单 · 茶百道' },
+          { id: 'd2806', name: '椰果（分装）', grams: 30, kcal: 25, protein: 0, carbs: 6.0, fat: 0, fiber: 0, sodium: 5, sugar: 3.0, source: 'ai', note: '15:56 下单 · 茶百道' }
+        ],
+        dinner: [
+          { id: 'd2807', name: '沙葱姜丝拌菜白（清爽开胃）', grams: 200, kcal: 120, protein: 2.5, carbs: 8.0, fat: 7.5, fiber: 2.5, sodium: 650, sugar: 4.0, source: 'ai', note: '16:18 下单 · 南京大牌档' },
+          { id: 'd2808', name: '可以喝的鱼汤酸菜鱼', grams: 550, kcal: 380, protein: 30.0, carbs: 9.0, fat: 22.0, fiber: 2.0, sodium: 1500, sugar: 3.0, source: 'ai', note: '16:18 下单 · 南京大牌档' }
+        ]
+      },
+      analysis: {
+        by: 'Mavis · MiniMax 直连小秘书',
+        summary: '热量 2325 kcal、蛋白 113 g，都刚好达标，早餐也吃了。但钠 5835 mg 是上限的 3 倍（约 15 g 盐），蔬菜只有 280 g、纤维 10 g 偏低，糖 57 g 大头是那杯苹果奶绿。盐和菜是主要问题。',
+        tips: [
+          '钠 5835 mg 的大头：原汤宽粉 1200 mg、茶叶卤蛋 3 个 1200 mg、鱼汤酸菜鱼 1500 mg、饺子蘸料 1100 mg。汤不喝光、卤蛋换白水蛋，能降 600–800 mg。',
+          '纤维只有 10 g，不到目标 25 g 的一半。晚餐那道拌菜白太少了，加一份炒青菜或一份木耳，约补 5 g。',
+          '糖 57 g 里 43 g 来自那杯苹果奶绿。换无糖茶或纯牛奶，今天能省 40 g 糖。',
+          '三餐都在、蛋白正好 113 g，这一项做得好，保持这个吃饭节奏。'
+        ],
+        tags: ['三餐规律', '蛋白达标', '钠严重超标', '纤维很低', '含糖饮料']
+      }
+    },
+
+    /* ===== 2026-11-29（周日）—— 德华楼早餐（截至目前，午饭晚饭还没记） ===== */
+    '2026-11-29': {
+      meals: {
+        breakfast: [
+          { id: 'd2901', name: '五谷玉米汁（1杯）', grams: 300, kcal: 145, protein: 3.0, carbs: 30.0, fat: 0.8, fiber: 1.5, sodium: 25, sugar: 12.0, source: 'ai', note: '10:31 下单 · 德华楼' },
+          { id: 'd2902', name: '茶叶卤鸡蛋（3个）', grams: 165, kcal: 480, protein: 40.5, carbs: 4.8, fat: 27.6, fiber: 0, sodium: 1200, sugar: 1.8, source: 'ai', note: '10:31 下单 · 德华楼' },
+          { id: 'd2903', name: '糊米酒（1杯）', grams: 250, kcal: 130, protein: 2.0, carbs: 28.0, fat: 0.3, fiber: 0.3, sodium: 10, sugar: 22.0, source: 'ai', note: '10:31 下单 · 德华楼' },
+          { id: 'd2904', name: '德华小笼包（4个）', grams: 150, kcal: 290, protein: 11.0, carbs: 32.0, fat: 11.0, fiber: 1.2, sodium: 900, sugar: 2.0, source: 'ai', note: '10:31 下单 · 德华楼' },
+          { id: 'd2905', name: '原汤宽粉（1碗·不辣）', grams: 500, kcal: 330, protein: 5.0, carbs: 70.0, fat: 1.5, fiber: 2.0, sodium: 1200, sugar: 3.0, source: 'ai', note: '10:31 下单 · 德华楼' },
+          { id: 'd2906', name: '现磨豆浆（1杯）', grams: 300, kcal: 165, protein: 7.8, carbs: 25.5, fat: 4.8, fiber: 0.3, sodium: 60, sugar: 21.0, source: 'ai', note: '10:31 下单 · 德华楼' }
+        ],
+        lunch: [],
+        dinner: [],
+        snack: []
+      },
+      analysis: {
+        by: 'Mavis · MiniMax 直连小秘书',
+        summary: '目前只记到 10:31 的早餐。热量 1540 kcal、蛋白 69 g，钠 3395 mg 已是上限的 1.7 倍（约 9 g 盐），糖 62 g 也偏高。糖主要来自糊米酒和甜豆浆。午饭晚饭还没记，发过来我补上。',
+        tips: [
+          '钠 3395 mg 的大头：茶叶卤蛋 3 个 1200 mg、原汤宽粉 1200 mg、小笼包 900 mg。卤蛋换白水蛋，能降 600–700 mg。',
+          '糖 62 g 里 35 g 来自糊米酒和甜豆浆。豆浆换无糖、糊米酒换白水或茶，能省 35 g。',
+          '这一顿纤维只有 5 g。加一份玉米或红薯（约 100 g），能补 3 g 纤维。',
+          '午饭别拖太晚。11-26 那天空了 7 个多小时，晚饭就吃成了硬扛，今天中午提前吃点。'
+        ],
+        tags: ['只记到早餐', '钠偏高', '糖偏高', '纤维很低', '早餐丰盛']
+      },
+      note: '今天截至 10:31 只收到早餐订单，午饭晚饭待补'
     }
   }
 };

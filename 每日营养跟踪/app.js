@@ -372,8 +372,12 @@
     if (hasData) {
       /* 三档配色：bad = 明显超标/明显不足，warn = 略高/略低，good = 达标 */
       const lvl = (isBad, isWarn, isGood) => isBad ? 'bad' : (isWarn ? 'warn' : (isGood ? 'good' : ''));
-      /* 一天还没记完（不到目标的一半）时，「偏低」多半只是还没记，不能报红 */
-      const partial = t.kcal < tg.kcal * 0.5;
+      /* 一天还没记完时，「偏低」多半只是还没记，不能报红。
+         判据：当天还没记到晚餐，且热量明显没到目标
+         （真的一天没吃晚饭时，热量通常接近目标，不会被误判成「还在记录中」） */
+      const dm = day.meals || {};
+      const noDinnerYet = (dm.dinner || []).length === 0;
+      const partial = noDinnerYet && t.kcal < tg.kcal * 0.9;
       const facts = [
         { l: '热量', v: r0(t.kcal), u: 'kcal',
           lv: partial ? '' : lvl(t.kcal > tg.kcal * 1.1 || t.kcal < tg.kcal * 0.7,
@@ -388,7 +392,7 @@
       html += '<div class="an-facts">' + facts.map(f =>
         '<div class="an-fact' + (f.lv ? ' ' + f.lv : '') + '">' +
         '<span>' + f.l + '</span><b>' + f.v + '<i>' + f.u + '</i></b></div>').join('') + '</div>';
-      if (partial) html += '<div class="an-hint">还在记录中，数字会随添加实时更新。</div>';
+      if (partial) html += '<div class="an-hint">今天还没记到晚餐，数字会随添加实时更新，先别当结论看。</div>';
     }
 
     if (a && (a.summary || (a.tips && a.tips.length))) {
