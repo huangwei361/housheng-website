@@ -1,0 +1,67 @@
+{
+  "requests": [
+    {
+      "prompt": "A casual user snapshot taken on a phone camera: a plain white supplement bottle standing on a sunlit kitchen counter beside a glass of water and a slice of bread. Morning window light, slight natural shadow, casual home atmosphere, the bottle has a completely blank label with no printing. amateur user photo, natural color, no studio lighting. realistic documentary photography, authentic candid moment, natural available light, true-to-life colors, realistic skin texture and fabric weave, no illustration, no 3d render, no cartoon, no text, no letters, no labels, no branding, no watermark, no logo",
+      "aspect_ratio": "1:1",
+      "area": "1K",
+      "output_file": "review-d3k2-1",
+      "output_format": "jpeg"
+    },
+    {
+      "prompt": "A casual user snapshot taken on a phone camera: a plain white supplement bottle lying on its side on a light wooden dining table, an open notebook and a pair of glasses nearby, soft afternoon daylight from a window, slightly imperfect handheld framing. The bottle has a completely blank label with no printing. amateur user photo, natural color. realistic documentary photography, authentic candid moment, natural available light, true-to-life colors, realistic skin texture and fabric weave, no illustration, no 3d render, no cartoon, no text, no letters, no labels, no branding, no watermark, no logo",
+      "aspect_ratio": "1:1",
+      "area": "1K",
+      "output_file": "review-d3k2-2",
+      "output_format": "jpeg"
+    },
+    {
+      "prompt": "A casual user snapshot taken on a phone camera: a plain white supplement bottle on a family dining table next to a bowl of fruit and a teacup, a child's hand reaching toward the table edge, warm domestic daylight, lived-in and slightly messy, the bottle has a completely blank label with no printing. amateur user photo, natural color. realistic documentary photography, authentic candid moment, natural available light, true-to-life colors, realistic skin texture and fabric weave, no illustration, no 3d render, no cartoon, no text, no letters, no labels, no branding, no watermark, no logo",
+      "aspect_ratio": "1:1",
+      "area": "1K",
+      "output_file": "review-d3k2-3",
+      "output_format": "jpeg"
+    },
+    {
+      "prompt": "A casual user snapshot taken on a phone camera: an amber glass supplement bottle with a completely blank label standing on a white desk, a few small yellow tablets scattered beside it, a laptop edge and a pen in the background, soft daylight, ordinary home office. amateur user photo, natural color. realistic documentary photography, authentic candid moment, natural available light, true-to-life colors, realistic skin texture and fabric weave, no illustration, no 3d render, no cartoon, no text, no letters, no labels, no branding, no watermark, no logo",
+      "aspect_ratio": "1:1",
+      "area": "1K",
+      "output_file": "review-bcomplex-1",
+      "output_format": "jpeg"
+    },
+    {
+      "prompt": "A casual user snapshot taken on a phone camera: a dark amber glass bottle lying on a kitchen counter with several translucent golden oval softgel capsules spilled out in front of it, morning light, a bit of everyday mess on the counter, the bottle has a completely blank label with no printing. amateur user photo, natural color. realistic documentary photography, authentic candid moment, natural available light, true-to-life colors, realistic skin texture and fabric weave, no illustration, no 3d render, no cartoon, no text, no letters, no labels, no branding, no watermark, no logo",
+      "aspect_ratio": "1:1",
+      "area": "1K",
+      "output_file": "review-omega3-1",
+      "output_format": "jpeg"
+    },
+    {
+      "prompt": "A casual user snapshot taken on a phone camera: several small plain white unprinted sachets of powder lying next to a small glass of white powder on a kitchen counter, a wooden spoon resting beside them, soft daylight, ordinary everyday home scene. amateur user photo, natural color. realistic documentary photography, authentic candid moment, natural available light, true-to-life colors, realistic skin texture and fabric weave, no illustration, no 3d render, no cartoon, no text, no letters, no labels, no branding, no watermark, no logo",
+      "aspect_ratio": "1:1",
+      "area": "1K",
+      "output_file": "review-probiotic-1",
+      "output_format": "jpeg"
+    },
+    {
+      "prompt": "A casual user snapshot taken on a phone camera: a small wooden spoon holding fine white powder held over a plain white cylindrical tub with a completely blank lid, kitchen counter background softly blurred, natural daylight from the side, slight handheld tilt, everyday snapshot. amateur user photo, natural color. realistic documentary photography, authentic candid moment, natural available light, true-to-life colors, realistic skin texture and fabric weave, no illustration, no 3d render, no cartoon, no text, no letters, no labels, no branding, no watermark, no logo",
+      "aspect_ratio": "1:1",
+      "area": "1K",
+      "output_file": "review-probiotic-2",
+      "output_format": "jpeg"
+    },
+    {
+      "prompt": "A casual user snapshot taken on a phone camera: a clear glass of milky protein shake on a kitchen counter with a metal scoop of pale powder resting beside it and an open plain white canister with a completely blank label behind, bright morning daylight, everyday home scene. amateur user photo, natural color. realistic documentary photography, authentic candid moment, natural available light, true-to-life colors, realistic skin texture and fabric weave, no illustration, no 3d render, no cartoon, no text, no letters, no labels, no branding, no watermark, no logo",
+      "aspect_ratio": "1:1",
+      "area": "1K",
+      "output_file": "review-protein-1",
+      "output_format": "jpeg"
+    },
+    {
+      "prompt": "A casual user snapshot taken on a phone camera: a plain kraft paper sachet and a small ceramic cup of pale herbal tea on a bedside table at night, a book and a phone charging nearby, warm dim lamp light, calm and slightly tired bedroom mood. amateur user photo, natural color. realistic documentary photography, authentic candid moment, natural available light, true-to-life colors, realistic skin texture and fabric weave, no illustration, no 3d render, no cartoon, no text, no letters, no labels, no branding, no watermark, no logo",
+      "aspect_ratio": "1:1",
+      "area": "1K",
+      "output_file": "review-sleeptime-1",
+      "output_format": "jpeg"
+    }
+  ]
+}

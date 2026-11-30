@@ -42,25 +42,25 @@ HS.categories = [
 /* ========== 评价数据 ========== */
 HS.reviews = {
   d3k2:[
-    {uid:"U10086",name:"张先生",avatar:"张",rating:5,date:"2026-08-15",content:"吃了 3 瓶了，骨密度检查有改善，膝盖不酸了。客服回复快，会回购。",imgs:["https://picsum.photos/seed/r1/200/200"],sku:"5000IU · 90 粒",reply:"感谢您的支持！建议每天早餐后 1 粒，搭配晒太阳 15 分钟更佳 ☀️",helpful:48},
+    {uid:"U10086",name:"张先生",avatar:"张",rating:5,date:"2026-08-15",content:"吃了 3 瓶了，骨密度检查有改善，膝盖不酸了。客服回复快，会回购。",imgs:["../assets/generated/review-d3k2-1.jpg"],sku:"5000IU · 90 粒",reply:"感谢您的支持！建议每天早餐后 1 粒，搭配晒太阳 15 分钟更佳 ☀️",helpful:48},
     {uid:"U10042",name:"李女士",avatar:"李",rating:5,date:"2026-08-10",content:"医生推荐吃的，比国外品牌便宜一半多，含量也够。",imgs:[],sku:"5000IU · 90 粒",reply:"✅ 蓝帽子认证，含量足，性价比高。",helpful:32},
-    {uid:"U10031",name:"王女士",avatar:"王",rating:4,date:"2026-07-28",content:"物流有点慢但是产品本身没问题，颗粒不大好吞咽。",imgs:["https://picsum.photos/seed/r3/200/200","https://picsum.photos/seed/r4/200/200"],sku:"5000IU · 90 粒",reply:"下次发货前可备注优先仓，我们会尽量缩短时效~",helpful:18},
+    {uid:"U10031",name:"王女士",avatar:"王",rating:4,date:"2026-07-28",content:"物流有点慢但是产品本身没问题，颗粒不大好吞咽。",imgs:["../assets/generated/review-d3k2-2.jpg","../assets/generated/review-d3k2-3.jpg"],sku:"5000IU · 90 粒",reply:"下次发货前可备注优先仓，我们会尽量缩短时效~",helpful:18},
   ],
   bcomplex:[
-    {uid:"U10092",name:"陈女士",avatar:"陈",rating:5,date:"2026-08-18",content:"吃了 1 个月，不容易累了。早餐后吃效果最好。",imgs:["https://picsum.photos/seed/r5/200/200"],sku:"8 种 B 族 · 60 粒",reply:"B 族水溶性建议早餐后服用，吸收最好~",helpful:42},
+    {uid:"U10092",name:"陈女士",avatar:"陈",rating:5,date:"2026-08-18",content:"吃了 1 个月，不容易累了。早餐后吃效果最好。",imgs:["../assets/generated/review-bcomplex-1.jpg"],sku:"8 种 B 族 · 60 粒",reply:"B 族水溶性建议早餐后服用，吸收最好~",helpful:42},
     {uid:"U10078",name:"刘先生",avatar:"刘",rating:4,date:"2026-08-05",content:"加班族必备，嘴巴不溃疡了。",imgs:[],sku:"8 种 B 族 · 60 粒",reply:"👍",helpful:24},
   ],
   omega3:[
-    {uid:"U10102",name:"周先生",avatar:"周",rating:5,date:"2026-08-20",content:"体检甘油三酯降了！会继续吃。",imgs:["https://picsum.photos/seed/r7/200/200"],sku:"EPA + DHA · 90 粒",reply:"恭喜！建议连续服用 3 个月一周期~",helpful:56},
+    {uid:"U10102",name:"周先生",avatar:"周",rating:5,date:"2026-08-20",content:"体检甘油三酯降了！会继续吃。",imgs:["../assets/generated/review-omega3-1.jpg"],sku:"EPA + DHA · 90 粒",reply:"恭喜！建议连续服用 3 个月一周期~",helpful:56},
   ],
   probiotic:[
-    {uid:"U10105",name:"何女士",avatar:"何",rating:5,date:"2026-08-22",content:"肠胃舒服多了，便秘改善，口气也清新。",imgs:["https://picsum.photos/seed/r8/200/200","https://picsum.photos/seed/r9/200/200"],sku:"30 袋 · 2g",reply:"建议餐前 30 分钟温水冲服~",helpful:38},
+    {uid:"U10105",name:"何女士",avatar:"何",rating:5,date:"2026-08-22",content:"肠胃舒服多了，便秘改善，口气也清新。",imgs:["../assets/generated/review-probiotic-1.jpg","../assets/generated/review-probiotic-2.jpg"],sku:"30 袋 · 2g",reply:"建议餐前 30 分钟温水冲服~",helpful:38},
   ],
   protein:[
-    {uid:"U10110",name:"吴先生",avatar:"吴",rating:5,date:"2026-08-25",content:"健身教练推荐的品牌，溶解度好不结块。",imgs:["https://picsum.photos/seed/r10/200/200"],sku:"1kg · 香草",reply:"运动 30 分钟后 + 香蕉，效果最佳 🏋️",helpful:62},
+    {uid:"U10110",name:"吴先生",avatar:"吴",rating:5,date:"2026-08-25",content:"健身教练推荐的品牌，溶解度好不结块。",imgs:["../assets/generated/review-protein-1.jpg"],sku:"1kg · 香草",reply:"运动 30 分钟后 + 香蕉，效果最佳 🏋️",helpful:62},
   ],
   sleeptime:[
-    {uid:"U10115",name:"郑女士",avatar:"郑",rating:5,date:"2026-08-19",content:"终于找到不依赖褪黑素的了，温和不昏睡。",imgs:["https://picsum.photos/seed/r11/200/200"],sku:"30 袋 / 盒",reply:"睡前 30 分钟温水冲服，让身体自然放松~",helpful:78},
+    {uid:"U10115",name:"郑女士",avatar:"郑",rating:5,date:"2026-08-19",content:"终于找到不依赖褪黑素的了，温和不昏睡。",imgs:["../assets/generated/review-sleeptime-1.jpg"],sku:"30 袋 / 盒",reply:"睡前 30 分钟温水冲服，让身体自然放松~",helpful:78},
   ],
 };
 HS.reviews._default = [

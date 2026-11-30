@@ -21,7 +21,7 @@
   <link rel="canonical" href="https://huangwei361.github.io/housheng-website/website/shop/admin.html">
   <link rel="manifest" href="../manifest.json">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="css/style.css?v=15">
+<link rel="stylesheet" href="css/style.css?v=16">
 <style>
 body{background:#f5fafa;margin:0;font-family:"PingFang SC","Microsoft YaHei",sans-serif}
 .admin-page{margin:0;min-height:100vh;background:#f5fafa}
@@ -803,16 +803,16 @@ body{background:#f5fafa;margin:0;font-family:"PingFang SC","Microsoft YaHei",san
           <table class="admin-table">
             <thead><tr><th>#</th><th>商品</th><th>销量</th><th>销售额</th></tr></thead>
             <tbody>
-              <tr><td>1</td><td><img src="assets/products/d3k2.svg" class="product-thumb"/> 维生素 D3 + K2</td><td><strong>1862</strong></td><td><strong style="color:var(--red)">¥238,336</strong></td></tr>
-              <tr><td>2</td><td><img src="assets/products/bcomplex.svg" class="product-thumb"/> 复合 B 族维生素</td><td><strong>2410</strong></td><td><strong style="color:var(--red)">¥236,180</strong></td></tr>
-              <tr><td>3</td><td><img src="assets/products/sleeptime.svg" class="product-thumb"/> 酸枣仁 + 茶氨酸</td><td>1284</td><td>¥177,192</td></tr>
-              <tr><td>4</td><td><img src="assets/products/omega3.svg" class="product-thumb"/> Omega-3 深海鱼油</td><td>1583</td><td>¥265,944</td></tr>
-              <tr><td>5</td><td><img src="assets/products/magnesium.svg" class="product-thumb"/> 镁片 + 甘氨酸</td><td>1428</td><td>¥168,504</td></tr>
-              <tr><td>6</td><td><img src="assets/products/protein.svg" class="product-thumb"/> 乳清蛋白粉</td><td>732</td><td>¥218,136</td></tr>
-              <tr><td>7</td><td><img src="assets/products/natto.svg" class="product-thumb"/> 纳豆红曲胶囊</td><td>986</td><td>¥195,228</td></tr>
-              <tr><td>8</td><td><img src="assets/products/balsam.svg" class="product-thumb"/> 苦瓜桑叶片</td><td>754</td><td>¥126,672</td></tr>
-              <tr><td>9</td><td><img src="assets/products/liver.svg" class="product-thumb"/> 护肝片</td><td>624</td><td>¥98,592</td></tr>
-              <tr><td>10</td><td><img src="assets/products/jointcare.svg" class="product-thumb"/> 氨糖软骨素</td><td>892</td><td>¥149,856</td></tr>
+              <tr><td>1</td><td><img src="../assets/generated/prod-d3k2.jpg" class="product-thumb"/> 维生素 D3 + K2</td><td><strong>1862</strong></td><td><strong style="color:var(--red)">¥238,336</strong></td></tr>
+              <tr><td>2</td><td><img src="../assets/generated/prod-bcomplex.jpg" class="product-thumb"/> 复合 B 族维生素</td><td><strong>2410</strong></td><td><strong style="color:var(--red)">¥236,180</strong></td></tr>
+              <tr><td>3</td><td><img src="../assets/generated/prod-sleeptime.jpg" class="product-thumb"/> 酸枣仁 + 茶氨酸</td><td>1284</td><td>¥177,192</td></tr>
+              <tr><td>4</td><td><img src="../assets/generated/prod-omega3.jpg" class="product-thumb"/> Omega-3 深海鱼油</td><td>1583</td><td>¥265,944</td></tr>
+              <tr><td>5</td><td><img src="../assets/generated/prod-magnesium.jpg" class="product-thumb"/> 镁片 + 甘氨酸</td><td>1428</td><td>¥168,504</td></tr>
+              <tr><td>6</td><td><img src="../assets/generated/prod-protein.jpg" class="product-thumb"/> 乳清蛋白粉</td><td>732</td><td>¥218,136</td></tr>
+              <tr><td>7</td><td><img src="../assets/generated/prod-natto.jpg" class="product-thumb"/> 纳豆红曲胶囊</td><td>986</td><td>¥195,228</td></tr>
+              <tr><td>8</td><td><img src="../assets/generated/prod-balsam.jpg" class="product-thumb"/> 苦瓜桑叶片</td><td>754</td><td>¥126,672</td></tr>
+              <tr><td>9</td><td><img src="../assets/generated/prod-liver.jpg" class="product-thumb"/> 护肝片</td><td>624</td><td>¥98,592</td></tr>
+              <tr><td>10</td><td><img src="../assets/generated/prod-jointcare.jpg" class="product-thumb"/> 氨糖软骨素</td><td>892</td><td>¥149,856</td></tr>
             </tbody>
           </table>
         </div>
@@ -1751,7 +1751,7 @@ body{background:#f5fafa;margin:0;font-family:"PingFang SC","Microsoft YaHei",san
           <select><option>上架</option><option>下架</option><option>草稿</option></select>
         </label>
         <label>是否推荐<select><option>否</option><option>是 · 首页</option><option>是 · 分类页</option></select></label>
-        <label class="full">商品图片 URL<input type="text" id="pImg" placeholder="assets/products/protein.svg" /></label>
+        <label class="full">商品图片 URL<input type="text" id="pImg" placeholder="../assets/generated/prod-protein.jpg" /></label>
         <label class="full">商品简介<textarea id="pBlurb" placeholder="如:MK-7 型 K2 + D3..."></textarea></label>
         <label class="full">营养成分(每行一项)<textarea placeholder="每份:5000IU D3 + 90mcg K2&#10;基础营养 6 大类&#10;0 防腐剂 0 添加糖"></textarea></label>
         <label class="full">SEO 关键词<input type="text" placeholder="维生素D, K2, 骨骼, 补钙" /></label>
@@ -1850,9 +1850,9 @@ body{background:#f5fafa;margin:0;font-family:"PingFang SC","Microsoft YaHei",san
       <table class="admin-table">
         <thead><tr><th>商品</th><th>规格</th><th>单价</th><th>数量</th><th>小计</th></tr></thead>
         <tbody>
-          <tr><td><div style="display:flex;align-items:center;gap:8px"><img src="assets/products/d3k2.svg" class="product-thumb"/> 维生素 D3 + K2</div></td><td>5000IU · 90 粒</td><td>¥128</td><td>2</td><td><strong>¥256</strong></td></tr>
-          <tr><td><div style="display:flex;align-items:center;gap:8px"><img src="assets/products/omega3.svg" class="product-thumb"/> Omega-3 深海鱼油</div></td><td>EPA+DHA · 90 粒</td><td>¥168</td><td>1</td><td><strong>¥168</strong></td></tr>
-          <tr><td><div style="display:flex;align-items:center;gap:8px"><img src="assets/products/probiotic.svg" class="product-thumb"/> 益生菌粉</div></td><td>30 袋 · 2g</td><td>¥138</td><td>1</td><td><strong>¥138</strong></td></tr>
+          <tr><td><div style="display:flex;align-items:center;gap:8px"><img src="../assets/generated/prod-d3k2.jpg" class="product-thumb"/> 维生素 D3 + K2</div></td><td>5000IU · 90 粒</td><td>¥128</td><td>2</td><td><strong>¥256</strong></td></tr>
+          <tr><td><div style="display:flex;align-items:center;gap:8px"><img src="../assets/generated/prod-omega3.jpg" class="product-thumb"/> Omega-3 深海鱼油</div></td><td>EPA+DHA · 90 粒</td><td>¥168</td><td>1</td><td><strong>¥168</strong></td></tr>
+          <tr><td><div style="display:flex;align-items:center;gap:8px"><img src="../assets/generated/prod-probiotic.jpg" class="product-thumb"/> 益生菌粉</div></td><td>30 袋 · 2g</td><td>¥138</td><td>1</td><td><strong>¥138</strong></td></tr>
         </tbody>
         <tfoot>
           <tr><td colspan="4" style="text-align:right;color:#6b7280">商品小计</td><td><strong>¥562</strong></td></tr>
@@ -1887,8 +1887,8 @@ body{background:#f5fafa;margin:0;font-family:"PingFang SC","Microsoft YaHei",san
   </div>
 </div>
 
-<script src="js/data.js?v=15"></script>
-<script src="js/main.js?v=15"></script>
+<script src="js/data.js?v=16"></script>
+<script src="js/main.js?v=16"></script>
 <script>
 const $  = s => document.querySelector(s);
 const $$ = (s, el=document) => Array.from(el.querySelectorAll(s));
@@ -2047,7 +2047,7 @@ function saveProduct(){
     price: parseFloat($("#pfPrice").value)||0,
     was: parseFloat($("#pfWas").value)||0,
     stock: parseInt($("#pfStock").value)||0,
-    img: $("#pfImg").value.trim() || "assets/products/protein.svg",
+    img: $("#pfImg").value.trim() || "../assets/generated/prod-protein.jpg",
     tags: $("#pfTag").value ? [$("#pfTag").value] : [],
     sales: 0, rating: 5.0
   };
@@ -2297,7 +2297,7 @@ $("#topSearch")?.addEventListener("keydown", e => {
 });
 </script>
 
-<script src="../darkmode.js?v=15"></script>
+<script src="../darkmode.js?v=16"></script>
 <script>
 if('serviceWorker' in navigator){
   navigator.serviceWorker.register('../sw.js').catch(()=>{});
