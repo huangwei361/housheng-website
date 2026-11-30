@@ -56,6 +56,8 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   font-size: 18px;
   font-weight: 800;
   color: var(--primary);
+  white-space: nowrap;
+  flex: none;
 }
 .nav-logo-mark {
   width: 32px;
@@ -75,12 +77,14 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 }
 .nav-menu a {
   display: block;
-  padding: 8px 16px;
+  padding: 8px 10px;
   font-size: 14px;
   font-weight: 500;
   color: var(--dark);
   border-radius: 6px;
   transition: all 0.2s;
+  /* 中文不能逐字断行：宁可挤也不许竖排 */
+  white-space: nowrap;
 }
 .nav-menu a:hover {
   background: var(--bg);
@@ -91,13 +95,15 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   color: var(--white);
 }
 .nav-cta {
-  padding: 8px 20px;
+  padding: 8px 16px;
   background: var(--accent);
   color: var(--white);
   border-radius: 6px;
   font-size: 14px;
   font-weight: 600;
   transition: all 0.2s;
+  white-space: nowrap;
+  flex: none;
 }
 .nav-cta:hover { background: var(--accent-dark); }
 
