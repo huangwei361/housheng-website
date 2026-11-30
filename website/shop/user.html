@@ -21,7 +21,8 @@
   <link rel="canonical" href="https://huangwei361.github.io/housheng-website/website/shop/user.html">
   <link rel="manifest" href="../manifest.json">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="css/style.css?v=13">
+<link rel="preload" as="image" href="../assets/generated/consult-room.jpg">
+<link rel="stylesheet" href="css/style.css?v=14">
 <style>
 .tab-pane.active{display:block;animation:fadeIn 0.3s}
 @keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
@@ -33,7 +34,7 @@
 
 <div class="container" style="padding:20px">
 
-  <div class="page-photo"><img src="../assets/generated/consult-room.jpg" alt="会员中心 · 订单、收藏、优惠券与健康积分" loading="lazy"></div>
+  <div class="page-photo"><img src="../assets/generated/consult-room.jpg" alt="会员中心 · 订单、收藏、优惠券与健康积分" fetchpriority="high"></div>
 
   <h1 class="shop-h1">会员中心</h1>
 
@@ -707,7 +708,7 @@ document.addEventListener("DOMContentLoaded", () => {
 </div>
 
 
-<script src="../darkmode.js?v=13"></script>
+<script src="../darkmode.js?v=14"></script>
 <script>
 if('serviceWorker' in navigator){
   navigator.serviceWorker.register('../sw.js').catch(()=>{});

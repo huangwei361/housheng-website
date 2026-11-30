@@ -21,7 +21,8 @@
   <link rel="canonical" href="https://huangwei361.github.io/housheng-website/website/shop/checkout.html">
   <link rel="manifest" href="../manifest.json">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="css/style.css?v=13">
+<link rel="preload" as="image" href="../assets/generated/store-front.jpg">
+<link rel="stylesheet" href="css/style.css?v=14">
 </head>
 <body>
 
@@ -29,7 +30,7 @@
 
 <div class="container" style="padding:20px">
 
-  <div class="page-photo"><img src="../assets/generated/store-front.jpg" alt="提交订单 · 填写收货与发票信息" loading="lazy"></div>
+  <div class="page-photo"><img src="../assets/generated/store-front.jpg" alt="提交订单 · 填写收货与发票信息" fetchpriority="high"></div>
 
   <h1 class="shop-h1">填写并核对订单</h1>
 
@@ -571,7 +572,7 @@ document.addEventListener("DOMContentLoaded", () => {
 </div>
 
 
-<script src="../darkmode.js?v=13"></script>
+<script src="../darkmode.js?v=14"></script>
 <script>
 if('serviceWorker' in navigator){
   navigator.serviceWorker.register('../sw.js').catch(()=>{});

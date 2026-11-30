@@ -757,7 +757,9 @@ input,select,textarea{font-family:inherit;font-size:14px}
 .shop-h1{margin:0 0 16px;font-size:24px;font-weight:800;letter-spacing:.3px;color:var(--primary);line-height:1.35}
 @media (max-width:768px){.shop-h1{font-size:19px;margin-bottom:12px}}
 /* ===== 页面照片条 ===== */
-.page-photo{position:relative;height:168px;border-radius:var(--radius-lg);overflow:hidden;margin-bottom:18px;box-shadow:var(--shadow)}
+.page-photo{position:relative;height:168px;border-radius:var(--radius-lg);overflow:hidden;margin-bottom:18px;box-shadow:var(--shadow);background:#e8f2f1}
 .page-photo img{width:100%;height:100%;object-fit:cover;display:block}
-.page-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,63,70,.55),rgba(0,109,119,.18));pointer-events:none}
+/* 蒙版要淡：原来 90deg 55% 深青会把照片盖成一块纯色，
+   图片一旦没加载出来，整条横幅看着就像「没放图」。 */
+.page-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,63,70,.20) 0%,rgba(0,109,119,.05) 100%);pointer-events:none}
 @media (max-width:768px){.page-photo{height:128px}}

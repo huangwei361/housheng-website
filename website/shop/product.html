@@ -21,13 +21,14 @@
   <meta name="twitter:image" content="https://huangwei361.github.io/housheng-website/website/og-cover.png">
   <link rel="canonical" href="https://huangwei361.github.io/housheng-website/website/shop/product.html">
   <link rel="manifest" href="../manifest.json">
-<link rel="stylesheet" href="css/style.css?v=13"/>
+<link rel="preload" as="image" href="../assets/generated/shop-banner.jpg">
+<link rel="stylesheet" href="css/style.css?v=14"/>
 </head>
 <body>
 <div id="navMount"></div>
 
 <div class="container">
-  <div class="page-photo"><img src="../assets/generated/shop-banner.jpg" alt="商城首页 · 严选全球好物与授权经销商品" loading="lazy"></div>
+  <div class="page-photo"><img src="../assets/generated/shop-banner.jpg" alt="商城首页 · 严选全球好物与授权经销商品" fetchpriority="high"></div>
   <div class="breadcrumb" id="breadcrumb"></div>
   </div>
 
@@ -223,7 +224,7 @@ document.getElementById("onlyDiscount").addEventListener("change", e => { state.
 render();
 </script>
 
-<script src="../darkmode.js?v=13"></script>
+<script src="../darkmode.js?v=14"></script>
 <script>
 if('serviceWorker' in navigator){
   navigator.serviceWorker.register('../sw.js').catch(()=>{});

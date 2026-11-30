@@ -7,12 +7,12 @@
 //     这里一律先走网络拿最新的,断网再回退本地缓存。
 //   - 所有 fetch 都带 cache:'reload',绕开 HTTP 缓存,保证拿到服务器上的真文件
 //   - 图片: stale-while-revalidate(先给缓存,后台悄悄换新)
-const CACHE = 'housheng-v13';
+const CACHE = 'housheng-v14';
 const PRECACHE = [
   './',
   './index.html',
-  './style.css?v=13',
-  './darkmode.js?v=13',
+  './style.css?v=14',
+  './darkmode.js?v=14',
   './logo.svg',
   './logo-mark.svg',
   './manifest.json',
@@ -83,8 +83,11 @@ self.addEventListener('fetch', e => {
     e.respondWith(
       caches.match(req).then(cached => {
         const fetchPromise = fetch(req, {cache: 'reload'}).then(res => {
-          const copy = res.clone();
-          caches.open(CACHE).then(c => c.put(req, copy)).catch(() => {});
+          // 只缓存正常响应:把 404 错误页存成图片,以后这张图就永远出不来了
+          if (res && res.ok) {
+            const copy = res.clone();
+            caches.open(CACHE).then(c => c.put(req, copy)).catch(() => {});
+          }
           return res;
         }).catch(() => cached);
         return cached || fetchPromise;
@@ -99,8 +102,11 @@ self.addEventListener('fetch', e => {
   // 改成先走网络,保证拿到的永远是服务器上的最新版本。
   e.respondWith(
     fetch(req, {cache: 'reload'}).then(res => {
-      const copy = res.clone();
-      caches.open(CACHE).then(c => c.put(req, copy)).catch(() => {});
+      // 404 之类不缓存,否则一次错误会永久卡住
+      if (res && res.ok) {
+        const copy = res.clone();
+        caches.open(CACHE).then(c => c.put(req, copy)).catch(() => {});
+      }
       return res;
     }).catch(() => caches.match(req))
   );
