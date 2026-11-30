@@ -7,12 +7,12 @@
 //     这里一律先走网络拿最新的,断网再回退本地缓存。
 //   - 所有 fetch 都带 cache:'reload',绕开 HTTP 缓存,保证拿到服务器上的真文件
 //   - 图片: stale-while-revalidate(先给缓存,后台悄悄换新)
-const CACHE = 'housheng-v12';
+const CACHE = 'housheng-v13';
 const PRECACHE = [
   './',
   './index.html',
-  './style.css?v=12',
-  './darkmode.js?v=12',
+  './style.css?v=13',
+  './darkmode.js?v=13',
   './logo.svg',
   './logo-mark.svg',
   './manifest.json',

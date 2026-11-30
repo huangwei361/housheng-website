@@ -380,6 +380,82 @@ section {
   font-size: 12px;
 }
 .tag-accent { background: var(--light); color: var(--accent-dark); }
+
+/* ============== 企业团健入口卡片（首页） ============== */
+.ent-card {
+  border-top: 4px solid var(--primary);
+  position: relative;
+}
+.ent-body { padding: 34px 32px; }
+.ent-wrap {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 40px;
+  flex-wrap: wrap;
+}
+.ent-main { flex: 1 1 460px; min-width: 300px; }
+.ent-title {
+  display: inline-block;
+  font-size: 24px;
+  margin-bottom: 12px;
+  color: var(--dark);
+  text-decoration: none;
+}
+.ent-title:hover { color: var(--primary); }
+.ent-desc {
+  font-size: 14.5px;
+  line-height: 1.85;
+  max-width: 660px;
+  margin-bottom: 0;
+}
+.ent-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 18px 0 24px;
+}
+/* 整卡可点：标题链接铺满卡片，按钮浮在它上面 */
+.ent-title::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+.ent-card .btn { position: relative; z-index: 1; }
+.ent-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  flex: 0 0 440px;
+  width: 440px;
+}
+.ent-stat {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px 16px;
+  text-align: center;
+}
+.ent-num {
+  font-size: 30px;
+  font-weight: 800;
+  color: var(--primary);
+  line-height: 1.15;
+  letter-spacing: -0.5px;
+}
+.ent-cap {
+  font-size: 13px;
+  color: var(--gray);
+  margin-top: 8px;
+  line-height: 1.65;
+}
+@media (max-width: 1100px) {
+  .ent-body { padding: 26px 22px; }
+  .ent-stats { flex: 1 1 100%; width: 100%; }
+  .ent-num { font-size: 26px; }
+  .ent-wrap { gap: 26px; }
+}
 .tag-primary { background: var(--primary); color: var(--white); }
 
 /* ============== 网格 ============== */

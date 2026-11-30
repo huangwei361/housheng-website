@@ -21,7 +21,7 @@
   <meta name="twitter:image" content="https://huangwei361.github.io/housheng-website/website/og-cover.png">
   <link rel="canonical" href="https://huangwei361.github.io/housheng-website/website/index.html">
   <link rel="manifest" href="manifest.json">
-<link rel="stylesheet" href="style.css?v=12">
+<link rel="stylesheet" href="style.css?v=13">
 </head>
 <body>
 
@@ -200,16 +200,17 @@
       <p class="section-desc">围绕企业团险的关联增值服务 — 我们帮企业管住赔付率，让团险续保更平稳</p>
     </div>
 
-    <a href="corporate.html" class="card" style="text-decoration: none; display: block; border-top: 4px solid var(--primary);">
-      <div class="card-body" style="padding: 32px;">
-        <div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 32px; flex-wrap: wrap;">
-          <div style="flex: 1; min-width: 300px;">
-            <div class="card-title" style="font-size: 24px; margin-bottom: 10px;">保险关联服务 · 六类</div>
-            <div class="card-desc" style="font-size: 14.5px; line-height: 1.8; max-width: 640px;">
+    <!-- 外层不能是 <a>：里面再套一个 <a> 按钮会被 HTML5 解析器重建元素，把卡片拆散 -->
+    <div class="card ent-card">
+      <div class="card-body ent-body">
+        <div class="ent-wrap">
+          <div class="ent-main">
+            <a href="corporate.html" class="card-title ent-title">保险关联服务 · 六类</a>
+            <div class="card-desc ent-desc">
               团险增值服务包、续保风险减量服务、既往症人群管理、员工援助 EAP、体检与风险分层、理赔后健康延续。<br>
               不卖保单、不代办投保、不代收保费 — 我们是保险链上的健康管理服务方。
             </div>
-            <div style="display: flex; gap: 8px; margin: 16px 0 20px; flex-wrap: wrap;">
+            <div class="ent-tags">
               <span class="tag tag-accent">团险增值包</span>
               <span class="tag tag-accent">续保风险减量</span>
               <span class="tag tag-accent">既往症管理</span>
@@ -219,27 +220,27 @@
             </div>
             <a href="corporate.html" class="btn btn-primary">查看服务方案 →</a>
           </div>
-          <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; min-width: 280px;">
-            <div style="background: var(--bg); border-radius: 10px; padding: 18px; text-align: center;">
-              <div style="font-size: 26px; font-weight: 800; color: var(--primary);">85%</div>
-              <div style="font-size: 11.5px; color: var(--gray); margin-top: 4px;">赔付率超此线<br>续保大概率涨价</div>
+          <div class="ent-stats">
+            <div class="ent-stat">
+              <div class="ent-num">85%</div>
+              <div class="ent-cap">赔付率超此线<br>续保大概率涨价</div>
             </div>
-            <div style="background: var(--bg); border-radius: 10px; padding: 18px; text-align: center;">
-              <div style="font-size: 26px; font-weight: 800; color: var(--primary);">20-40%</div>
-              <div style="font-size: 11.5px; color: var(--gray); margin-top: 4px;">超赔时<br>常见涨幅区间</div>
+            <div class="ent-stat">
+              <div class="ent-num">20-40%</div>
+              <div class="ent-cap">超赔时<br>常见涨幅区间</div>
             </div>
-            <div style="background: var(--bg); border-radius: 10px; padding: 18px; text-align: center;">
-              <div style="font-size: 26px; font-weight: 800; color: var(--primary);">6-9月</div>
-              <div style="font-size: 11.5px; color: var(--gray); margin-top: 4px;">续保前<br>最佳干预窗口</div>
+            <div class="ent-stat">
+              <div class="ent-num">6-9月</div>
+              <div class="ent-cap">续保前<br>最佳干预窗口</div>
             </div>
-            <div style="background: var(--bg); border-radius: 10px; padding: 18px; text-align: center;">
-              <div style="font-size: 26px; font-weight: 800; color: var(--primary);">0</div>
-              <div style="font-size: 11.5px; color: var(--gray); margin-top: 4px;">涉及保单<br>佣金与代办投保</div>
+            <div class="ent-stat">
+              <div class="ent-num">0</div>
+              <div class="ent-cap">涉及保单<br>佣金与代办投保</div>
             </div>
           </div>
         </div>
       </div>
-    </a>
+    </div>
   </div>
 </section>
 
@@ -576,7 +577,7 @@ document.querySelectorAll('.faq').forEach(faq => {
 });
 </script>
 
-<script src="./darkmode.js?v=12"></script>
+<script src="./darkmode.js?v=13"></script>
 <script>
 if('serviceWorker' in navigator){
   navigator.serviceWorker.register('./sw.js').catch(()=>{});
