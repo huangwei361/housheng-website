@@ -22,7 +22,7 @@
   <link rel="canonical" href="https://huangwei361.github.io/housheng-website/website/shop/product.html">
   <link rel="manifest" href="../manifest.json">
 <link rel="preload" as="image" href="../assets/generated/shop-banner.jpg">
-<link rel="stylesheet" href="css/style.css?v=14"/>
+<link rel="stylesheet" href="css/style.css?v=15"/>
 </head>
 <body>
 <div id="navMount"></div>
@@ -104,8 +104,8 @@
 
 <div id="footerMount"></div>
 
-<script src="js/data.js"></script>
-<script src="js/main.js"></script>
+<script src="js/data.js?v=15"></script>
+<script src="js/main.js?v=15"></script>
 <script>
 const esc = s => String(s||"").replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const params = new URLSearchParams(location.search);
@@ -224,7 +224,7 @@ document.getElementById("onlyDiscount").addEventListener("change", e => { state.
 render();
 </script>
 
-<script src="../darkmode.js?v=14"></script>
+<script src="../darkmode.js?v=15"></script>
 <script>
 if('serviceWorker' in navigator){
   navigator.serviceWorker.register('../sw.js').catch(()=>{});

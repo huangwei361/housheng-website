@@ -763,3 +763,10 @@ input,select,textarea{font-family:inherit;font-size:14px}
    图片一旦没加载出来，整条横幅看着就像「没放图」。 */
 .page-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,63,70,.20) 0%,rgba(0,109,119,.05) 100%);pointer-events:none}
 @media (max-width:768px){.page-photo{height:128px}}
+/* ===== 顶栏「返回厚生官网」入口 ===== */
+.top-bar a.home-back{
+  color:#0f2f31;font-weight:700;
+  background:linear-gradient(135deg,#83c5be,#4fd1c5);
+  padding:3px 12px;border-radius:14px;margin:0 10px 0 0;display:inline-block;
+}
+.top-bar a.home-back:hover{color:#0f2f31;background:linear-gradient(135deg,#9ad6d0,#63ded3)}

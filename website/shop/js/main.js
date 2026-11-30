@@ -25,16 +25,17 @@
       <div class="container">
         <div>📞 健康咨询：13971691656（微信同号） · 📧 huangwei_361@163.com</div>
         <div>
+          <a class="home-back" href="../index.html">← 厚生官网</a> ·
           <a href="consult.html">健康咨询</a> ·
           <a href="user.html?tab=orders">我的订单</a> ·
           <a href="chat.html">消息</a> ·
-          <a href="#about">关于厚生</a>
+          <a href="../index.html">关于厚生</a>
         </div>
       </div>
     </div>
     <nav class="navbar">
       <div class="container">
-        <a class="brand" href="index.html">
+        <a class="brand" href="../index.html" title="返回厚生官网首页">
           <span class="brand-mark">厚</span>
           <div class="brand-text">
             <div class="brand-name">厚生 HOUSHENG</div>
@@ -77,7 +78,7 @@
         </div>
         <div>
           <h4>了解厚生</h4>
-          <ul><li><a href="#about">品牌理念</a></li><li><a href="service.html">六大服务</a></li><li><a href="product.html">产品体系</a></li><li><a href="chat.html">健康科普</a></li></ul>
+          <ul><li><a href="../brand.html">品牌 VI</a></li><li><a href="../index.html">厚生官网首页</a></li><li><a href="service.html">六大服务</a></li><li><a href="product.html">产品体系</a></li><li><a href="chat.html">健康科普</a></li></ul>
         </div>
         <div>
           <h4>健康服务</h4>
