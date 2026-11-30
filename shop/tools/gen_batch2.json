@@ -1,0 +1,46 @@
+{
+  "requests": [
+    {
+      "prompt": "A health consultant talking with a client over a laptop video call in a bright consultation room. The screen content is a soft abstract interface that is completely out of focus and unreadable. Both lean in slightly, attentive and warm, sheer curtains with soft daylight, plants, light wood table. realistic documentary photography, authentic candid moment, natural available light, true-to-life colors, realistic skin texture and fabric weave, 35mm lens, shallow depth of field, subtle film grain, editorial commercial photography for a premium health brand, photorealistic, shot on Canon EOS R5, no illustration, no 3d render, no cartoon, no text, no letters, no watermark, no logo",
+      "aspect_ratio": "4:3",
+      "area": "1K",
+      "output_file": "consult-step2",
+      "output_format": "jpeg"
+    },
+    {
+      "prompt": "A one-on-one in-person health consultation in a bright private room. A nutritionist in a light coat sits beside a client at a table and talks through a health plan on a tablet whose content is softly out of focus and unreadable. Warm daylight, potted plant, comfortable chairs, calm attentive atmosphere, natural documentary framing. realistic documentary photography, authentic candid moment, natural available light, true-to-life colors, realistic skin texture and fabric weave, 35mm lens, shallow depth of field, subtle film grain, editorial commercial photography for a premium health brand, photorealistic, shot on Canon EOS R5, no illustration, no 3d render, no cartoon, no text, no letters, no watermark, no logo",
+      "aspect_ratio": "4:3",
+      "area": "1K",
+      "output_file": "consult-step3",
+      "output_format": "jpeg"
+    },
+    {
+      "prompt": "Close-up still life of a printed personal health plan document and a tablet lying flat on a light wood desk, beside a glass of water and a small green plant. The printed page text is softly out of focus and unreadable. Soft morning daylight, clean minimal composition, warm neutral tones, premium wellness lifestyle photography. realistic documentary photography, authentic candid moment, natural available light, true-to-life colors, realistic skin texture and fabric weave, 35mm lens, shallow depth of field, subtle film grain, editorial commercial photography for a premium health brand, photorealistic, shot on Canon EOS R5, no illustration, no 3d render, no cartoon, no text, no letters, no watermark, no logo",
+      "aspect_ratio": "4:3",
+      "area": "1K",
+      "output_file": "consult-step4",
+      "output_format": "jpeg"
+    },
+    {
+      "prompt": "A health consultant following up with a client over a smartphone in a bright calm room. Both smile gently, a tablet and an open notebook rest on the table, the phone screen is out of focus and unreadable. Soft daylight, warm supportive atmosphere, light wood and soft green accents. realistic documentary photography, authentic candid moment, natural available light, true-to-life colors, realistic skin texture and fabric weave, 35mm lens, shallow depth of field, subtle film grain, editorial commercial photography for a premium health brand, photorealistic, shot on Canon EOS R5, no illustration, no 3d render, no cartoon, no text, no letters, no watermark, no logo",
+      "aspect_ratio": "4:3",
+      "area": "1K",
+      "output_file": "consult-step5",
+      "output_format": "jpeg"
+    },
+    {
+      "prompt": "The exterior of a bright minimal wellness clinic storefront in a Chinese city. Large glass windows, warm wood and white facade, a small plain circular sign shape above the door with no lettering at all, potted plants flanking the entrance, a clean stone step, soft daylight, calm architectural photography. realistic documentary photography, authentic candid moment, natural available light, true-to-life colors, realistic texture, 35mm lens, shallow depth of field, subtle film grain, editorial commercial photography for a premium health brand, photorealistic, shot on Canon EOS R5, no illustration, no 3d render, no cartoon, no text, no letters, no signage lettering, no watermark, no logo",
+      "aspect_ratio": "4:3",
+      "area": "1K",
+      "output_file": "brand-scene",
+      "output_format": "jpeg"
+    },
+    {
+      "prompt": "A wellness consultant at a light wood desk in a bright boutique space, reviewing a colourful assortment of supplement jars and boxed wellness products with a client. Neat shelves of health products softly blurred behind, soft daylight, warm minimal interior, premium retail wellness photography. realistic documentary photography, authentic candid moment, natural available light, true-to-life colors, realistic skin texture and fabric weave, 35mm lens, shallow depth of field, subtle film grain, editorial commercial photography for a premium health brand, photorealistic, shot on Canon EOS R5, no illustration, no 3d render, no cartoon, no text, no letters, no watermark, no logo",
+      "aspect_ratio": "4:3",
+      "area": "1K",
+      "output_file": "shop-service-cta",
+      "output_format": "jpeg"
+    }
+  ]
+}

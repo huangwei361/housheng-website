@@ -34,7 +34,11 @@ for (const f of files) {
   const canonical = (s.match(/<link rel="canonical" href="([^"]*)"/) || [])[1] || '';
   const h1 = (s.match(/<h1[\s>]/g) || []).length;
   const imgs = (s.match(/<img\s/g) || []).length;
-  const bgImgs = (s.match(/background-image\s*:\s*url\(/g) || []).length;
+  // 背景图要同时认三种写法，否则会误报 NO-IMG：
+  //   background-image: url(...)                 长写法
+  //   background-image:linear-gradient(...),url(...)  渐变+图（长写法）
+  //   background: linear-gradient(...),url(...)       简写
+  const bgImgs = (s.match(/background(?:-image)?\s*:[^;"']*url\(/gi) || []).length;
   const emojis = [...s.matchAll(EMOJI_BIG)].map(m => m[2].trim()).filter(Boolean);
 
   // 内部链接

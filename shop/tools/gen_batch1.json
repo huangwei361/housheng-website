@@ -1,0 +1,74 @@
+{
+  "requests": [
+    {
+      "prompt": "Corporate employee health service package handover in a bright modern Chinese office lobby. An HR manager in business casual is receiving a health service folder from a wellness coordinator wearing a teal polo shirt, a few colleagues walking past in the background, large windows with soft daylight, light wood and white interior, clean premium corporate wellness photography. realistic documentary photography, authentic candid moment, natural available light, true-to-life colors, realistic skin texture and fabric weave, 35mm lens, shallow depth of field, subtle film grain, editorial commercial photography for a premium health brand, photorealistic, shot on Canon EOS R5, no illustration, no 3d render, no cartoon, no text, no letters, no watermark, no logo",
+      "aspect_ratio": "4:3",
+      "area": "1K",
+      "output_file": "corp-service-pack",
+      "output_format": "jpeg"
+    },
+    {
+      "prompt": "A health risk consultant reviewing a wellness assessment on a tablet together with an employer benefits manager, seated across a light wood desk in a bright modern office. The consultant points at the screen, whose content is softly out of focus and completely unreadable. Genuine engaged conversation, floor to ceiling windows with daylight, minimal premium interior. realistic documentary photography, authentic candid moment, natural available light, true-to-life colors, realistic skin texture and fabric weave, 35mm lens, shallow depth of field, subtle film grain, editorial commercial photography for a premium health brand, photorealistic, shot on Canon EOS R5, no illustration, no 3d render, no cartoon, no text, no letters, no watermark, no logo",
+      "aspect_ratio": "4:3",
+      "area": "1K",
+      "output_file": "corp-renew-risk",
+      "output_format": "jpeg"
+    },
+    {
+      "prompt": "A middle-aged Chinese employee living with a chronic condition in a bright nutrition consultation room. A nutritionist in a light coat sits beside them and goes through a dietary plan on a tablet, whose content is softly out of focus and unreadable. Supportive and warm atmosphere, soft natural light, plants and light wood, calm reassuring mood. realistic documentary photography, authentic candid moment, natural available light, true-to-life colors, realistic skin texture and fabric weave, 35mm lens, shallow depth of field, subtle film grain, editorial commercial photography for a premium health brand, photorealistic, shot on Canon EOS R5, no illustration, no 3d render, no cartoon, no text, no letters, no watermark, no logo",
+      "aspect_ratio": "4:3",
+      "area": "1K",
+      "output_file": "corp-chronic-mgmt",
+      "output_format": "jpeg"
+    },
+    {
+      "prompt": "An employee assistance counselling session in a calm private meeting room inside a Chinese company. A professional counsellor listens attentively to a seated employee across a low table with a notebook and a cup of tea. Soft daylight through sheer curtains, muted warm tones, discreet and confidential atmosphere, plants in the corner. realistic documentary photography, authentic candid moment, natural available light, true-to-life colors, realistic skin texture and fabric weave, 35mm lens, shallow depth of field, subtle film grain, editorial commercial photography for a premium health brand, photorealistic, shot on Canon EOS R5, no illustration, no 3d render, no cartoon, no text, no letters, no watermark, no logo",
+      "aspect_ratio": "4:3",
+      "area": "1K",
+      "output_file": "corp-eap",
+      "output_format": "jpeg"
+    },
+    {
+      "prompt": "An on-site corporate health screening event in a bright modern office atrium in China. Several employees are taking health measurements at neat screening stations while a health consultant in a light coat assists one of them. Clean medical grade equipment, orderly and calm, large windows with natural daylight, light wood floor. realistic documentary photography, authentic candid moment, natural available light, true-to-life colors, realistic skin texture and fabric weave, 35mm lens, shallow depth of field, subtle film grain, editorial commercial photography for a premium health brand, photorealistic, shot on Canon EOS R5, no illustration, no 3d render, no cartoon, no text, no letters, no watermark, no logo",
+      "aspect_ratio": "4:3",
+      "area": "1K",
+      "output_file": "corp-screening",
+      "output_format": "jpeg"
+    },
+    {
+      "prompt": "A rehabilitation session in a bright studio. A physical therapist in a light clinical top gently guides a middle-aged Chinese man recovering from an injury through a stretching exercise using a resistance band. Supportive calm atmosphere, warm natural light, wooden floor and simple equipment, the two of them talking and smiling. realistic documentary photography, authentic candid moment, natural available light, true-to-life colors, realistic skin texture and fabric weave, 35mm lens, shallow depth of field, subtle film grain, editorial commercial photography for a premium health brand, photorealistic, shot on Canon EOS R5, no illustration, no 3d render, no cartoon, no text, no letters, no watermark, no logo",
+      "aspect_ratio": "4:3",
+      "area": "1K",
+      "output_file": "corp-claim-continuity",
+      "output_format": "jpeg"
+    },
+    {
+      "prompt": "A corporate wellness pilot program activity in a bright modern Chinese office. A wellness coach in a teal polo leads a small group of employees in a short guided stretching session beside their desks. People smile and relax, plants and glass partitions, natural daylight, friendly approachable mood. realistic documentary photography, authentic candid moment, natural available light, true-to-life colors, realistic skin texture and fabric weave, 35mm lens, shallow depth of field, subtle film grain, editorial commercial photography for a premium health brand, photorealistic, shot on Canon EOS R5, no illustration, no 3d render, no cartoon, no text, no letters, no watermark, no logo",
+      "aspect_ratio": "4:3",
+      "area": "1K",
+      "output_file": "corp-pilot",
+      "output_format": "jpeg"
+    },
+    {
+      "prompt": "Two business professionals in a bright meeting room reviewing printed charts and a laptop together. The laptop screen shows a soft abstract spreadsheet that is completely out of focus and unreadable. One of them points at a printed page. Glass wall, soft daylight, clean minimal corporate interior. realistic documentary photography, authentic candid moment, natural available light, true-to-life colors, realistic skin texture and fabric weave, 35mm lens, shallow depth of field, subtle film grain, editorial commercial photography for a premium health brand, photorealistic, shot on Canon EOS R5, no illustration, no 3d render, no cartoon, no text, no letters, no watermark, no logo",
+      "aspect_ratio": "4:3",
+      "area": "1K",
+      "output_file": "corp-data",
+      "output_format": "jpeg"
+    },
+    {
+      "prompt": "An annual corporate wellness partnership kickoff in the bright lobby of a modern Chinese company. A small wellness team in teal polo shirts greets a group of HR managers in business casual with a friendly handshake and conversation. Glass and warm wood interior, tall plants, daylight from a large window, optimistic professional mood. realistic documentary photography, authentic candid moment, natural available light, true-to-life colors, realistic skin texture and fabric weave, 35mm lens, shallow depth of field, subtle film grain, editorial commercial photography for a premium health brand, photorealistic, shot on Canon EOS R5, no illustration, no 3d render, no cartoon, no text, no letters, no watermark, no logo",
+      "aspect_ratio": "4:3",
+      "area": "1K",
+      "output_file": "corp-annual",
+      "output_format": "jpeg"
+    },
+    {
+      "prompt": "Close-up of a person's hands holding a smartphone in a bright modern home, tapping a calendar scheduling screen that shows only soft abstract blocks with no readable text. Soft daylight from a window, clean minimal lifestyle photography, shallow depth of field, neutral warm tones. realistic documentary photography, authentic candid moment, natural available light, true-to-life colors, realistic skin texture and fabric weave, 35mm lens, subtle film grain, editorial commercial photography for a premium health brand, photorealistic, shot on Canon EOS R5, no illustration, no 3d render, no cartoon, no text, no letters, no watermark, no logo",
+      "aspect_ratio": "4:3",
+      "area": "1K",
+      "output_file": "consult-step1",
+      "output_format": "jpeg"
+    }
+  ]
+}
