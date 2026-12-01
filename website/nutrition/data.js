@@ -20,7 +20,7 @@
  */
 window.NUTRITION_DATA = {
   version: 1,
-  updatedAt: '2026-11-29',
+  updatedAt: '2026-11-30',
   profileHint: {
     note: '页面「我的档案」里的默认值，已按本人情况填好（男 / 47 岁 / 170cm / 75kg / 中等活动 / 维持）。',
     sex: 'male', age: 47, height: 170, weight: 75, activity: 1.55, mode: 'keep'
@@ -109,7 +109,7 @@ window.NUTRITION_DATA = {
     '2026-11-26': {
       meals: {
         breakfast: [
-          { id: 'd2611', name: '茶叶卤鸡蛋（3个）', grams: 165, kcal: 480, protein: 40.5, carbs: 4.8, fat: 27.6, fiber: 0, sodium: 1200, sugar: 1.8, source: 'ai', note: '10:51 下单' },
+          { id: 'd2611', name: '茶叶卤鸡蛋（3个）', grams: 165, kcal: 264, protein: 22.3, carbs: 2.6, fat: 15.2, fiber: 0, sodium: 660, sugar: 1.0, source: 'ai', note: '10:51 下单' },
           { id: 'd2612', name: '高蛋白豆浆拿铁', grams: 500, kcal: 150, protein: 8.0, carbs: 12.0, fat: 6.0, fiber: 0, sodium: 50, sugar: 1.0, source: 'ai' },
           { id: 'd2613', name: '原汤宽粉（1碗·不辣）', grams: 500, kcal: 330, protein: 5.0, carbs: 70.0, fat: 1.5, fiber: 2.0, sodium: 1200, sugar: 3.0, source: 'ai' }
         ],
@@ -127,12 +127,12 @@ window.NUTRITION_DATA = {
       },
       analysis: {
         by: 'Mavis · MiniMax 直连小秘书',
-        summary: '蛋白质 152 g，很充足。热量 2673 kcal，比目标高一点。但蔬菜只有约 250 g、纤维 6.5 g，离 25 g 下限差得远；钠 5020 mg，还是上限的 2.5 倍。最该改的是午饭——早餐 10:51 吃完，到 18:15 才有晚饭，中间空着 7 个多小时。',
+        summary: '蛋白质 133 g，够用。热量 2457 kcal，正好在目标里。但蔬菜只有约 250 g、纤维 6.5 g，离 25 g 下限差得远；钠 4477 mg，还是上限的 2.2 倍。最该改的是午饭——早餐 10:51 吃完，到 18:15 才有晚饭，中间空着 7 个多小时。',
         tips: [
           '今天最该改的是午饭：中间空着 7 个多小时。加班再忙也塞一口面包或一盒牛奶，别让晚饭硬扛。',
-          '钠 5020 mg 的三个大头：茶叶卤蛋 3 个约 1200 mg、原汤宽粉汤底约 1200 mg、双拼饭酱汁约 1200 mg。卤蛋换白水蛋省 600–700 mg，汤别喝光、酱汁少一半。',
+          '钠 4477 mg 的三个大头：原汤宽粉汤底 1200 mg、双拼饭酱汁 1200 mg、茶叶卤蛋 3 个 660 mg。卤蛋换白水蛋省 500 mg，汤别喝光、酱汁少一半。',
           '蔬菜约 250 g、纤维 6.5 g 都偏低。加一份深色蔬菜，或把一半白米饭换成杂粮饭，约能补 3–5 g 纤维。',
-          '糖 57 g 几乎全来自那杯苹果奶绿。换无糖茶或纯牛奶，能省下大半。'
+          '糖 56 g 几乎全来自那杯苹果奶绿。换无糖茶或纯牛奶，能省下大半。'
         ],
         tags: ['蛋白质充足', '钠严重超标', '纤维很低', '蔬菜偏少', '漏一顿午饭']
       }
@@ -172,7 +172,7 @@ window.NUTRITION_DATA = {
     '2026-11-28': {
       meals: {
         breakfast: [
-          { id: 'd2801', name: '茶叶卤鸡蛋（3个）', grams: 165, kcal: 480, protein: 40.5, carbs: 4.8, fat: 27.6, fiber: 0, sodium: 1200, sugar: 1.8, source: 'ai', note: '09:34 下单 · 德华楼' },
+          { id: 'd2801', name: '茶叶卤鸡蛋（3个）', grams: 165, kcal: 264, protein: 22.3, carbs: 2.6, fat: 15.2, fiber: 0, sodium: 660, sugar: 1.0, source: 'ai', note: '09:34 下单 · 德华楼' },
           { id: 'd2802', name: '原汤宽粉（1碗·不辣）', grams: 500, kcal: 330, protein: 5.0, carbs: 70.0, fat: 1.5, fiber: 2.0, sodium: 1200, sugar: 3.0, source: 'ai', note: '09:34 下单 · 德华楼' },
           { id: 'd2803', name: '高蛋白豆浆拿铁', grams: 500, kcal: 150, protein: 8.0, carbs: 12.0, fat: 6.0, fiber: 0, sodium: 50, sugar: 1.0, source: 'ai', note: '09:34 下单 · 德华楼' },
           { id: 'd2804', name: '黑麦香菇鲜肉饺子（12个）', grams: 240, kcal: 530, protein: 22.0, carbs: 64.0, fat: 19.0, fiber: 4.0, sodium: 1100, sugar: 2.0, source: 'ai', note: '09:34 下单 · 德华楼' }
@@ -189,12 +189,12 @@ window.NUTRITION_DATA = {
       },
       analysis: {
         by: 'Mavis · MiniMax 直连小秘书',
-        summary: '热量 2325 kcal、蛋白 113 g，都刚好达标，早餐也吃了。但钠 5835 mg 是上限的 3 倍（约 15 g 盐），蔬菜只有 280 g、纤维 10 g 偏低，糖 57 g 大头是那杯苹果奶绿。盐和菜是主要问题。',
+        summary: '热量 2109 kcal、蛋白 95 g，差一点，早餐也吃了。但钠 5295 mg 是上限的 2.6 倍（约 13.6 g 盐），蔬菜只有 280 g、纤维 10.5 g 偏低，糖 57 g 大头是那杯苹果奶绿。盐和菜是主要问题。',
         tips: [
-          '钠 5835 mg 的大头：原汤宽粉 1200 mg、茶叶卤蛋 3 个 1200 mg、鱼汤酸菜鱼 1500 mg、饺子蘸料 1100 mg。汤不喝光、卤蛋换白水蛋，能降 600–800 mg。',
-          '纤维只有 10 g，不到目标 25 g 的一半。晚餐那道拌菜白太少了，加一份炒青菜或一份木耳，约补 5 g。',
+          '钠 5295 mg 的大头：鱼汤酸菜鱼 1500 mg、原汤宽粉 1200 mg、饺子蘸料 1100 mg、茶叶卤蛋 3 个 660 mg。汤不喝光、卤蛋换白水蛋，能降 600–800 mg。',
+          '纤维只有 10.5 g，不到目标 25 g 的一半。晚餐那道拌菜白太少了，加一份炒青菜或一份木耳，约补 5 g。',
           '糖 57 g 里 43 g 来自那杯苹果奶绿。换无糖茶或纯牛奶，今天能省 40 g 糖。',
-          '蛋白正好 113 g，这一项做得好，保持这个吃饭节奏。'
+          '蛋白 95 g，接近目标 113 g，保持这个吃饭节奏。'
         ],
         tags: ['午餐未记录', '蛋白达标', '钠严重超标', '纤维很低', '含糖饮料']
       }
@@ -205,7 +205,7 @@ window.NUTRITION_DATA = {
       meals: {
         breakfast: [
           { id: 'd2901', name: '五谷玉米汁（1杯）', grams: 300, kcal: 145, protein: 3.0, carbs: 30.0, fat: 0.8, fiber: 1.5, sodium: 25, sugar: 12.0, source: 'ai', note: '10:31 下单 · 德华楼' },
-          { id: 'd2902', name: '茶叶卤鸡蛋（3个）', grams: 165, kcal: 480, protein: 40.5, carbs: 4.8, fat: 27.6, fiber: 0, sodium: 1200, sugar: 1.8, source: 'ai', note: '10:31 下单 · 德华楼' },
+          { id: 'd2902', name: '茶叶卤鸡蛋（3个）', grams: 165, kcal: 264, protein: 22.3, carbs: 2.6, fat: 15.2, fiber: 0, sodium: 660, sugar: 1.0, source: 'ai', note: '10:31 下单 · 德华楼' },
           { id: 'd2903', name: '糊米酒（1杯）', grams: 250, kcal: 130, protein: 2.0, carbs: 28.0, fat: 0.3, fiber: 0.3, sodium: 10, sugar: 22.0, source: 'ai', note: '10:31 下单 · 德华楼' },
           { id: 'd2904', name: '德华小笼包（4个）', grams: 150, kcal: 290, protein: 11.0, carbs: 32.0, fat: 11.0, fiber: 1.2, sodium: 900, sugar: 2.0, source: 'ai', note: '10:31 下单 · 德华楼' },
           { id: 'd2905', name: '原汤宽粉（1碗·不辣）', grams: 500, kcal: 330, protein: 5.0, carbs: 70.0, fat: 1.5, fiber: 2.0, sodium: 1200, sugar: 3.0, source: 'ai', note: '10:31 下单 · 德华楼' },
@@ -220,17 +220,45 @@ window.NUTRITION_DATA = {
       },
       analysis: {
         by: 'Mavis · MiniMax 直连小秘书',
-        summary: '今天只吃两餐，午饭跳过了。钠 5098 mg 是上限 2000 mg 的 2.5 倍（约 13 g 盐），糖 62 g 偏高。热量 2034 kcal、蛋白 99 g，都差一点；纤维只有 5.8 g，全天几乎没有菜。',
+        summary: '今天只吃两餐，午饭跳过了。钠 4558 mg 是上限 2000 mg 的 2.3 倍（约 11.7 g 盐），糖 62 g 偏高。热量 1818 kcal、蛋白 81 g，都差一点；纤维只有 5.8 g，全天几乎没有菜。',
         tips: [
-          '钠 5098 mg 的大头：浓汤花胶鸡 1700 mg、原汤宽粉 1200 mg、茶叶卤蛋 1200 mg。汤只喝三口、点餐备注「少盐」，能降 600–800 mg。',
+          '钠 4558 mg 的大头：浓汤花胶鸡 1700 mg、原汤宽粉 1200 mg、茶叶卤蛋 660 mg。汤只喝三口、点餐备注「少盐」，能降 600–800 mg。',
           '糖 62 g 里 43 g 来自糊米酒和甜豆浆。明天这两杯换成白水和无糖豆浆，能省 40 g 糖。',
           '午饭跳过了，这是今天最大的问题。明天中午务必吃：一份鱼或鸡（约 25 g 蛋白）加一份青菜，别让晚餐硬扛。',
           '纤维只有 5.8 g，全天几乎没有菜。明天配餐加一份炒青菜或玉米（约 100 g），能补 3 g。',
-          '热量还差 400 kcal、蛋白差 14 g。下午加个苹果加一杯纯牛奶（约 200 kcal），别用奶茶补，糖会更超标。'
+          '热量还差 635 kcal、蛋白差 32 g。下午加个苹果加一杯纯牛奶（约 200 kcal），别用奶茶补，糖会更超标。'
         ],
         tags: ['钠严重超标', '糖偏高', '纤维很低', '热量略低', '漏一顿午饭']
       },
       note: '今天只吃两餐：早餐（德华楼）+ 晚餐（避风塘浓汤花胶鸡），午饭没吃'
+    },
+
+    /* ===== 2026-11-30（周一）—— 德华楼早餐（午饭和晚饭还没记） ===== */
+    '2026-11-30': {
+      meals: {
+        breakfast: [
+          { id: 'd3001', name: '茶叶卤鸡蛋（2个）', grams: 110, kcal: 176, protein: 14.9, carbs: 1.8, fat: 10.1, fiber: 0, sodium: 440, sugar: 0.7, source: 'ai', note: '09:56 下单 · 德华楼 青山印象城店' },
+          { id: 'd3002', name: '高蛋白普洱豆浆（1杯）', grams: 300, kcal: 111, protein: 8.1, carbs: 12.0, fat: 3.6, fiber: 0.6, sodium: 60, sugar: 3.9, source: 'ai', note: '09:56 下单 · 德华楼 青山印象城店' },
+          { id: 'd3003', name: '原汤面（热干面条·1碗·不辣）', grams: 400, kcal: 420, protein: 12.0, carbs: 64.0, fat: 11.2, fiber: 4.0, sodium: 1100, sugar: 4.0, source: 'ai', note: '09:56 下单 · 德华楼 青山印象城店' },
+          { id: 'd3004', name: '德华小笼包（4个）', grams: 150, kcal: 290, protein: 11.0, carbs: 32.0, fat: 11.0, fiber: 1.2, sodium: 900, sugar: 2.0, source: 'ai', note: '09:56 下单 · 德华楼 青山印象城店' }
+        ],
+        lunch: [],
+        dinner: [],
+        snack: []
+      },
+      analysis: {
+        by: 'Mavis · MiniMax 直连小秘书',
+        summary: '今天只记了早餐（德华楼），午饭和晚饭还没记。热量 997 kcal，蛋白 46 g，都不到目标的一半。钠 2500 mg 已超过上限 2000 mg。纤维只有 5.8 g，糖 10.6 g 在参考线内。',
+        tips: [
+          '钠 2500 mg 的大头：原汤面 1100 mg、小笼包 900 mg、卤蛋 440 mg。汤少喝一半、点餐备注少盐，能降 800 mg。',
+          '蛋白只有 46 g，差 67 g。午饭加一份鸡胸肉或清蒸鱼（约 30 g 蛋白），一天就补回来了。',
+          '纤维 5.8 g，不到目标 25 g 的四分之一。午饭配一份炒青菜（约 150 g），能补 3 g。',
+          '糖 10.6 g 在参考线内，今天没喝含糖饮料，这个习惯保持住。',
+          '热量 997 kcal 只到目标的四成。午饭别省，优先补蛋白和菜；午饭晚饭发我照片就能补录。'
+        ],
+        tags: ['钠严重超标', '纤维很低', '热量偏低', '午饭晚饭未记录']
+      },
+      note: '今天只记了早餐（德华楼 09:56 下单），午饭和晚饭还没记'
     }
   },
 
@@ -242,7 +270,7 @@ window.NUTRITION_DATA = {
       sex: 'male', age: 79, height: 165, weight: 65, activity: 1.375, mode: 'keep'
     },
     days: {
-      /* ===== 2026-11-29（周日）—— 三镇民生甜食馆：上午 面+豆浆+卤蛋，晚餐 炒腊肉+糯米饭 ===== */
+      /* ===== 2026-11-29（周日）—— 上午 三镇民生甜食馆 面+豆浆+卤蛋，晚餐 大米先生 炒腊肉+糯米饭 ===== */
       '2026-11-29': {
         meals: {
           breakfast: [
@@ -252,9 +280,9 @@ window.NUTRITION_DATA = {
           ],
           lunch: [],
           dinner: [
-            { id: 'f2904', name: '红菜苔炒腊肉（1份）', grams: 220, kcal: 290, protein: 13.0, carbs: 4.0, fat: 24.0, fiber: 4.0, sodium: 950, sugar: 2.0, source: 'ai', note: '晚餐 · 三镇民生甜食馆' },
-            { id: 'f2905', name: '茭白炒肉（1份）', grams: 200, kcal: 255, protein: 13.0, carbs: 5.0, fat: 20.0, fiber: 2.5, sodium: 700, sugar: 2.0, source: 'ai', note: '晚餐 · 三镇民生甜食馆' },
-            { id: 'f2906', name: '香糯米饭（1份）', grams: 200, kcal: 270, protein: 5.0, carbs: 60.0, fat: 0.6, fiber: 0.6, sodium: 5, sugar: 0.3, source: 'ai', note: '晚餐 · 三镇民生甜食馆' }
+            { id: 'f2904', name: '红菜苔炒腊肉（1份）', grams: 220, kcal: 290, protein: 13.0, carbs: 4.0, fat: 24.0, fiber: 4.0, sodium: 950, sugar: 2.0, source: 'ai', note: '晚餐 · 大米先生（武商MALL 众园店）' },
+            { id: 'f2905', name: '茭白炒肉（1份）', grams: 200, kcal: 255, protein: 13.0, carbs: 5.0, fat: 20.0, fiber: 2.5, sodium: 700, sugar: 2.0, source: 'ai', note: '晚餐 · 大米先生（武商MALL 众园店）' },
+            { id: 'f2906', name: '香糯米饭（1份）', grams: 200, kcal: 270, protein: 5.0, carbs: 60.0, fat: 0.6, fiber: 0.6, sodium: 5, sugar: 0.3, source: 'ai', note: '晚餐 · 大米先生（武商MALL 众园店）' }
           ],
           snack: []
         },
@@ -271,6 +299,37 @@ window.NUTRITION_DATA = {
           tags: ['钠严重超标', '脂肪超标', '纤维很低', '热量达标', '午饭未记']
         },
         note: '今天收到上午和晚餐的订单，午饭还没记'
+      },
+
+      /* ===== 2026-11-30（周一）—— 三镇民生甜食馆早餐 + 丽小馆晚餐（两餐制） ===== */
+      '2026-11-30': {
+        meals: {
+          breakfast: [
+            { id: 'f3001', name: '牛肉面（1碗）', grams: 500, kcal: 430, protein: 17.0, carbs: 72.0, fat: 8.0, fiber: 2.5, sodium: 1250, sugar: 2.5, source: 'ai', note: '10:52 下单 · 三镇民生甜食馆（工业四路店）' },
+            { id: 'f3002', name: '经典黄豆浆（1杯）', grams: 300, kcal: 100, protein: 4.5, carbs: 14.0, fat: 2.5, fiber: 0.5, sodium: 40, sugar: 10.0, source: 'ai', note: '10:52 下单 · 三镇民生甜食馆（工业四路店）' },
+            { id: 'f3003', name: '香卤鸡蛋（3个）', grams: 165, kcal: 450, protein: 40.5, carbs: 4.8, fat: 27.6, fiber: 0, sodium: 1100, sugar: 1.8, source: 'ai', note: '10:52 下单 · 三镇民生甜食馆（工业四路店）' }
+          ],
+          lunch: [],
+          dinner: [
+            { id: 'f3004', name: '麻辣牛肉（1份）', grams: 350, kcal: 380, protein: 22.0, carbs: 6.0, fat: 28.0, fiber: 2.5, sodium: 1400, sugar: 2.0, source: 'ai', note: '18:43 下单 · 丽小馆·湖北蒸菜大王' },
+            { id: 'f3005', name: '酸辣土豆丝（1份）', grams: 200, kcal: 200, protein: 3.0, carbs: 32.0, fat: 8.0, fiber: 2.5, sodium: 600, sugar: 2.0, source: 'ai', note: '18:43 下单 · 丽小馆·湖北蒸菜大王' },
+            { id: 'f3006', name: '米饭（熟·1碗）', grams: 150, kcal: 174, protein: 3.9, carbs: 38.9, fat: 0.5, fiber: 0.5, sodium: 3, sugar: 0.3, source: 'ai', note: '18:43 下单 · 丽小馆·湖北蒸菜大王' }
+          ],
+          snack: []
+        },
+        analysis: {
+          by: 'Mavis · MiniMax 直连小秘书',
+          summary: '今天两顿：上午牛肉面加豆浆加卤蛋，晚餐麻辣牛肉、土豆丝加米饭。热量 1734 kcal 踩在目标里，蛋白 91 g 差一点。钠 4393 mg 是上限 2000 mg 的 2.2 倍，脂肪 74.6 g 超目标。纤维只有 8.5 g，糖 18.6 g 在参考线内。',
+          tips: [
+            '钠 4393 mg 的大头：麻辣牛肉 1400 mg、牛肉面 1250 mg、卤蛋 1100 mg。汤少喝、菜过一下水，能降 1000 mg。',
+            '脂肪 74.6 g 超了目标 49 g，麻辣牛肉和卤蛋是大头。这一周红油菜别超过 2 次，其余日子换清蒸鱼。',
+            '纤维只有 8.5 g，土豆丝和牛肉那顿都不够。明天加一份炒青菜或凉拌黄瓜（约 200 g），能补 4 g。',
+            '蛋白 91 g 差 7 g，糖 18.6 g 在参考线内。加 1 个鸡蛋或 1 杯牛奶就够了，糖不用减。',
+            '碳水 168 g 偏少，主食只有半碗米饭。补半碗杂粮饭（约 100 g），油和盐都更可控。'
+          ],
+          tags: ['钠严重超标', '脂肪超标', '纤维很低', '热量达标', '两餐制']
+        },
+        note: '今天两顿：上午牛肉面+豆浆+卤蛋（三镇民生甜食馆 10:52），晚餐麻辣牛肉+土豆丝+米饭（丽小馆 18:43）'
       }
     }
   }
