@@ -115,10 +115,57 @@
   };
   if (!PEOPLE[state.person]) state.person = 'me';
 
+  /* 打开页面时停在「最近有记录的那一天」：今天有内容就停在今天，
+     否则回退到最后一次有内容的日期，避免开页就是一片空白。 */
+  if (!dayHasContent(state.person, state.date)) {
+    const latest = latestRecordedDate(state.person);
+    if (latest) state.date = latest;
+  }
+
   /* 当前在看谁 */
   const cur = () => state.people[state.person];
   /* 当前这个人的种子数据（data.js 里写的那些） */
   const seedDays = () => (PEOPLE[state.person] || {}).days || {};
+
+  /* 某一天（指定的人）有没有内容：合并后的餐次里有东西，或当天有分析/记录/备注。
+     用来判断「这一天该不该被打开时选中」。 */
+  function dayHasContent(personKey, date) {
+    const seed = ((PEOPLE[personKey] || {}).days || {})[date] || {};
+    const bucketDays = (state.people[personKey] && state.people[personKey].days) || {};
+    const loc = bucketDays[date] || {};
+    let has = false;
+    MEAL_DEFS.forEach(m => {
+      const removed = (loc.removed && loc.removed[m.key]) || [];
+      ((seed.meals && seed.meals[m.key]) || []).forEach(it => {
+        if (removed.indexOf(it.id) < 0) has = true;   // seed 里还没被删掉的条目
+      });
+      if (((loc.meals && loc.meals[m.key]) || []).length) has = true;  // 本地新增/改过的条目
+    });
+    if ((loc.analysis !== undefined && loc.analysis !== null) || seed.analysis) has = true;
+    const mets = Object.assign({}, seed.metrics || {}, loc.metrics || {});
+    Object.keys(mets).forEach(k => {
+      const v = mets[k];
+      if (v !== null && v !== undefined && v !== '' && !(typeof v === 'number' && isNaN(v))) has = true;
+    });
+    const note = (loc.note !== undefined && loc.note !== null) ? loc.note : (seed.note || '');
+    if (String(note).trim()) has = true;
+    return has;
+  }
+
+  /* 最近一个「有内容」的日子（只算今天及以前）。
+     打开页面时默认停在这里，而不是停在空白的今天。 */
+  function latestRecordedDate(personKey) {
+    const seed = (PEOPLE[personKey] || {}).days || {};
+    const local = (state.people[personKey] && state.people[personKey].days) || {};
+    const today = fmtDate(new Date());
+    const all = {};
+    Object.keys(seed).forEach(d => { all[d] = true; });
+    Object.keys(local).forEach(d => { all[d] = true; });
+    const dates = Object.keys(all)
+      .filter(d => /^\d{4}-\d{2}-\d{2}$/.test(d) && d <= today && dayHasContent(personKey, d))
+      .sort();
+    return dates.length ? dates[dates.length - 1] : '';
+  }
 
   /* 档案默认值：data.js 里给的 profileHint（本人情况）→ 本机保存过的值优先 */
   function buildProfile(key) {
@@ -849,6 +896,11 @@
       state.person = k;
       lsSet(STORE.person, k);
       savePeople();
+      /* 换人后，如果原来那天这个人没内容，就跳到他最近有记录的一天 */
+      if (!dayHasContent(k, state.date)) {
+        const latest = latestRecordedDate(k);
+        if (latest) state.date = latest;
+      }
       render();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     });
