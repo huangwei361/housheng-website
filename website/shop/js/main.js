@@ -62,6 +62,8 @@
         <a href="product.html?cat=慢病养护" id="catNavCare">慢病养护</a>
         <a href="product.html?cat=肠胃健康" id="catNavGut">肠胃健康</a>
         <a href="product.html?cat=运动营养" id="catNavFit">运动营养</a>
+        <a href="product.html?cat=个护美妆" id="catNavBeauty">🧴 个护美妆</a>
+        <a href="../beauty.html">🌿 美容管理</a>
         <a href="compare.html" style="margin-left:auto">⚖️ 对比 (<span id="navCmpCount">0</span>)</a>
       </div>
     </div>`;

@@ -58,6 +58,9 @@ upgrade_seo_pwa.js
 **/_chrome_userdata2/
 **/_chrome_userdata*/
 
+# 临时工作目录(一次性脚本与中间产物,不入仓)
+**/_tmp_*/
+
 # Brochure: 18 个月开发遗留物,只入最终产物
 brochure/*.py
 brochure/__pycache__/

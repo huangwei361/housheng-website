@@ -73,11 +73,11 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 .nav-menu {
   display: flex;
   list-style: none;
-  gap: 4px;
+  gap: 3px;
 }
 .nav-menu a {
   display: block;
-  padding: 8px 10px;
+  padding: 8px 8px;
   font-size: 14px;
   font-weight: 500;
   color: var(--dark);
@@ -695,11 +695,13 @@ section {
 }
 
 /* ============== 响应式 ============== */
-/* 导航已统一为 12 项（首页/商城/营养跟踪/资讯 + 六大业务 + 品牌/团健），
+/* 导航已统一为 13 项（首页/商城/营养跟踪/资讯 + 六大业务 + 美容管理 + 品牌/团健），
    宽度比原来紧。1280px 以下先收紧间距，1150px 以下直接收起成汉堡菜单。 */
 @media (max-width: 1280px) {
-  .nav-menu a { padding: 8px 8px; font-size: 13px; }
-  .nav-cta { padding: 8px 14px; font-size: 13px; }
+  .nav-menu { gap: 2px; }
+  .nav-menu a { padding: 8px 5px; font-size: 13px; }
+  .nav-cta { padding: 8px 12px; font-size: 13px; }
+  .nav-logo { font-size: 17px; }
 }
 @media (max-width: 1150px) {
   .nav-toggle { display: flex; }

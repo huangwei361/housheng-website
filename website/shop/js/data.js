@@ -29,6 +29,13 @@ HS.products = [
   {id:"protein",  cat:"运动营养", name:"乳清蛋白粉",       spec:"1kg / 罐 · 香草味",   price:298, was:368, stock:140, sales:732,  rating:4.8, reviews:168, tags:["热卖","增肌","塑形"], img:"../assets/generated/prod-protein.jpg",  blurb:"新西兰进口乳清，75% 高蛋白含量",nutrition:["每份 30g 含蛋白 22.5g","低脂低糖","运动 30 分钟后饮用"]},
   {id:"liver",    cat:"慢病养护", name:"护肝片",           spec:"60 粒 / 瓶",          price:158, was:198, stock:180, sales:624,  rating:4.6, reviews:124, tags:["应酬","熬夜"], img:"../assets/generated/prod-liver.jpg",    blurb:"水飞蓟 + 葛根 + 丹参，应酬熬夜必备",nutrition:["水飞蓟素 100mg + 葛根 200mg","丹参 50mg","餐后服用"]},
   {id:"coq10",    cat:"基础营养", name:"辅酶 Q10",         spec:"60 粒 / 瓶",          price:178, was:228, stock:200, sales:518,  rating:4.7, reviews:96,  tags:["推荐","心脏","抗氧"], img:"../assets/generated/prod-coq10.jpg",    blurb:"还原型 Q10，吸收率 8 倍，心脏 + 抗氧",nutrition:["辅酶 Q10 100mg / 粒","还原型 (Ubiquinol)","40+ 推荐"]},
+  // ===== 厚生个护系列（美容管理中心专题 · 基础清洁 / 修护 / 防晒 / 工具）=====
+  {id:"beauty-cleanser",   cat:"个护美妆", name:"厚生 · 氨基酸洁面",       spec:"120ml / 支",     price:68,  was:98,  stock:320, sales:1862, rating:4.8, reviews:428, tags:["爆款","温和","敏感肌"], img:"../assets/generated/p-beauty-cleanser.jpg",  blurb:"弱酸性氨基酸表活，洗完不假滑不紧绷。泡沫多少不代表洗干净，成分表才是。",nutrition:["氨基酸表面活性剂","弱酸性 pH 配方","无皂基、无香精、无酒精"]},
+  {id:"beauty-cream",      cat:"个护美妆", name:"厚生 · 神经酰胺修护面霜", spec:"50g / 罐",       price:168, was:238, stock:240, sales:1438, rating:4.9, reviews:356, tags:["爆款","修护","屏障"], img:"../assets/generated/p-beauty-cream.jpg",     blurb:"神经酰胺 + 角鲨烷 + 胆固醇，模拟皮肤自身脂质。刷酸后稳定期首选，也可厚敷。",nutrition:["神经酰胺 + 角鲨烷 + 胆固醇","模拟皮肤脂质结构","无香精、无酒精"]},
+  {id:"beauty-sunscreen",  cat:"个护美妆", name:"厚生 · 日常防晒 SPF30+",  spec:"60ml / 支",      price:128, was:178, stock:300, sales:2104, rating:4.8, reviews:512, tags:["爆款","防晒","通勤"], img:"../assets/generated/p-beauty-sunscreen.jpg", blurb:"SPF 防 UVB 晒伤，PA 防 UVA 防晒黑。养儿不一定防老，防晒是真的可以防老。",nutrition:["SPF30+ / PA+++","肤感轻薄不泛白","用量：每次至少一元硬币大小"]},
+  {id:"beauty-gua-sha",    cat:"个护美妆", name:"厚生 · 牛角刮痧板（面部）", spec:"小号 / 含收纳袋", price:78,  was:108, stock:180, sales:942,  rating:4.7, reviews:213, tags:["工具","面部"], img:"../assets/generated/p-beauty-gua-sha.jpg",     blurb:"用于面部肌肉交接处的深层放松，不是刮表皮。痘区、破损、炎症期不要用。",nutrition:["天然牛角材质","小号面部款 · 约 8cm","边缘圆润不硌手"]},
+  {id:"beauty-roller",     cat:"个护美妆", name:"厚生 · 玉石按摩滚轮",     spec:"双面 / 约 10cm", price:58,  was:88,  stock:220, sales:1268, rating:4.8, reviews:287, tags:["工具","消肿"], img:"../assets/generated/p-beauty-roller.jpg",      blurb:"早晨滚一滚改善晨起浮肿，睡前滚一滚放松面部肌肉。冷藏后更舒适，冬天不建议冰滚。",nutrition:["天然玉石材质","双面设计","轻巧便于手持"]},
+  {id:"beauty-yoga-band",  cat:"个护美妆", name:"厚生 · 面部瑜伽弹力带",   spec:"3 档 / 约 40cm", price:39,  was:59,  stock:260, sales:1536, rating:4.7, reviews:298, tags:["工具","3档阻力"], img:"../assets/generated/p-beauty-yoga-band.jpg",  blurb:"提升口角肌群与下颌缘轮廓。动作轻、频率低、有痛感立即停 —— 效果靠坚持不靠用力。",nutrition:["3 档阻力可调","含动作教程卡","轻量便携"]},
 ];
 
 HS.categories = [
@@ -37,6 +44,7 @@ HS.categories = [
   {key:"慢病养护", name:"慢病养护", icon:"🛡️"},
   {key:"肠胃健康", name:"肠胃健康", icon:"🌿"},
   {key:"运动营养", name:"运动营养", icon:"💪"},
+  {key:"个护美妆", name:"个护美妆", icon:"🧴"},
 ];
 
 /* ========== 评价数据 ========== */
@@ -61,6 +69,33 @@ HS.reviews = {
   ],
   sleeptime:[
     {uid:"U10115",name:"郑女士",avatar:"郑",rating:5,date:"2026-08-19",content:"终于找到不依赖褪黑素的了，温和不昏睡。",imgs:["../assets/generated/review-sleeptime-1.jpg"],sku:"30 袋 / 盒",reply:"睡前 30 分钟温水冲服，让身体自然放松~",helpful:78},
+  ],
+  "beauty-cleanser":[
+    {uid:"U10201",name:"陈女士",avatar:"陈",rating:5,date:"2026-11-18",content:"之前用皂基洗完紧绷到不行，换这支之后不假滑了也不紧绷。才知道泡沫少不代表洗不干净。",imgs:[],sku:"120ml / 支",reply:"氨基酸表活温和不破坏皮脂膜，用量黄豆大小就够~",helpful:56},
+    {uid:"U10202",name:"林女士",avatar:"林",rating:5,date:"2026-11-12",content:"敏感肌用了两个月没泛红，成分表干净没有香精酒精，放心。",imgs:[],sku:"120ml / 支",reply:"建议先在耳后试用 2 天再上脸哦",helpful:31},
+    {uid:"U10203",name:"赵先生",avatar:"赵",rating:4,date:"2026-11-05",content:"油皮用着还行，不闷痘。早上只洗 T 区确实没那么干。",imgs:[],sku:"120ml / 支",reply:"混合皮分区清洁是对的 👍",helpful:18},
+  ],
+  "beauty-cream":[
+    {uid:"U10211",name:"周女士",avatar:"周",rating:5,date:"2026-11-20",content:"刷酸翻车之后全靠它救回来的，泛红退了才敢加别的。厚敷确实比面膜管用。",imgs:[],sku:"50g / 罐",reply:"修护期把功效型产品全停掉，稳住最重要~",helpful:72},
+    {uid:"U10212",name:"吴女士",avatar:"吴",rating:5,date:"2026-11-14",content:"换季脸颊两边干得起皮，涂了三天就好了。成分简单，用着安心。",imgs:[],sku:"50g / 罐",reply:"屏障修复类，油皮建议局部用在两颊哦",helpful:39},
+    {uid:"U10213",name:"孙先生",avatar:"孙",rating:5,date:"2026-11-08",content:"在美容院做项目被推荐了乱七八糟的精华，回家按课程精简完，皮肤反而稳了。",imgs:[],sku:"50g / 罐",reply:"精简比堆产品有用得多 👍",helpful:44},
+  ],
+  "beauty-sunscreen":[
+    {uid:"U10221",name:"刘女士",avatar:"刘",rating:5,date:"2026-11-21",content:"终于用对了 PA 等级，之前一直看 SPF 买错了好几支。质地清爽不泛白，上妆也不搓泥。",imgs:["../assets/generated/review-d3k2-1.jpg"],sku:"60ml / 支",reply:"想防黑看 PA 不看 SPF，出门前 15-30 分钟涂好成膜~",helpful:83},
+    {uid:"U10222",name:"黄女士",avatar:"黄",rating:5,date:"2026-11-16",content:"通勤一整天下班没闷痘，户外补涂也不搓泥。",imgs:[],sku:"60ml / 支",reply:"户外每 2-3 小时补涂一次哦",helpful:47},
+    {uid:"U10223",name:"马先生",avatar:"马",rating:4,date:"2026-11-09",content:"夏天用有点油，其它季节挺好。",imgs:[],sku:"60ml / 支",reply:"夏天可以叠硬防晒，帽子+防晒衣更扛 👒",helpful:22},
+  ],
+  "beauty-gua-sha":[
+    {uid:"U10231",name:"李女士",avatar:"李",rating:5,date:"2026-11-19",content:"跟着按摩课一起用的，先学手法再买工具这个顺序是对的，不然真会刮伤。",imgs:[],sku:"小号 / 含收纳袋",reply:"沿肌肉走向轻刮，刮到微酸就停~",helpful:35},
+    {uid:"U10232",name:"郑先生",avatar:"郑",rating:4,date:"2026-11-11",content:"手感温润，比塑料的手感好。但确实别太用力，我第一天就刮红了。",imgs:[],sku:"小号 / 含收纳袋",reply:"力度宁轻勿重，红了先停几天让皮肤恢复~",helpful:26},
+  ],
+  "beauty-roller":[
+    {uid:"U10241",name:"王女士",avatar:"王",rating:5,date:"2026-11-22",content:"早上滚一滚浮肿消得很快，同事问我是不是没睡好其实是肿。",imgs:[],sku:"双面 / 约 10cm",reply:"轻压慢滚就行，不用太用力~",helpful:41},
+    {uid:"U10242",name:"冯女士",avatar:"冯",rating:5,date:"2026-11-15",content:"睡前滚一滚放松面部，第二天上妆服帖多了。",imgs:[],sku:"双面 / 约 10cm",reply:"冷藏后更舒服，冬天常温用就好 👍",helpful:28},
+  ],
+  "beauty-yoga-band":[
+    {uid:"U10251",name:"高女士",avatar:"高",rating:5,date:"2026-11-23",content:"第一次练脸居然不疼，用最小档慢慢来。4 周下来照镜子觉得下颌线清楚了一点。",imgs:["../assets/generated/review-d3k2-2.jpg"],sku:"3 档 / 约 40cm",reply:"从最小阻力开始，动作慢一点找发力感~",helpful:52},
+    {uid:"U10252",name:"许女士",avatar:"许",rating:4,date:"2026-11-13",content:"有点后悔买晚了。开始练的时候拉到颧骨有点酸，减到最小档就好了。",imgs:[],sku:"3 档 / 约 40cm",reply:"有酸胀可以，痛感就要立刻停哦",helpful:34},
   ],
 };
 HS.reviews._default = [

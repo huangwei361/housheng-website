@@ -21,7 +21,7 @@
   <meta name="twitter:image" content="https://huangwei361.github.io/housheng-website/website/og-cover.png">
   <link rel="canonical" href="https://huangwei361.github.io/housheng-website/website/index.html">
   <link rel="manifest" href="manifest.json">
-<link rel="stylesheet" href="style.css?v=16">
+<link rel="stylesheet" href="style.css?v=17">
 </head>
 <body>
 
@@ -43,6 +43,7 @@
     <li><a href="biz-tcm.html">中医调理</a></li>
     <li><a href="biz-mind.html">心理睡眠</a></li>
     <li><a href="biz-checkup.html">健康检测</a></li>
+    <li><a href="beauty.html">美容管理</a></li>
     <li><a href="brand.html">品牌 VI</a></li>
     <li><a href="corporate.html">企业团健</a></li>
     </ul>
@@ -187,6 +188,50 @@
           <div style="color: var(--accent); font-size: 13px; font-weight: 600;">进入板块 →</div>
         </div>
       </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 美容管理专题栏目 ============ -->
+<section>
+  <div class="container">
+    <div class="section-header">
+      <span class="section-label">BEAUTY</span>
+      <h2 class="section-title">美容管理 · 专题栏目</h2>
+      <p class="section-desc">先看懂皮肤，再决定花多少钱 — 不推「深层补水」，不卖「排毒」，不承诺「快速美白」</p>
+    </div>
+
+    <!-- 外层不能是 <a>：里面再套一个 <a> 按钮会被 HTML5 解析器重建元素，把卡片拆散 -->
+    <div class="card ent-card">
+      <div class="card-body ent-body">
+        <div class="ent-wrap">
+          <div class="ent-main">
+            <a href="beauty.html" class="card-title ent-title">美容管理中心 · 6 大方向</a>
+            <div class="card-desc ent-desc">
+              皮肤科学认知、精简护肤、成分证据分级、面部按摩与穴位、问题肌急救、医美避坑。<br>
+              8 门课 + 8 天实战训练营 + 1v1 皮肤评估 — <strong>不提供医疗美容服务，不指向任何机构，不做项目分成</strong>。
+            </div>
+            <div class="ent-tags">
+              <span class="tag tag-accent">皮肤科学</span>
+              <span class="tag">精简护肤</span>
+              <span class="tag">成分证据</span>
+              <span class="tag">面部按摩</span>
+              <span class="tag">问题肌急救</span>
+              <span class="tag">医美避坑</span>
+            </div>
+            <div style="margin-top: 20px; display: flex; gap: 12px; flex-wrap: wrap;">
+              <a href="beauty.html" class="btn btn-primary">进入栏目 →</a>
+              <a href="beauty-courses.html" class="btn btn-ghost">9.9 元入门课</a>
+            </div>
+          </div>
+          <div class="ent-stats">
+            <div class="ent-stat"><div class="ent-num">8</div><div class="ent-cap">门课程</div></div>
+            <div class="ent-stat"><div class="ent-num">8</div><div class="ent-cap">天训练营</div></div>
+            <div class="ent-stat"><div class="ent-num">6</div><div class="ent-cap">大方向</div></div>
+            <div class="ent-stat"><div class="ent-num">1v1</div><div class="ent-cap">皮肤评估</div></div>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -552,6 +597,7 @@
         <li><a href="shop/index.html">营养商城</a></li>
         <li><a href="nutrition/index.html">每日营养跟踪</a></li>
         <li><a href="news.html">健康资讯</a></li>
+        <li><a href="beauty.html">美容管理</a></li>
         <li><a href="consult.html">咨询流程</a></li>
         <li><a href="brand.html">品牌 VI</a></li>
         <li><a href="corporate.html">企业团健</a></li>
@@ -577,7 +623,7 @@ document.querySelectorAll('.faq').forEach(faq => {
 });
 </script>
 
-<script src="./darkmode.js?v=16"></script>
+<script src="./darkmode.js?v=17"></script>
 <script>
 if('serviceWorker' in navigator){
   navigator.serviceWorker.register('./sw.js').catch(()=>{});
