@@ -21,7 +21,7 @@
   <meta name="twitter:image" content="https://huangwei361.github.io/housheng-website/website/assets/generated/biz-beauty-products.jpg">
   <link rel="canonical" href="https://huangwei361.github.io/housheng-website/website/beauty-medical.html">
   <link rel="manifest" href="manifest.json">
-<link rel="stylesheet" href="style.css?v=17">
+<link rel="stylesheet" href="style.css?v=18">
 </head>
 <body>
 
@@ -73,6 +73,7 @@
       <span style="color: var(--gray); font-weight: 600;">美容管理专题：</span>
       <a href="beauty.html" class="filter-chip" style="text-decoration:none;">栏目首页</a>
       <a href="beauty-science.html" class="filter-chip" style="text-decoration:none;">皮肤科学</a>
+      <a href="beauty-diagnosis.html" class="filter-chip" style="text-decoration:none;">皮肤自测</a>
       <a href="beauty-courses.html" class="filter-chip" style="text-decoration:none;">课程体系</a>
       <a href="beauty-consult.html" class="filter-chip" style="text-decoration:none;">1v1 评估</a>
       <a href="beauty-medical.html" class="filter-chip active" style="text-decoration:none;">医美避坑</a>
@@ -354,15 +355,32 @@
       </div>
     </div>
 
-    <div style="background: var(--light); border-radius: 12px; padding: 24px 32px;">
+    <div style="background: var(--light); border-radius: 12px; padding: 24px 32px; margin-bottom: 24px;">
       <h4 style="color: var(--primary); margin-bottom: 12px;">🏥 这 5 种情况请先看皮肤科</h4>
-      <div style="display: flex; flex-wrap: wrap; gap: 12px; font-size: 14px; color: var(--dark);">
-        <span>• 结节、囊肿型痘痘，或按下去很痛的硬疙瘩</span>
-        <span>• 大面积持续加重的红疹、脓疱</span>
-        <span>• 疑似真菌或细菌感染</span>
-        <span>• 片状黄褐斑、斑块突然变化</span>
-        <span>• 长期泛红刺痛、脱屑、屏障反复崩</span>
+      <div style="display: flex; flex-wrap: wrap; gap: 12px; font-size: 14px; color: var(--dark); line-height: 1.9;">
+        <span>• 痘痘持续加重，有明显疼痛、脓包或囊肿痘痘</span>
+        <span>• 面部经常性瘙痒泛红，反复出现怎么都弄不好</span>
+        <span>• 皮肤有渗出、破损结痂，或肿胀且很难恢复</span>
+        <span>• 持续的过敏反应</span>
+        <span>• 色斑突然变多，或突然很刺痛、保湿完全没用</span>
       </div>
+      <p style="color: var(--gray); font-size: 14px; line-height: 1.9; margin: 16px 0 0;">
+        普通的泛红、长痘、蜕皮其实还好 —— 那属于护肤能应付的范围。但当你没办法判断是
+        <strong style="color: var(--primary);">炎症痘痘、皮炎还是感染</strong>的时候，请出门左转去医院挂号。
+      </p>
+    </div>
+
+    <div style="background: linear-gradient(135deg, var(--primary), var(--primary-dark)); border-radius: 16px; padding: 32px; color: white; margin-bottom: 24px;">
+      <p style="font-size: 17px; line-height: 1.9; margin: 0 0 12px;">有时候你用护肤品花了几百块没解决，医生给你开两支药膏就好了。</p>
+      <p style="font-size: 15px; line-height: 1.8; margin: 0; opacity: 0.92;">这是花小钱办大事的一个很好的方法。皮肤科挂号有医保，可以多跑跑医院 —— <strong style="color: var(--light);">该看医生的时候，别硬扛，也别继续往购物车里加东西。</strong></p>
+    </div>
+
+    <div class="notice" style="border-left: 4px solid var(--accent);">
+      <strong>怎么提前判断该不该去医院？</strong>照着镜子做完一遍<strong>五维肤况观察</strong>就能大致知道 —— <a href="beauty-diagnosis.html"><strong>皮肤自测页</strong></a>里有完整的观察清单、连续 3 天早晚记录表和护肤优先级框架，帮你把「先解决什么、暂时不用管什么」排清楚。全站免费。
+    </div>
+
+    <div class="notice" style="border-left: 4px solid var(--accent-dark); background: #fff8f0; margin-top: 24px;">
+      <strong>本页的性质：</strong>以上判断依据是<strong>自我观察方法</strong>，不是医疗诊断，也不构成治疗建议；线上内容不能替代医生的面诊和检查。涉及皮肤疾病请到正规医院皮肤科。医美属医疗行为，须由持证医疗机构和医师实施 —— 本站<strong>不提供医疗美容服务</strong>，不指向任何具体机构，不做项目分成。
     </div>
   </div>
 </section>
@@ -429,7 +447,7 @@ document.querySelectorAll('.faq').forEach(faq => {
 });
 </script>
 
-<script src="./darkmode.js?v=17"></script>
+<script src="./darkmode.js?v=18"></script>
 <script>
 if('serviceWorker' in navigator){
   navigator.serviceWorker.register('./sw.js').catch(()=>{});
