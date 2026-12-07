@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>营养师考证专栏 · 厚生 HOUSHENG</title>
+  <meta name="description" content="厚生营养师考证专栏：公共营养师三级/四级考点精讲、膳食指南与 DRIs 应用、食品保藏与营养强化、备考方法论。12.5 三四级串讲课完整免费公开，不代报名、不承诺包过。">
+  <meta name="keywords" content="营养师考证,公共营养师,三级高级工,四级中级工,职业技能等级证书,DRIs,膳食宝塔,食物营养基础,厚生考证">
+  <meta name="author" content="厚生 HOUSHENG">
+  <meta name="theme-color" content="#006d77">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="厚生 HOUSHENG">
+  <meta property="og:title" content="营养师考证专栏 · 厚生 HOUSHENG">
+  <meta property="og:description" content="考点讲清楚，比背答案管用。12.5 三四级串讲课完整免费公开。">
+  <meta property="og:url" content="https://huangwei361.github.io/housheng-website/website/nutrition-cert.html">
+  <meta property="og:image" content="https://huangwei361.github.io/housheng-website/website/assets/generated/cert-hero.jpg">
+  <meta property="og:locale" content="zh_CN">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="营养师考证专栏 · 厚生 HOUSHENG">
+  <meta name="twitter:description" content="考点讲清楚，比背答案管用。12.5 三四级串讲课完整免费公开。">
+  <meta name="twitter:image" content="https://huangwei361.github.io/housheng-website/website/assets/generated/cert-hero.jpg">
+  <link rel="canonical" href="https://huangwei361.github.io/housheng-website/website/nutrition-cert.html">
+  <link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="style.css?v=18">
+<style>
+/* ===== 考证专栏专属样式 ===== */
+.cert-kicker { display:flex; flex-wrap:wrap; gap:10px; margin-bottom:24px; }
+.cert-kicker span { background:rgba(255,255,255,.14); border:1px solid rgba(255,255,255,.28); color:#eaf6f4; padding:6px 14px; border-radius:999px; font-size:13px; font-weight:600; }
+.cert-chip-nav { display:flex; flex-wrap:wrap; gap:8px; align-items:center; justify-content:center; font-size:13px; }
+.cert-chip-nav a { text-decoration:none; }
+.cert-table { width:100%; border-collapse:collapse; margin:20px 0; font-size:14px; background:#fff; border-radius:12px; overflow:hidden; box-shadow:0 8px 24px rgba(0,60,66,.08); }
+.cert-table th, .cert-table td { padding:13px 16px; border-bottom:1px solid var(--border); text-align:left; vertical-align:top; line-height:1.7; }
+.cert-table th { background:var(--primary); color:#fff; font-weight:700; font-size:14px; }
+.cert-table tr:last-child td { border-bottom:none; }
+.cert-table td:first-child { font-weight:700; color:var(--primary-dark); white-space:nowrap; }
+.cert-table .yes { color:#2d7d4f; font-weight:700; }
+.cert-table .no { color:#b4523c; font-weight:700; }
+.cert-num { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; margin:24px 0; }
+.cert-num-item { background:#fff; border:1px solid var(--border); border-radius:12px; padding:20px 18px; text-align:center; box-shadow:0 6px 20px rgba(0,60,66,.06); }
+.cert-num-item .n { font-size:26px; font-weight:800; color:var(--primary); line-height:1.2; }
+.cert-num-item .c { font-size:13px; color:var(--gray); margin-top:6px; }
+.cert-mod { background:#fff; border:1px solid var(--border); border-left:6px solid var(--primary); border-radius:12px; padding:26px 28px; box-shadow:0 8px 24px rgba(0,60,66,.06); }
+.cert-mod h3 { color:var(--primary); font-size:20px; margin:0 0 6px 0; }
+.cert-mod .mod-no { display:inline-block; background:var(--primary); color:#fff; font-size:12px; font-weight:800; padding:3px 10px; border-radius:6px; margin-bottom:12px; letter-spacing:.5px; }
+.cert-mod ul { margin:14px 0 0 0; padding-left:20px; }
+.cert-mod li { color:var(--dark); font-size:14px; line-height:1.85; margin-bottom:8px; }
+.cert-mod li b { color:var(--primary-dark); }
+.cert-free { border:1px solid var(--border); border-radius:16px; overflow:hidden; background:#fff; box-shadow:0 12px 32px rgba(0,60,66,.10); }
+.cert-free .cf-body { padding:32px; }
+.cert-free .cf-top { display:flex; flex-wrap:wrap; gap:12px; align-items:center; margin-bottom:14px; }
+.cert-free .price-big { font-size:40px; font-weight:800; color:var(--accent); line-height:1.1; }
+.cert-free .price-big .symbol { font-size:22px; }
+.cert-free .price-big small { display:block; font-size:13px; color:var(--gray); font-weight:400; margin-top:6px; }
+.cert-locked { opacity:.96; }
+.cert-locked .cf-body { background:var(--bg); }
+.cert-badge { display:inline-flex; align-items:center; gap:6px; background:var(--light); color:var(--accent-dark); font-size:12px; font-weight:800; padding:4px 12px; border-radius:999px; }
+.cert-slot { border:1px dashed var(--border); border-radius:12px; padding:22px; text-align:center; background:var(--bg); color:var(--gray); font-size:14px; }
+.cert-slot .t { font-weight:700; color:var(--primary); font-size:15px; margin-bottom:6px; }
+@media (max-width: 1024px) { .cert-num { grid-template-columns:repeat(2,1fr); } }
+@media (max-width: 768px) { .cert-num { grid-template-columns:1fr; } .cert-table { font-size:13px; } .cert-table th, .cert-table td { padding:10px 11px; } .cert-free .cf-body { padding:22px; } }
+</style>
+</head>
+<body>
+
+<!-- 顶部权益提示 -->
+<div style="background: linear-gradient(90deg, #006d77, #83c5be); color: white; padding: 8px 32px; text-align: center; font-size: 13px; font-weight: 500;">
+  🎓 考证专栏 · 营养师 · <strong>12.5 三四级串讲课完整免费公开</strong>，无需报名、不收费
+</div>
+
+<!-- 导航 -->
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">
+      <img src="logo-mark.svg" width="32" height="32" alt="厚生" style="border-radius: 8px;">
+      <span>厚生</span>
+    </a>
+    <ul class="nav-menu">
+    <li><a href="index.html">首页</a></li>
+    <li><a href="shop/index.html">营养商城</a></li>
+    <li><a href="nutrition/index.html">每日营养跟踪</a></li>
+    <li><a href="news.html">健康资讯</a></li>
+    <li><a href="biz-nutrition.html" class="active">公共营养</a></li>
+    <li><a href="biz-fitness.html">运动健康</a></li>
+    <li><a href="biz-gongfa.html">传统功法</a></li>
+    <li><a href="biz-tcm.html">中医调理</a></li>
+    <li><a href="biz-mind.html">心理睡眠</a></li>
+    <li><a href="biz-checkup.html">健康检测</a></li>
+    <li><a href="beauty.html">美容管理</a></li>
+    <li><a href="brand.html">品牌 VI</a></li>
+    <li><a href="corporate.html">企业团健</a></li>
+    </ul>
+    <a href="consult.html" class="nav-cta">预约咨询</a>
+  </div>
+</nav>
+
+<!-- Hero -->
+<header class="hero hero-photo" style="background-image:linear-gradient(135deg,rgba(0,63,70,.92) 0%,rgba(0,109,119,.80) 52%,rgba(42,157,143,.62) 100%),url('assets/generated/cert-hero.jpg');background-size:cover;background-position:center 42%;background-repeat:no-repeat;">
+  <div class="hero-inner">
+    <span class="hero-tag">🎓 公共营养 · 考证专栏</span>
+    <h1>考点讲清楚<br>比背答案管用</h1>
+    <p class="subtitle">食物营养基础 · 膳食指南与 DRIs · 食品保藏 · 备考方法论</p>
+    <p class="desc">我们不讲「持证月入过万」，也不承诺包过。<br>只把公共营养师三级/四级的考点拆开讲透 —— 让你知道每个答案背后的道理。</p>
+    <div class="cert-kicker">
+      <span>三级 高级工</span>
+      <span>四级 中级工</span>
+      <span>12.5 串讲免费公开</span>
+      <span>不代报名 · 不收费</span>
+    </div>
+    <div class="hero-actions">
+      <a href="details/nutrition-cert-1205.html" class="btn btn-primary">免费读 12.5 串讲 →</a>
+      <a href="#course" class="btn btn-ghost">看课程体系</a>
+    </div>
+  </div>
+</header>
+
+<!-- 站内专题导航 -->
+<section style="padding: 24px 32px; background: var(--bg); border-bottom: 1px solid var(--border);">
+  <div class="container">
+    <div class="cert-chip-nav">
+      <span style="color: var(--gray); font-weight: 600;">营养师考证专题：</span>
+      <a href="nutrition-cert.html" class="filter-chip active" style="text-decoration:none;">栏目首页</a>
+      <a href="details/nutrition-cert-1205.html" class="filter-chip" style="text-decoration:none;">12.5 串讲精讲</a>
+      <a href="#cert" class="filter-chip" style="text-decoration:none;">证书与等级</a>
+      <a href="#course" class="filter-chip" style="text-decoration:none;">课程体系</a>
+      <a href="#method" class="filter-chip" style="text-decoration:none;">备考方法论</a>
+      <a href="#apply" class="filter-chip" style="text-decoration:none;">报考须知</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 栏目理念 ===== -->
+<section>
+  <div class="container">
+    <div class="section-header">
+      <span class="section-label">ABOUT</span>
+      <h2 class="section-title">这个专栏在做什么</h2>
+      <p class="section-desc">把公共营养师考试真正考的东西讲清楚，而不是把题库搬过来</p>
+    </div>
+
+    <div class="grid-3" style="margin-bottom: 32px;">
+      <div class="card" style="padding: 32px;">
+        <img class="feature-photo" src="assets/generated/cert-food.jpg" alt="食物营养基础" loading="lazy">
+        <h3 style="color: var(--primary); margin-bottom: 12px;">讲透原理</h3>
+        <p style="color: var(--gray); font-size: 14px; line-height: 1.75;">为什么大豆蛋白质是 35%？为什么谷类第一限制性氨基酸是赖氨酸？考点背后是营养学的基本原理，原理通了就不需要死记。</p>
+      </div>
+      <div class="card" style="padding: 32px;">
+        <img class="feature-photo" src="assets/generated/cert-study.jpg" alt="刷题与备考" loading="lazy">
+        <h3 style="color: var(--primary); margin-bottom: 12px;">练会方法</h3>
+        <p style="color: var(--gray); font-size: 14px; line-height: 1.75;">刷题不仅要知道为什么选它，还要知道其他选项为什么错。技能题连考两年出食谱换算大题，必须提前练熟。</p>
+      </div>
+      <div class="card" style="padding: 32px;">
+        <img class="feature-photo" src="assets/generated/cert-guide.jpg" alt="膳食指南与膳食宝塔" loading="lazy">
+        <h3 style="color: var(--primary); margin-bottom: 12px;">落到实务</h3>
+        <p style="color: var(--gray); font-size: 14px; line-height: 1.75;">DRIs 评价与计划、膳食宝塔五层结构、平衡膳食餐盘 —— 学完能看懂真实膳食调查报告，而不只是答对题。</p>
+      </div>
+    </div>
+
+    <div style="background: var(--light); border-radius: 12px; padding: 24px 32px; margin-bottom: 32px;">
+      <h4 style="color: var(--primary); margin-bottom: 12px;">👥 适合谁？</h4>
+      <div style="display: flex; flex-wrap: wrap; gap: 12px; font-size: 14px; color: var(--dark);">
+        <span>• 准备考公共营养师三级/四级，第一次接触考试</span>
+        <span>• 医学、护理、食品、烹饪等相关专业在校生</span>
+        <span>• 已在做膳食指导、区营养服务，缺一块系统训练</span>
+        <span>• 体检机构、月子中心、团餐企业的营养岗从业者</span>
+        <span>• 想把营养讲给家人听、怕讲错的专业爱好者</span>
+      </div>
+    </div>
+
+    <div class="notice" style="border-left: 4px solid var(--accent);">
+      <strong>我们的边界：</strong>本站是健康管理的<strong>科普与备考内容栏目</strong>，<strong>不代报名、不代理任何评价机构、不收取报名费</strong>，不承诺考试通过率，不做「持证就业」「证书补贴」的收入承诺。站内不提供任何在线支付。课程内容依据国家职业技能标准与现行考试大纲整理，报考与认定事项请以各评价机构当批次官方公告为准。
+    </div>
+  </div>
+</section>
+
+<!-- ===== 证书与等级 ===== -->
+<section id="cert" class="section-bg">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-label">CERTIFICATE</span>
+      <h2 class="section-title">先搞清楚：现在的证书到底是什么</h2>
+      <p class="section-desc">很多机构宣传「国家营养师资格证」，这个说法早已不准确 —— 看完这一节，能帮你避开大部分坑</p>
+    </div>
+
+    <div class="notice" style="border-left: 4px solid #b4523c; margin-bottom: 32px;">
+      <strong>⚠️ 一个必须先说清的事实：</strong>公共营养师原本是人力资源和社会保障部 2005 年批准设立的<strong>国家职业资格证书</strong>，2006 年国务院取消该职业资格许可，2016 年水平评价类资格取消后，现行形式为<strong>职业技能等级证书</strong>（由人社部门备案的社会培训评价组织颁发，可在技能人才评价证书全国联网网站查询）与<strong>中国营养学会《公共营养师职业能力评价证书》</strong>。所以：<strong>现在没有任何机构能给你发「国家职业资格证」</strong>，谁这么说，基本可以直接排除。
+    </div>
+
+    <table class="cert-table">
+      <tr><th>对比项</th><th>职业技能等级证书</th><th>中国营养学会评价证书</th></tr>
+      <tr><td>性质</td><td>职业技能等级认定（社会化评价）</td><td>职业能力评价</td></tr>
+      <tr><td>颁发主体</td><td>人社部门备案的社会培训评价组织 / 相关院校与行业机构</td><td>中国营养学会营养师工作委员会</td></tr>
+      <tr><td>查询方式</td><td>技能人才评价证书全国联网查询（osta）</td><td>中国营养学会教育培训中心官网查询</td></tr>
+      <tr><td>报考方式</td><td>需通过备案机构统一报名，个人不能单独报名</td><td>需通过指定培训机构报名</td></tr>
+      <tr><td>常见等级</td><td>四级（中级工）、三级（高级工）为主</td><td>四级（中级）、三级（高级）、二级（技师）</td></tr>
+      <tr><td>考核方式</td><td>理论机考 + 技能考核，两科均 60 分合格</td><td>理论机考（单选/多选）100 分 + 技能 100 分</td></tr>
+      <tr><td>补贴</td><td><span class="yes">✓</span> 符合条件可申领地方技能提升补贴</td><td><span class="no">—</span> 通常不纳入技能提升补贴范围</td></tr>
+    </table>
+
+    <div class="grid-2" style="margin-top: 32px;">
+      <div class="card" style="padding: 28px;">
+        <h3 style="color: var(--primary); margin-bottom: 14px;">📌 两个证书怎么选</h3>
+        <p style="color: var(--dark); font-size: 14px; line-height: 1.8;">如果你的目标是<strong>就业、投标、机构岗位要求</strong>，优先看职业技能等级证书 —— 它能进国家联网查询，部分地区还有技能提升补贴。</p>
+        <p style="color: var(--dark); font-size: 14px; line-height: 1.8; margin-top: 12px;">如果你的目标是<strong>营养专业能力背书</strong>（健康机构、科普内容、课程研发），中国营养学会在营养领域的行业认可度更高。</p>
+        <p style="color: var(--gray); font-size: 13px; line-height: 1.7; margin-top: 14px;">两条路线的<strong>考试内容高度重叠</strong> —— 本专栏讲的知识点对两条线都适用，不必在备考阶段反复纠结。</p>
+      </div>
+      <div class="card" style="padding: 28px;">
+        <h3 style="color: var(--primary); margin-bottom: 14px;">⚠️ 报考前必须核实的 4 件事</h3>
+        <ul style="color: var(--dark); font-size: 14px; line-height: 1.85; padding-left: 20px; margin: 0;">
+          <li>发证主体到底是哪一家，是否在<strong>人社部门备案</strong>名单内</li>
+          <li>考试是否由<strong>评价机构统一组织</strong>，有无正规考务通知</li>
+          <li>证书能否在<strong>全国联网查询</strong>，不是只给一张纸</li>
+          <li>承诺的<strong>报考条件与费用</strong>是否与官方公告一致</li>
+        </ul>
+        <p style="color: var(--gray); font-size: 13px; line-height: 1.7; margin-top: 14px;">出现「交钱后证书降级」「考前一个月的速成保过」等话术的，建议直接放弃。历年媒体报道过「宣传可考营养师国家资格证、交钱后却变成行业资格证」的套路。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 课程体系 ===== -->
+<section id="course">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-label">COURSES</span>
+      <h2 class="section-title">考证课程体系</h2>
+      <p class="section-desc">按职业模块与考试重点拆课，每节课都讲清楚「考什么、为什么、怎么用」</p>
+    </div>
+
+    <!-- 已上线 -->
+    <div class="cert-free" style="margin-bottom: 32px;">
+      <div style="display: grid; grid-template-columns: 1.05fr 1fr; gap: 0;" class="cert-free-grid">
+        <div class="detail-img has-photo" style="position:relative; background-image:url('assets/generated/cert-study.jpg'); background-size:cover; background-position:center; border-radius:0; aspect-ratio:auto; min-height:340px;">
+          <div class="name-on-img">12.5 三四级串讲 · 完整免费</div>
+        </div>
+        <div class="cf-body">
+          <div class="cf-top">
+            <span class="cert-badge">✅ 已上线</span>
+            <span class="tag tag-accent">免费公开</span>
+            <span class="tag">2026-12-05</span>
+          </div>
+          <h3 style="color: var(--primary); font-size: 24px; margin: 0 0 8px 0;">12.5 三四级串讲：食物营养基础 + 膳食指南与 DRIs</h3>
+          <p style="color: var(--gray); font-size: 14px; line-height: 1.8; margin: 0 0 18px 0;">
+            职业模块 4「食物营养基础」与职业模块 5「营养咨询」核心考点串讲，同时覆盖食品保藏、膳食指南八条准则、膳食宝塔五层结构与 DRIs 评价方法。约 2 小时音频，整理成一份可反复查的考点手册。
+          </p>
+          <div class="cert-num" style="margin: 0 0 20px 0;">
+            <div class="cert-num-item"><div class="n">2</div><div class="c">大模块</div></div>
+            <div class="cert-num-item"><div class="n">60+</div><div class="c">核心考点</div></div>
+            <div class="cert-num-item"><div class="n">¥0</div><div class="c">完整阅读</div></div>
+            <div class="cert-num-item"><div class="n">20天</div><div class="c">冲刺周期建议</div></div>
+          </div>
+          <div class="price-big">
+            <span class="symbol">¥</span>0
+            <small>免费读完整内容</small>
+          </div>
+          <div style="display:flex; gap:12px; flex-wrap:wrap; margin-top:20px;">
+            <a href="details/nutrition-cert-1205.html" class="btn btn-primary">免费读完整精讲 →</a>
+            <a href="#method" class="btn btn-ghost">先看备考方法</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 两讲要点 -->
+    <div class="grid-2" style="margin-bottom: 32px;">
+      <div class="cert-mod">
+        <span class="mod-no">职业模块 4 · 食物营养基础</span>
+        <h3>每种食物里到底有什么</h3>
+        <ul>
+          <li><b>谷类四层结构</b>：谷皮（膳食纤维）→ 糊粉层（蛋白质 + 维生素 B 族）→ 胚芽（不饱和脂肪酸 + 维生素 B 族 + 维生素 E，仅占 2%）→ 胚乳（淀粉为主）</li>
+          <li><b>第一限制性氨基酸</b>：谷类缺赖氨酸（记「Good night 谷奈」），豆类缺蛋氨酸（记「斗胆」），二者同吃即蛋白质互补</li>
+          <li><b>三个高频数字</b>：谷类碳水 70%~80%、蛋白质约 10%；大豆蛋白质 35%；牛奶蛋白质约 3%</li>
+          <li><b>膳食宝塔五层定位</b>：谷薯杂豆第一层 → 蔬果第二层 → 畜禽鱼蛋第三层 → 奶豆坚果第四层 → 油盐第五层</li>
+          <li><b>必考细节</b>：胆固醇分布「脑 &gt; 内脏 &gt; 肥肉 &gt; 肌肉」；蛋黄三大营养素均高于蛋清；生蛋含抗生物素蛋白与抗胰蛋白酶</li>
+        </ul>
+      </div>
+      <div class="cert-mod">
+        <span class="mod-no">职业模块 5 · 膳食指南与 DRIs</span>
+        <h3>怎么评价一份膳食，怎么配一份食谱</h3>
+        <ul>
+          <li><b>膳食指南 8 条准则</b>：2022 年发布第五版，核心是「平衡膳食」，适用 2 岁以上人群</li>
+          <li><b>宝塔关键数字</b>：谷类 200~300g、薯类 50~100g；蔬菜 300~500g、水果 200~350g；奶 300~500ml；动物性食物 120~200g；油 25~30g、盐 &lt;5g；宝塔能量 1600~2400 大卡</li>
+          <li><b>三条易错</b>：EAR 切点法只评群体、不能评个体；个体达标看 RNI/AI、超上限看 UL；能量不能用 EAR 切点法评价</li>
+          <li><b>±10% 误差</b>：个体评价与配餐允许 ±10% 偏差；RNI = EAR + 2 个标准差</li>
+          <li><b>三个可视化图形</b>：膳食宝塔、平衡膳食餐盘、中国儿童平衡膳食算盘</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- 待上线 -->
+    <h3 style="font-size: 22px; color: var(--primary); margin-bottom: 18px;">📚 后续课程（持续补充中）</h3>
+    <div class="grid-3" style="margin-bottom: 24px;">
+      <div class="cert-slot">
+        <div class="t">食品保藏与食品卫生</div>
+        冷藏 4~8℃、冷冻 -18℃、巴氏杀菌、高压灭菌、UHT、腌制浓度、防腐剂与抗氧化剂识别
+      </div>
+      <div class="cert-slot">
+        <div class="t">营养强化与保健食品</div>
+        强化目的与原则、营养强化剂 vs 保健食品、食品营养价值评定
+      </div>
+      <div class="cert-slot">
+        <div class="t">技能题专项 · 食谱换算</div>
+        食物交换份法、24 小时膳食回顾法、案例分析题解题步骤
+      </div>
+    </div>
+    <div class="grid-3">
+      <div class="cert-slot">
+        <div class="t">人群营养各论</div>
+        孕妇乳母、婴幼儿、儿童青少年、老年人营养特点与常见考点
+      </div>
+      <div class="cert-slot">
+        <div class="t">社区营养管理与干预</div>
+        营养教育、社区营养计划、膳食调查与评价方法
+      </div>
+      <div class="cert-slot">
+        <div class="t">法律法规与真题串讲</div>
+        食品卫生法、保健食品管理办法、GB7718 标签标准 + 历年真题精讲
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 备考方法论 ===== -->
+<section id="method" class="section-bg">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-label">METHOD</span>
+      <h2 class="section-title">备考方法论</h2>
+      <p class="section-desc">比刷多少题更重要的是 —— 刷对方法</p>
+    </div>
+
+    <div class="grid-3" style="margin-bottom: 32px;">
+      <div class="card" style="padding: 28px;">
+        <h3 style="color: var(--primary); margin-bottom: 12px;">1️⃣ 分清模块优先级</h3>
+        <p style="color: var(--dark); font-size: 14px; line-height: 1.8;">职业模块 3、4、6 是考试重点模块。模块 5 虽不在此列，但考的多是<strong>膳食指南内容</strong>，同样不能放弃 —— 而模块 4 的「食物营养基础」正是模块 5 做配餐的前提。</p>
+      </div>
+      <div class="card" style="padding: 28px;">
+        <h3 style="color: var(--primary); margin-bottom: 12px;">2️⃣ 刷题要刷到 80 分以上</h3>
+        <p style="color: var(--dark); font-size: 14px; line-height: 1.8;">考试 60 分合格，但考前每章节能稳定到 80 分以上才稳妥。更关键的是：<strong>要知道其他选项为什么错</strong>，而不只是知道为什么选对。</p>
+      </div>
+      <div class="card" style="padding: 28px;">
+        <h3 style="color: var(--primary); margin-bottom: 12px;">3️⃣ 技能题单独练</h3>
+        <p style="color: var(--dark); font-size: 14px; line-height: 1.8;">技能题难度明显高于理论题，且<strong>连续两年出现食谱换算大题</strong>。技能部分需要专项串讲 + 既往真题演练，不能靠理论刷题带过去。</p>
+      </div>
+    </div>
+
+    <div class="card" style="padding: 32px; border-left: 6px solid var(--primary); margin-bottom: 32px;">
+      <h3 style="color: var(--primary); font-size: 22px; margin-bottom: 16px;">⏱ 20 天冲刺节奏建议</h3>
+      <table class="cert-table" style="box-shadow:none; margin:0;">
+        <tr><th>阶段</th><th>重点</th><th>判断标准</th></tr>
+        <tr><td>第 1 周</td><td>过完剩余模块理论，重点补模块 3、4、6</td><td>每章习题正确率 ≥ 70%</td></tr>
+        <tr><td>第 2 周</td><td>模块 4、5 精刷 + 膳食指南、DRIs 反复过</td><td>每章习题正确率 ≥ 80%</td></tr>
+        <tr><td>第 3 周</td><td>技能专项：食谱换算、膳食调查、案例分析</td><td>大题能独立列步骤</td></tr>
+        <tr><td>考前</td><td>历年真题 + 错题回炉 + 技能串讲</td><td>整套模拟稳定在 85 分以上</td></tr>
+      </table>
+    </div>
+
+    <div class="grid-2">
+      <div class="card" style="padding: 28px;">
+        <h3 style="color: var(--primary); margin-bottom: 12px;">🧠 三条记忆口诀</h3>
+        <ul style="color: var(--dark); font-size: 14px; line-height: 1.9; padding-left: 20px; margin: 0;">
+          <li><strong>Good night 谷奈</strong> —— 谷类第一限制性氨基酸是赖氨酸</li>
+          <li><strong>斗胆</strong> —— 豆类缺蛋氨酸，与谷类形成蛋白质互补</li>
+          <li><strong>343</strong> —— 三餐供能比早 3 : 午 4 : 晚 3</li>
+          <li><strong>12 与 25</strong> —— 每天吃够 12 种食物，每周 25 种</li>
+          <li><strong>脑 &gt; 内脏 &gt; 肥肉 &gt; 肌肉</strong> —— 胆固醇含量排序</li>
+        </ul>
+      </div>
+      <div class="card" style="padding: 28px;">
+        <h3 style="color: var(--primary); margin-bottom: 12px;">📐 四个必背数字</h3>
+        <div class="cert-num" style="margin: 0; grid-template-columns:repeat(2,1fr);">
+          <div class="cert-num-item"><div class="n">35%</div><div class="c">大豆蛋白质（天然食物最高）</div></div>
+          <div class="cert-num-item"><div class="n">3%</div><div class="c">牛奶蛋白质</div></div>
+          <div class="cert-num-item"><div class="n">1 : 4</div><div class="c">薯类与大米换算比例</div></div>
+          <div class="cert-num-item"><div class="n">±10%</div><div class="c">配餐与个体评价允许误差</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 报考须知 ===== -->
+<section id="apply">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-label">APPLY</span>
+      <h2 class="section-title">报考须知</h2>
+      <p class="section-desc">以下为近年常见条件与流程，<strong>具体以各评价机构当批次官方公告为准</strong></p>
+    </div>
+
+    <table class="cert-table">
+      <tr><th>等级</th><th>职业技能等级认定（常见申报条件，满足其一）</th><th>中国营养学会评价（近年条件）</th></tr>
+      <tr>
+        <td>四级<br>中级工</td>
+        <td>累计从事本职业或相关职业工作满 5 年；或取得五级/初级工证书后工作满 3 年；或取得本专业及相关专业的技工院校、中等及以上职业院校、专科及以上普通高等学校毕业证书（含在读应届毕业生）</td>
+        <td>中专或高中毕业，年龄满 21 周岁</td>
+      </tr>
+      <tr>
+        <td>三级<br>高级工</td>
+        <td>累计从事本职业或相关职业工作满 10 年；或取得四级/中级工证书后工作满 4 年；或取得初级职称后工作满 1 年；或取得本专业技工院校高级工班及以上毕业证书；或取得四级/中级工证书同时具备高等职业学校、专科及以上相关专业毕业证书；或取得经评估论证的相关专业毕业证书</td>
+        <td>大专及以上学历（不限专业）</td>
+      </tr>
+    </table>
+
+    <div class="grid-3" style="margin-top: 32px;">
+      <div class="card" style="padding: 26px;">
+        <h3 style="color: var(--primary); margin-bottom: 12px;">📋 报名流程</h3>
+        <ol style="color: var(--dark); font-size: 14px; line-height: 1.85; padding-left: 20px; margin: 0;">
+          <li>确认等级与自身条件匹配</li>
+          <li>通过<strong>备案机构或指定培训机构</strong>统一报名（个人不可单独报名）</li>
+          <li>提交身份证、学历证明、工作年限证明等材料</li>
+          <li>资格审核通过后缴费，缴费成功后方可参加考试</li>
+          <li>打印准考证，按通知时间地点参加机考 + 技能考核</li>
+        </ol>
+      </div>
+      <div class="card" style="padding: 26px;">
+        <h3 style="color: var(--primary); margin-bottom: 12px;">🕐 考试与成绩</h3>
+        <ul style="color: var(--dark); font-size: 14px; line-height: 1.85; padding-left: 20px; margin: 0;">
+          <li>中国营养学会评价：<strong>每年 3 / 6 / 9 / 12 月</strong>各组织一次职业能力评价考试</li>
+          <li>理论机考 90 分钟 + 技能 60 分钟，合计 150 分钟</li>
+          <li>理论与技能各 100 分，题型为单项选择题与多项选择题</li>
+          <li>两科均达 60 分（含）以上为合格；单科未通过按当批次规定补考</li>
+          <li>考点覆盖全国多个城市，以准考证为准</li>
+        </ul>
+      </div>
+      <div class="card" style="padding: 26px;">
+        <h3 style="color: var(--primary); margin-bottom: 12px;">💡 备考提醒</h3>
+        <ul style="color: var(--dark); font-size: 14px; line-height: 1.85; padding-left: 20px; margin: 0;">
+          <li>多数机构为<strong>线上学习 + 线下机考</strong>，课程开通后一般一年内有效</li>
+          <li>缴费成功后再退费通常不予受理，<strong>先审核条件再交钱</strong></li>
+          <li>教材以现行国家职业技能标准与考试大纲对应版本为准</li>
+          <li>报考季是 3、6、9、12 月前，<strong>提前 1 个月报名截止</strong></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FAQ ===== -->
+<section class="section-bg">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-label">FAQ</span>
+      <h2 class="section-title">常见问题</h2>
+    </div>
+
+    <div class="grid-2">
+      <div class="faq">
+        <div class="faq-q">考证能包过吗？</div>
+        <div class="faq-a">不能，也没有任何正规机构能合法承诺包过。本专栏只提供内容与备考方法，通过取决于个人学习与考试发挥。我们不做任何通过率承诺。</div>
+      </div>
+      <div class="faq">
+        <div class="faq-q">你们能代报名吗？</div>
+        <div class="faq-a">不能。本站不代理任何评价机构报名，不收取报名费，站内也不设在线支付。需要报名的同学请通过官方公布的备案机构渠道办理。</div>
+      </div>
+      <div class="faq">
+        <div class="faq-q">考完证书能做什么？</div>
+        <div class="faq-a">证书本身是能力证明，是否带来岗位机会取决于你的专业背景、实操经验与所在地区政策，不存在「考证即就业」的捷径。我们不做收入承诺。</div>
+      </div>
+      <div class="faq">
+        <div class="faq-q">课程内容会不会过时？</div>
+        <div class="faq-a">每节课标注对应的考试大纲年份。膳食指南为 2022 年第五版、DRIs 与职业技能标准为现行版本。政策变化时我们会在专栏内更新提示。</div>
+      </div>
+      <div class="faq">
+        <div class="faq-q">没基础能听懂吗？</div>
+        <div class="faq-a">可以。本课程从「什么是第一限制性氨基酸」这种基础概念讲起，不默认你有医学或食品专业背景。每个考点都会说明它在实务里怎么用。</div>
+      </div>
+      <div class="faq">
+        <div class="faq-q">和你们的营养师咨询业务是什么关系？</div>
+        <div class="faq-a">考证是学知识，咨询是做服务，两件事。持证不等于就能接单，我们仍按一对一评估的流程来做，家庭营养方案不因持证而降低标准。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CTA ===== -->
+<section class="section-primary">
+  <div class="container" style="text-align: center;">
+    <h2 class="section-title">先把这节免费课看完</h2>
+    <p class="section-desc" style="margin-bottom: 28px;">12.5 三四级串讲的完整考点精讲，不需要报名、不需要付费。</p>
+    <div style="display: flex; gap: 14px; justify-content: center; flex-wrap: wrap;">
+      <a href="details/nutrition-cert-1205.html" class="btn btn-primary" style="background: white; color: var(--primary);">免费读完整精讲 →</a>
+      <a href="consult.html" class="btn btn-ghost" style="color: white; border-color: rgba(255,255,255,.5);">咨询营养师服务</a>
+    </div>
+  </div>
+</section>
+
+<!-- 页脚 -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div>
+      <div class="footer-brand">厚生 HOUSHENG</div>
+      <p class="footer-desc">厚生万物 · 养心养身<br>营养 · 运动 · 功法 · 中医 · 心理 · 检测</p>
+    </div>
+    <div>
+      <h4>六大业务</h4>
+      <ul>
+        <li><a href="biz-nutrition.html">① 公共营养学</a></li>
+        <li><a href="biz-fitness.html">② 运动健康</a></li>
+        <li><a href="biz-gongfa.html">③ 传统功法</a></li>
+        <li><a href="biz-tcm.html">④ 中医理疗</a></li>
+        <li><a href="biz-mind.html">⑤ 心理睡眠</a></li>
+        <li><a href="biz-checkup.html">⑥ 检测慢病</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>快速入口</h4>
+      <ul>
+        <li><a href="shop/index.html">营养商城</a></li>
+        <li><a href="nutrition/index.html">每日营养跟踪</a></li>
+        <li><a href="news.html">健康资讯</a></li>
+        <li><a href="beauty.html">美容管理</a></li>
+        <li><a href="nutrition-cert.html">营养师考证</a></li>
+        <li><a href="consult.html">咨询流程</a></li>
+        <li><a href="corporate.html">企业团健</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>联系咨询</h4>
+      <ul>
+        <li>客服微信：13971691656（微信同号）</li>
+        <li>电话：13971691656</li>
+        <li>邮箱：huangwei_361@163.com</li>
+        <li>地址：武汉市青山区冶金大道松阅 2 号楼</li>
+        <li>工作时间：9:00-21:00</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">© 2026 厚生 HOUSHENG WELLNESS · 厚生万物 · 养心养身</div>
+</footer>
+
+<script>
+document.querySelectorAll('.faq').forEach(faq => {
+  faq.addEventListener('click', function () { faq.classList.toggle('open'); });
+});
+</script>
+
+<script src="./darkmode.js?v=18"></script>
+<script>
+if('serviceWorker' in navigator){
+  navigator.serviceWorker.register('./sw.js').catch(()=>{});
+}
+</script>
+</body>
+</html>
