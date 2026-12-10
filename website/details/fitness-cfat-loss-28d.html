@@ -54,6 +54,17 @@
 .faq-a { color: var(--dark); font-size: 14px; line-height: 1.7; }
 .breadcrumb { max-width: 1280px; margin: 0 auto; padding: 16px 32px; color: var(--gray); font-size: 14px; }
 .breadcrumb a { color: var(--primary); }
+@media (max-width: 768px) {
+  .detail-hero { grid-template-columns: 1fr; gap: 24px; padding: 24px 16px; }
+  .detail-img .emoji-xl { font-size: 96px; }
+  .detail-img .name-on-img { font-size: 16px; margin-top: 16px; padding: 0 12px; }
+  .detail-info h1 { font-size: 26px; }
+  .price-big { font-size: 32px; }
+  .meta-grid { grid-template-columns: 1fr; }
+  .four-grid { grid-template-columns: 1fr; gap: 16px; }
+  .detail-section { padding: 24px 16px; }
+  .detail-section h2 { font-size: 23px; }
+}
 </style>
 </head>
 <body>
@@ -191,6 +202,47 @@
 <section class="detail-section" style="background: var(--bg);">
   <h2>❓ 常见问题</h2>
   <div class="faq-item"><div class="faq-q">Q: 需要基础吗？</div><div class="faq-a">A: 0 基础可学，教练会评估。</div></div><div class="faq-item"><div class="faq-q">Q: 膝盖不好能练吗？</div><div class="faq-a">A: 可以，教练会调整动作。</div></div><div class="faq-item"><div class="faq-q">Q: 能配合代餐吗？</div><div class="faq-a">A: 不建议，营养师配正餐更健康。</div></div>
+</section>
+
+<!-- 本周选题池（减脂内容选题池入口） -->
+<section class="detail-section" id="topics">
+  <h2>📌 本周选题池 · 15 个女性健康热点切口</h2>
+  <p style="color: var(--gray); line-height: 1.8; font-size: 15px; margin-bottom: 20px;">
+    写内容之前，我们先把这 7 天真实发生的事想清楚。下面 4 条是本周主推，
+    每条都写清了<b>观点、事实出处，以及我们不写什么</b>——先想明白，再动笔。
+  </p>
+
+  <div class="four-grid" style="margin-bottom: 20px;">
+    <div class="four-card">
+      <div class="card-tags"><span class="tag tag-accent">首发</span></div>
+      <h4>🔥 监管这周刚罚了"月瘦 30 斤"</h4>
+      <p style="font-size: 14px; color: var(--gray); line-height: 1.8;">市场监管部门 12-08 公布案件：某美容院宣传单印有"月瘦 10-30 斤""隔断脂肪""不节食不运动不反弹"，违反《广告法》被处罚款。我们的观点：这些话，一句都不写。</p>
+    </div>
+    <div class="four-card">
+      <div class="card-tags"><span class="tag tag-accent">主推</span></div>
+      <h4>不是你不努力，是方法太猛了</h4>
+      <p style="font-size: 14px; color: var(--gray); line-height: 1.8;">快速减重者中约 10%–25% 会在数周内出现无症状胆结石；每周超过 1.5 公斤风险明显上升。指南口径：每周 0.5–1 公斤。</p>
+    </div>
+    <div class="four-card">
+      <div class="card-tags"><span class="tag tag-accent">主推</span></div>
+      <h4>绝经那天，52 项指标一起换挡</h4>
+      <p style="font-size: 14px; color: var(--gray); line-height: 1.8;">超百万名女性、超 3 亿次化验记录：52 项生理指标在末次月经附近集中跳档。更年期（45–55 岁）伴随基础代谢降低、肌肉流失、胰岛素敏感性下降。</p>
+    </div>
+    <div class="four-card">
+      <div class="card-tags"><span class="tag tag-accent">主推</span></div>
+      <h4>比体重秤更诚实的数字：腰围 85cm</h4>
+      <p style="font-size: 14px; color: var(--gray); line-height: 1.8;">官方守则：BMI 18.5–23.9，女性腰围 &lt;85cm，每周 150 分钟中等强度活动。体重是混合数字，腰围读的是内脏脂肪。</p>
+    </div>
+  </div>
+
+  <div style="background: var(--bg); border-radius: 12px; padding: 16px 20px; font-size: 14px; color: var(--gray); line-height: 1.8; margin-bottom: 20px;">
+    ✓ 全部选题均来自 2026-12-01 ~ 12-08 的公开报道与官方发布<br>
+    ✓ 每条数字标注来源与日期，不承诺任何效果<br>
+    ✓ 不提供极端节食、处方药、注射与手术方案
+  </div>
+
+  <a href="fitness-cfat-loss-topics.html" class="btn btn-primary" style="display: inline-block;">查看完整 15 个选题 →</a>
+  <a href="../news/detail-4-fatloss-ad-compliance.html" class="btn btn-ghost" style="display: inline-block; margin-left: 12px;">📖 本周首发稿：一条被罚海报，划出健康内容该守的线</a>
 </section>
 
 <!-- CTA -->
