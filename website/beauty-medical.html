@@ -23,19 +23,24 @@
   <link rel="manifest" href="manifest.json">
 <link rel="stylesheet" href="style.css?v=18">
 <style>
-/* 浅色背景上的次级按钮：.btn-ghost 默认白字（给深色区用），浅色底上需单独定义才看得见 */
+/* .btn-ghost 默认是白字（给深色区用）：浅色底上单独定义才看得见；深色 hero 与 CTA 区保留白字 */
 .btn-ghost { color: var(--primary); border-color: var(--primary); }
 .btn-ghost:hover { background: rgba(0,109,119,.08); border-color: var(--primary-dark); }
-.section-primary .btn-ghost { color: var(--white); border-color: rgba(255,255,255,.4); }
-.section-primary .btn-ghost:hover { background: rgba(255,255,255,.1); border-color: var(--white); }
+.hero .btn-ghost, .hero-photo .btn-ghost, .section-primary .btn-ghost {
+  color: var(--white); border-color: rgba(255,255,255,.4);
+}
+.hero .btn-ghost:hover, .hero-photo .btn-ghost:hover, .section-primary .btn-ghost:hover {
+  background: rgba(255,255,255,.1); border-color: var(--white);
+}
 [data-theme="dark"] .btn-ghost { color: var(--primary); border-color: var(--primary); }
+[data-theme="dark"] .hero .btn-ghost, [data-theme="dark"] .hero-photo .btn-ghost,
 [data-theme="dark"] .section-primary .btn-ghost { color: var(--white); border-color: rgba(255,255,255,.4); }
 </style>
 </head>
 <body>
 
 <div style="background: linear-gradient(90deg, #006d77, #83c5be); color: white; padding: 8px 32px; text-align: center; font-size: 13px; font-weight: 500;">
-  🌿 专题栏目 · 美容管理 · <strong>皮肤管理入门课 9.9 元</strong>，新人体验
+  🌿 专题栏目 · 美容管理 · <strong>课程内容全部免费公开</strong>，不需要付费、不需要报名
 </div>
 
 <nav class="nav">
@@ -70,7 +75,7 @@
     <p class="subtitle">光电三层 · 注射逻辑 · 面诊必问</p>
     <p class="desc">医美是医疗行为，须由持证医疗机构和医师实施。<br>我们不提供医美服务、不指向任何机构、不做项目分成 —— 这一页只帮你建立判断力。</p>
     <div class="hero-actions">
-      <a href="details/beauty-cmedical.html" class="btn btn-primary">39 元避坑课 →</a>
+      <a href="details/beauty-cmedical.html" class="btn btn-primary">免费避坑课 →</a>
       <a href="beauty.html" class="btn btn-ghost">返回栏目首页</a>
     </div>
   </div>
@@ -407,10 +412,10 @@
 <section class="section-primary" id="consult">
   <div class="container" style="text-align: center;">
     <h2 class="section-title">学会判断，比知道买什么更重要</h2>
-    <p class="section-desc">医美认知与避坑课 39 元 · 含面诊必问 8 问与资质核查清单</p>
+    <p class="section-desc">医美认知与避坑课 · 免费公开 · 含面诊必问 8 问与资质核查清单</p>
     <div style="display: flex; gap: 12px; justify-content: center; margin-top: 32px; flex-wrap: wrap;">
-      <a href="details/beauty-cmedical.html" class="btn btn-primary">39 元避坑课</a>
-      <a href="beauty-consult.html" class="btn btn-ghost">1v1 皮肤评估</a>
+      <a href="details/beauty-cmedical.html" class="btn btn-primary">免费避坑课</a>
+      <a href="beauty-consult.html" class="btn btn-ghost">1v1 皮肤评估（暂未开放）</a>
       <a href="beauty.html" class="btn btn-ghost">返回栏目首页</a>
     </div>
     <p style="margin-top: 24px; color: white; font-size: 13px; opacity: 0.9;">加微信：13971691656 · 9:00-21:00 在线 · 不推销、不催单</p>

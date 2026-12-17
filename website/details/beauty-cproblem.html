@@ -63,19 +63,24 @@
 @media (max-width: 768px) { .detail-hero { grid-template-columns: 1fr; gap: 24px; padding: 32px 16px; } .four-grid { grid-template-columns: 1fr; } .detail-section { padding: 32px 16px; } }
 </style>
 <style>
-/* 浅色背景上的次级按钮：.btn-ghost 默认白字（给深色区用），浅色底上需单独定义才看得见 */
+/* .btn-ghost 默认是白字（给深色区用）：浅色底上单独定义才看得见；深色 hero 与 CTA 区保留白字 */
 .btn-ghost { color: var(--primary); border-color: var(--primary); }
 .btn-ghost:hover { background: rgba(0,109,119,.08); border-color: var(--primary-dark); }
-.section-primary .btn-ghost { color: var(--white); border-color: rgba(255,255,255,.4); }
-.section-primary .btn-ghost:hover { background: rgba(255,255,255,.1); border-color: var(--white); }
+.hero .btn-ghost, .hero-photo .btn-ghost, .section-primary .btn-ghost {
+  color: var(--white); border-color: rgba(255,255,255,.4);
+}
+.hero .btn-ghost:hover, .hero-photo .btn-ghost:hover, .section-primary .btn-ghost:hover {
+  background: rgba(255,255,255,.1); border-color: var(--white);
+}
 [data-theme="dark"] .btn-ghost { color: var(--primary); border-color: var(--primary); }
+[data-theme="dark"] .hero .btn-ghost, [data-theme="dark"] .hero-photo .btn-ghost,
 [data-theme="dark"] .section-primary .btn-ghost { color: var(--white); border-color: rgba(255,255,255,.4); }
 </style>
 </head>
 <body>
 
 <div style="background: linear-gradient(90deg, #006d77, #83c5be); color: white; padding: 8px 32px; text-align: center; font-size: 13px; font-weight: 500;">
-  🌿 专题栏目 · 美容管理 · <strong>皮肤管理入门课 9.9 元</strong>，学完可抵扣课程价 190 元
+  🌿 专题栏目 · 美容管理 · <strong>课程内容全部免费公开</strong>，不需要付费、不需要报名
 </div>
 
 <nav class="nav">
@@ -116,7 +121,7 @@
   </div>
 
   <div class="detail-info">
-    <div class="card-tags"><span class="tag tag-accent">高频需求</span><span class="tag">录播</span><span class="tag">含 SOP 图</span><span class="tag">含在课程里</span></div>
+    <div class="card-tags"><span class="tag tag-accent">高频需求</span><span class="tag">录播</span><span class="tag">含 SOP 图</span><span class="tag">免费公开</span></div>
     <h1>问题肌急救课</h1>
     <p class="subtitle">问题肌急救：痘与炎症</p>
 
@@ -124,26 +129,26 @@
       <div class="meta-card"><div class="k">课程类型</div><div class="v">录播急救课</div></div>
       <div class="meta-card"><div class="k">课时</div><div class="v">7 节 · 共 96 分钟</div></div>
       <div class="meta-card"><div class="k">适合人群</div><div class="v">长痘 / 泛红 / 屏障反复崩</div></div>
-      <div class="meta-card"><div class="k">形式</div><div class="v">录播 · 随课程反复看</div></div>
+      <div class="meta-card"><div class="k">形式</div><div class="v">录播 · 站内直接看</div></div>
     </div>
 
     <p style="color: var(--gray); line-height: 1.7; margin: 16px 0;">所有护肤品的第一个逻辑是把皮肤养健康 —— 健康皮肤本身有自愈能力。处理顺序永远是先灭火再修墙，这门课讲的就是这两步怎么做，以及什么时候该去医院。</p>
 
     <div class="price-big" style="font-size: 24px; line-height: 1.55;">
-      课程内含
-      <span class="original" style="text-decoration: none; font-size: 14px;">《8 天实战训练营》正课模块</span>
+      免费公开
+      <span class="original" style="text-decoration: none; font-size: 14px;">《8 天实战训练营》正课第 ⑤ 模块</span>
     </div>
 
     <div style="display: flex; gap: 12px; margin: 24px 0;">
-      <a href="#consult" class="btn btn-primary" style="flex: 1; padding: 16px; font-size: 16px;">加微信咨询课程</a>
-      <a href="../beauty-courses.html" class="btn btn-ghost" style="padding: 16px 24px;">看全部课程</a>
+      <a href="../beauty-courses.html" class="btn btn-primary" style="flex: 1; padding: 16px; font-size: 16px;">开始免费学习</a>
+      <a href="#outline" class="btn btn-ghost" style="padding: 16px 24px;">看课程大纲</a>
     </div>
 
     <div style="background: var(--bg); border-radius: 12px; padding: 16px 20px; font-size: 14px; color: var(--gray); line-height: 1.8;">
-      ✓ 资深皮肤管理师带教<br>
-      ✓ 微信群全程答疑<br>
-      ✓ 学完不满意可退<br>
-      ✓ 9.9 元入门课可抵扣本课程 190 元
+      ✓ 本模块内容全部免费公开<br>
+      ✓ 不需要付费，不需要报名<br>
+      ✓ 可反复看，没有有效期<br>
+      ✓ 《8 天实战训练营》正课第 ⑤ 模块
     </div>
   </div>
 </section>
@@ -158,22 +163,22 @@
     </div>
     <div class="four-card">
       <h4>🔄 学习方式</h4>
-      <ul><li>① 加微信后按课程顺序解锁模块与灭火修墙 SOP</li><li>② 给自己做一次分诊</li><li>③ 按 SOP 精简产品并执行</li><li>④ 4 周后记录皮肤反应</li></ul>
+      <ul><li>① 直接阅读本页内容，无需报名</li><li>② 给自己做一次分诊</li><li>③ 按 SOP 精简产品并执行</li><li>④ 4 周后记录皮肤反应</li></ul>
     </div>
     <div class="four-card">
       <h4>🎁 配套资料</h4>
       <ul><li>灭火修墙 SOP 图</li><li>痘痘分诊表</li><li>刷酸频率与耐受表</li><li>5 个就医信号卡</li><li>抗炎饮食清单</li></ul>
     </div>
     <div class="four-card">
-      <h4>💰 价格 + 效果</h4>
-      <ul><li>课程内含，不再单卖</li><li>整门课 199 元一价</li><li>录播可反复看，无有效期限制</li><li>不满意 7 天内可退 50%</li></ul>
+      <h4>💰 免费说明</h4>
+      <ul><li>免费公开，不需要付费</li><li>整门课内容全部免费</li><li>可反复看，没有有效期</li><li>不需要报名，站内直接读</li></ul>
     </div>
   </div>
 </section>
 
 <!-- 完整课程大纲 -->
 <section class="detail-section" style="background: var(--bg);">
-  <h2>📖 完整课程大纲</h2>
+  <h2 id="outline">📖 完整课程大纲</h2>
   <ol style="margin-left: 24px; line-height: 2.1;">
 <li>第 1 节：炎症的真相 —— 疼痛、发热、发红、发痒、长痘都是防御反应</li>
 <li>第 2 节：处理顺序 —— 停掉功效产品、简化护理，先灭火再修墙</li>
@@ -201,17 +206,17 @@
 
 <!-- 入学指南 -->
 <section class="detail-section" style="background: var(--bg);">
-  <h2>📝 报名后流程（入学指南）</h2>
+  <h2>📝 怎么开始学</h2>
   <ol style="margin-left: 24px; color: var(--dark); line-height: 2; font-size: 15px;">
-① 加微信 13971691656，发送「课程」<br>② 收到课程与分诊表<br>③ 先做分诊，判断自己属于哪一级<br>④ 按 SOP 执行并记录
+① 直接阅读本页内容，无需报名<br>② 先做分诊，判断自己属于哪一级<br>③ 按 SOP 执行并记录<br>④ 出现需就医的信号，别拖，去医院
   </ol>
 </section>
 
-<!-- 退款规则 -->
+<!-- 关于免费课 -->
 <section class="detail-section">
-  <h2>💸 退款 / 转让规则</h2>
+  <h2>📖 关于这门免费课</h2>
   <ul style="margin-left: 24px; color: var(--dark); line-height: 2; font-size: 15px;">
-① 正式购买后 7 天内未学习超过 20%，可全额退款<br>② 7 天内学习超 20% 的，可退 50%<br>③ 录播永久可看
+① 全部内容免费，不需要购买，也就不存在退款与转让<br>② 可反复看，没有有效期<br>③ 内容会持续更新与补充<br>④ 涉及诊断与治疗的问题，请到正规医院检查
   </ul>
 </section>
 
@@ -228,9 +233,9 @@
 <section class="section-primary" id="consult">
   <div class="container" style="text-align: center;">
     <h2 class="section-title">先灭火，再修墙</h2>
-    <p class="section-desc">课程内含 · 含分诊表与就医信号卡</p>
+    <p class="section-desc">免费公开 · 含分诊表与就医信号卡</p>
     <div style="display: flex; gap: 12px; justify-content: center; margin-top: 32px; flex-wrap: wrap;">
-      <a href="../beauty-courses.html" class="btn btn btn-primary">看全部课程</a>
+      <a href="../beauty-courses.html" class="btn btn btn-primary">看完整课程结构（免费）</a>
       <a href="../beauty-medical.html" class="btn btn btn-ghost">医美避坑课</a>
     </div>
     <p style="margin-top: 24px; color: white; font-size: 13px; opacity: 0.9;">加微信：13971691656 · 9:00-21:00 在线 · 不推销、不催单</p>

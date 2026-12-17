@@ -23,12 +23,17 @@
   <link rel="manifest" href="manifest.json">
 <link rel="stylesheet" href="style.css?v=18">
 <style>
-/* 浅色背景上的次级按钮：.btn-ghost 默认白字（给深色区用），浅色底上需单独定义才看得见 */
+/* .btn-ghost 默认是白字（给深色区用）：浅色底上单独定义才看得见；深色 hero 与 CTA 区保留白字 */
 .btn-ghost { color: var(--primary); border-color: var(--primary); }
 .btn-ghost:hover { background: rgba(0,109,119,.08); border-color: var(--primary-dark); }
-.section-primary .btn-ghost { color: var(--white); border-color: rgba(255,255,255,.4); }
-.section-primary .btn-ghost:hover { background: rgba(255,255,255,.1); border-color: var(--white); }
+.hero .btn-ghost, .hero-photo .btn-ghost, .section-primary .btn-ghost {
+  color: var(--white); border-color: rgba(255,255,255,.4);
+}
+.hero .btn-ghost:hover, .hero-photo .btn-ghost:hover, .section-primary .btn-ghost:hover {
+  background: rgba(255,255,255,.1); border-color: var(--white);
+}
 [data-theme="dark"] .btn-ghost { color: var(--primary); border-color: var(--primary); }
+[data-theme="dark"] .hero .btn-ghost, [data-theme="dark"] .hero-photo .btn-ghost,
 [data-theme="dark"] .section-primary .btn-ghost { color: var(--white); border-color: rgba(255,255,255,.4); }
 </style>
 </head>
@@ -36,7 +41,7 @@
 
 <!-- 顶部权益提示 -->
 <div style="background: linear-gradient(90deg, #006d77, #83c5be); color: white; padding: 8px 32px; text-align: center; font-size: 13px; font-weight: 500;">
-  🌿 专题栏目 · 美容管理 · <strong>皮肤管理入门课 9.9 元</strong>，新人体验
+  🌿 专题栏目 · 美容管理 · <strong>课程内容全部免费公开</strong>，不需要付费、不需要报名
 </div>
 
 <!-- 导航 -->
@@ -73,7 +78,7 @@
     <p class="subtitle">皮肤科学 · 精简护肤 · 成分证据 · 抗衰认知 · 医美避坑</p>
     <p class="desc">不推「深层补水」，不卖「排毒」，不承诺「快速美白」。<br>我们只讲有依据的东西，帮你少花冤枉钱、少走弯路。</p>
     <div class="hero-actions">
-      <a href="beauty-courses.html" class="btn btn-primary">9.9 元入门课 →</a>
+      <a href="beauty-courses.html" class="btn btn-primary">免费课程 →</a>
       <a href="beauty-science.html" class="btn btn-ghost">先看科普</a>
     </div>
   </div>
@@ -316,7 +321,7 @@
     <div class="section-header">
       <span class="section-label">COURSES</span>
       <h2 class="section-title">课程：一门课，正课 + 实战</h2>
-      <p class="section-desc">《8 天实战训练营》是一门课：正课篇 6 个模块 + 实战篇 8 天跟练，199 元一价</p>
+      <p class="section-desc">《8 天实战训练营》是一门课：正课篇 6 个模块 + 实战篇 8 天跟练，<strong>整门课内容全部免费公开</strong></p>
     </div>
 
     <div style="display: flex; flex-direction: column; gap: 32px;">
@@ -326,7 +331,7 @@
         <div style="display: flex; flex-wrap: wrap; align-items: start; gap: 24px;">
           <div class="photo-tile"><img src="assets/generated/biz-beauty-science.jpg" alt="Day 1 皮肤诊断" loading="lazy"><span>Day 1 免费课</span></div>
           <div style="flex: 1; min-width: 320px;">
-            <div class="card-tags"><span class="tag tag-accent">免费公开</span><span class="tag">训练营 Day 1</span><span class="tag">先学再买</span></div>
+            <div class="card-tags"><span class="tag tag-accent">免费公开</span><span class="tag">实战篇 Day 1</span><span class="tag">直接学</span></div>
             <h3 style="color: var(--primary); font-size: 24px; margin: 8px 0 12px 0;">Day 1 · 皮肤诊断与基础肤质判断</h3>
             <p style="color: var(--gray); margin-bottom: 20px;">8 天实战训练营的第一天，<strong>完整内容免费公开</strong>。四型肤质怎么判、洁面后裸脸观察法、当前肤况五维观察、连续 3 天早晚记录表、护肤优先级四级框架，以及什么情况该去医院而不是继续买护肤品。</p>
             <a href="details/beauty-day1.html" class="btn btn-primary">免费读完整内容 →</a>
@@ -340,7 +345,7 @@
         <div style="display: flex; flex-wrap: wrap; align-items: start; gap: 24px;">
           <div class="photo-tile"><img src="assets/generated/biz-beauty-yoga.jpg" alt="Day 2 面部瑜伽" loading="lazy"><span>手法层</span></div>
           <div style="flex: 1; min-width: 320px;">
-            <div class="card-tags"><span class="tag tag-accent">免费公开</span><span class="tag">训练营 Day 2 / 3 / 7</span><span class="tag">先学再买</span></div>
+            <div class="card-tags"><span class="tag tag-accent">免费公开</span><span class="tag">实战篇 Day 2 / 3 / 7</span><span class="tag">直接学</span></div>
             <h3 style="color: var(--primary); font-size: 24px; margin: 8px 0 12px 0;">手法训练与选购 · Day 2 / 3 / 7 完整免费公开</h3>
             <p style="color: var(--gray); margin-bottom: 16px;">D2 面部瑜伽、D3 睡前按摩与拨筋、D7 怎么选护肤品 —— 三门课的<strong>完整内容全部免费公开</strong>。这是「皮肤科学」讲完原理之后的第三层：怎么练、怎么松、怎么买。</p>
             <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 20px; font-size: 14px;">
@@ -384,7 +389,7 @@
         <div style="display: flex; flex-wrap: wrap; align-items: start; gap: 24px;">
           <div class="photo-tile"><img src="assets/generated/biz-beauty-body.jpg" alt="内在养肤" loading="lazy"><span>身体层</span></div>
           <div style="flex: 1; min-width: 320px;">
-            <div class="card-tags"><span class="tag tag-accent">免费公开</span><span class="tag">训练营 Day 4 / 5 / 6</span><span class="tag">先学再买</span></div>
+            <div class="card-tags"><span class="tag tag-accent">免费公开</span><span class="tag">实战篇 Day 4 / 5 / 6</span><span class="tag">直接学</span></div>
             <h3 style="color: var(--primary); font-size: 24px; margin: 8px 0 12px 0;">内在养肤 · Day 4 / 5 / 6 完整免费公开</h3>
             <p style="color: var(--gray); margin-bottom: 16px;">8 天实战训练营的第 4、5、6 天 —— 饮食、运动、睡眠压力与激素 —— 的<strong>完整内容全部免费公开</strong>。这是「皮肤科学」讲完原理之后的下一层：你的脸也是身体的一部分。</p>
             <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 20px; font-size: 14px;">
@@ -428,9 +433,9 @@
         <div style="display: flex; flex-wrap: wrap; align-items: start; gap: 24px;">
           <div class="photo-tile"><img src="assets/generated/biz-beauty-science.jpg" alt="皮肤管理入门" loading="lazy"><span>入门课</span></div>
           <div style="flex: 1; min-width: 320px;">
-            <div class="card-tags"><span class="tag tag-accent">9.9 元体验</span><span class="tag">正课 ① 模块</span><span class="tag">零基础</span><span class="tag">录播</span></div>
+            <div class="card-tags"><span class="tag tag-accent">免费公开</span><span class="tag">正课 ① 模块</span><span class="tag">零基础</span><span class="tag">录播</span></div>
             <h3 style="color: var(--primary); font-size: 24px; margin: 8px 0 12px 0;">皮肤管理入门：看懂你的脸</h3>
-            <p style="color: var(--gray); margin-bottom: 20px;">三层解剖结构、500 道尔顿法则、四种肤质自测、敏感是状态不是类型。听完就能判断自己该买什么、不该买什么。<strong>这门课同时是整门课的正课第 ① 模块</strong>，学完可抵扣课程价 190 元。</p>
+            <p style="color: var(--gray); margin-bottom: 20px;">三层解剖结构、500 道尔顿法则、四种肤质自测、敏感是状态不是类型。听完就能判断自己该买什么、不该买什么。<strong>这门课同时是整门课的正课第 ① 模块</strong>，与整门课一样免费公开。</p>
 
             <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; font-size: 14px;">
               <div>
@@ -447,8 +452,8 @@
                 <ul style="margin: 8px 0 0 16px; color: var(--gray); line-height: 1.8;">
                   <li>肤质自测表 + 档案模板</li>
                   <li>智商税清单：9 个常见坑</li>
-                  <li>微信群答疑</li>
-                  <li>学完可抵扣课程价 190 元</li>
+                  <li>站内直接读，无需报名</li>
+                  <li>整门课第 ① 模块，免费</li>
                 </ul>
               </div>
             </div>
@@ -462,9 +467,9 @@
         <div style="display: flex; flex-wrap: wrap; align-items: start; gap: 24px;">
           <div class="photo-tile"><img src="assets/generated/biz-beauty-cleansing.jpg" alt="精简护肤四步法" loading="lazy"><span>精简护肤</span></div>
           <div style="flex: 1; min-width: 320px;">
-            <div class="card-tags"><span class="tag tag-accent">最实用</span><span class="tag">录播</span><span class="tag">含在课程里</span></div>
+            <div class="card-tags"><span class="tag tag-accent">最实用</span><span class="tag">录播</span><span class="tag">免费公开</span></div>
             <h3 style="color: var(--primary); font-size: 24px; margin: 8px 0 12px 0;">精简护肤四步法</h3>
-            <p style="color: var(--gray); margin-bottom: 20px;">清洁、补水、保湿、防晒。洁面怎么选、泡沫误区、三类保湿剂、防晒 ABC 原则与用量，一次讲清。省下的不是钱，是每天的麻烦。<strong>本模块含在整门课里，不单独售卖。</strong></p>
+            <p style="color: var(--gray); margin-bottom: 20px;">清洁、补水、保湿、防晒。洁面怎么选、泡沫误区、三类保湿剂、防晒 ABC 原则与用量，一次讲清。省下的不是钱，是每天的麻烦。<strong>本模块免费公开。</strong></p>
 
             <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; font-size: 14px;">
               <div>
@@ -496,9 +501,9 @@
         <div style="display: flex; flex-wrap: wrap; align-items: start; gap: 24px;">
           <div class="photo-tile"><img src="assets/generated/biz-beauty-course.jpg" alt="抗衰成分证据课" loading="lazy"><span>成分课</span></div>
           <div style="flex: 1; min-width: 320px;">
-            <div class="card-tags"><span class="tag tag-accent">抗衰核心</span><span class="tag">录播</span><span class="tag">含在课程里</span></div>
+            <div class="card-tags"><span class="tag tag-accent">抗衰核心</span><span class="tag">录播</span><span class="tag">免费公开</span></div>
             <h3 style="color: var(--primary); font-size: 24px; margin: 8px 0 12px 0;">抗衰成分证据课</h3>
-            <p style="color: var(--gray); margin-bottom: 20px;">按文献证据强弱排序：维 A 能到真皮层、维 C 与烟酰胺有效、信号胜肽温和辅助、玻色因需高浓度、麦角硫因证据偏弱。买之前先问有没有实验结果，而不是广告。<strong>本模块含在整门课里，不单独售卖。</strong></p>
+            <p style="color: var(--gray); margin-bottom: 20px;">按文献证据强弱排序：维 A 能到真皮层、维 C 与烟酰胺有效、信号胜肽温和辅助、玻色因需高浓度、麦角硫因证据偏弱。买之前先问有没有实验结果，而不是广告。<strong>本模块免费公开。</strong></p>
 
             <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; font-size: 14px;">
               <div>
@@ -530,9 +535,9 @@
         <div style="display: flex; flex-wrap: wrap; align-items: start; gap: 24px;">
           <div class="photo-tile"><img src="assets/generated/biz-beauty-facial.jpg" alt="面部按摩与穴位" loading="lazy"><span>按摩课</span></div>
           <div style="flex: 1; min-width: 320px;">
-            <div class="card-tags"><span class="tag tag-accent">跟练课</span><span class="tag">录播 + 示范</span><span class="tag">含在课程里</span></div>
+            <div class="card-tags"><span class="tag tag-accent">跟练课</span><span class="tag">录播 + 示范</span><span class="tag">免费公开</span></div>
             <h3 style="color: var(--primary); font-size: 24px; margin: 8px 0 12px 0;">面部按摩与穴位松解</h3>
-            <p style="color: var(--gray); margin-bottom: 20px;">面部肌肉分布、按肌肉交接处深层放松、指关节吃劲的用法，攒竹 / 四白 / 迎香 / 地仓 / 巨髎五个关键穴位。按摩是放松与消肿，不是替代医美。<strong>本模块含在整门课里，不单独售卖。</strong></p>
+            <p style="color: var(--gray); margin-bottom: 20px;">面部肌肉分布、按肌肉交接处深层放松、指关节吃劲的用法，攒竹 / 四白 / 迎香 / 地仓 / 巨髎五个关键穴位。按摩是放松与消肿，不是替代医美。<strong>本模块免费公开。</strong></p>
 
             <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; font-size: 14px;">
               <div>
@@ -564,9 +569,9 @@
         <div style="display: flex; flex-wrap: wrap; align-items: start; gap: 24px;">
           <div class="photo-tile"><img src="assets/generated/biz-beauty-sunscreen.jpg" alt="问题肌急救" loading="lazy"><span>急救课</span></div>
           <div style="flex: 1; min-width: 320px;">
-            <div class="card-tags"><span class="tag tag-accent">高频需求</span><span class="tag">录播</span><span class="tag">含在课程里</span></div>
+            <div class="card-tags"><span class="tag tag-accent">高频需求</span><span class="tag">录播</span><span class="tag">免费公开</span></div>
             <h3 style="color: var(--primary); font-size: 24px; margin: 8px 0 12px 0;">问题肌急救：痘与炎症</h3>
-            <p style="color: var(--gray); margin-bottom: 20px;">炎症识别与处理顺序（先灭火再修墙）、痘痘三级分诊、黑头与毛孔分型、刷酸频率与屏障修复。知道什么时候该去医院，比什么都重要。<strong>本模块含在整门课里，不单独售卖。</strong></p>
+            <p style="color: var(--gray); margin-bottom: 20px;">炎症识别与处理顺序（先灭火再修墙）、痘痘三级分诊、黑头与毛孔分型、刷酸频率与屏障修复。知道什么时候该去医院，比什么都重要。<strong>本模块免费公开。</strong></p>
 
             <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; font-size: 14px;">
               <div>
@@ -598,9 +603,9 @@
         <div style="display: flex; flex-wrap: wrap; align-items: start; gap: 24px;">
           <div class="photo-tile"><img src="assets/generated/biz-beauty-products.jpg" alt="医美认知与避坑" loading="lazy"><span>避坑课</span></div>
           <div style="flex: 1; min-width: 320px;">
-            <div class="card-tags"><span class="tag tag-accent">决策课</span><span class="tag">录播</span><span class="tag">含在课程里</span></div>
+            <div class="card-tags"><span class="tag tag-accent">决策课</span><span class="tag">录播</span><span class="tag">免费公开</span></div>
             <h3 style="color: var(--primary); font-size: 24px; margin: 8px 0 12px 0;">医美认知与避坑</h3>
-            <p style="color: var(--gray); margin-bottom: 20px;">光电类、注射类项目分别作用在哪个层次、适合谁、风险在哪、为什么「要多做光电少做填充」。我们讲原理与避坑，不指向任何机构、不推荐消费、不做分成。<strong>本模块含在整门课里，不单独售卖。</strong></p>
+            <p style="color: var(--gray); margin-bottom: 20px;">光电类、注射类项目分别作用在哪个层次、适合谁、风险在哪、为什么「要多做光电少做填充」。我们讲原理与避坑，不指向任何机构、不推荐消费、不做分成。<strong>本模块免费公开。</strong></p>
 
             <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; font-size: 14px;">
               <div>
@@ -632,7 +637,7 @@
         <div style="display: flex; flex-wrap: wrap; align-items: start; gap: 24px;">
           <div class="photo-tile"><img src="assets/generated/biz-beauty-result.jpg" alt="8 天实战训练营" loading="lazy"><span>8 天训练营</span></div>
           <div style="flex: 1; min-width: 320px;">
-            <div class="card-tags"><span class="tag tag-accent">这门课</span><span class="tag">正课 + 实战</span><span class="tag">199 元</span></div>
+            <div class="card-tags"><span class="tag tag-accent">这门课</span><span class="tag">正课 + 实战</span><span class="tag">全部免费</span></div>
             <h3 style="color: var(--primary); font-size: 24px; margin: 8px 0 12px 0;">8 天实战训练营（整门课）</h3>
             <p style="color: var(--gray); margin-bottom: 20px;"><strong>正课篇 + 实战篇合起来是一门课</strong>：正课篇 6 个模块把原理讲透（结构、成分、手法、问题肌、医美避坑），实战篇 D1–D8 把它用在你自己的脸上。含运动、睡眠、选购的日常配合 —— 皮肤是全身的一部分，光靠涂抹解决不了一切。</p>
 
@@ -649,12 +654,13 @@
               <div>
                 <strong style="color: var(--primary);">🎁 这门课包含</strong>
                 <ul style="margin: 8px 0 0 16px; color: var(--gray); line-height: 1.8;">
-                  <li>正课篇 6 个模块（全部含在课程里）</li>
-                  <li>实战篇 D1 – D8 跟练</li>
-                  <li>专属皮肤档案表</li>
-                  <li>每天 1 次打卡 + 点评</li>
-                  <li>8 天社群答疑</li>
-                  <li>结营后 1 个月方案微调</li>
+                  <li>正课篇 6 个模块（全部免费公开）</li>
+                  <li>实战篇 D1 – D7 跟练</li>
+                  <li>皮肤自测工具页</li>
+                  <li>手法训练专题页</li>
+                  <li>内在养肤专题页</li>
+                  <li>产品精简清单模板</li>
+                  <li>打卡点评、皮肤档案表、3 个月方案等陪跑服务暂未开放</li>
                 </ul>
               </div>
             </div>
@@ -670,7 +676,7 @@
           <div style="flex: 1; min-width: 320px;">
             <div class="card-tags"><span class="tag tag-accent">个性化</span><span class="tag">1v1</span><span class="tag">课程外独立服务</span><span class="tag">199 起</span></div>
             <h3 style="color: var(--primary); font-size: 24px; margin: 8px 0 12px 0;">1v1 皮肤评估咨询</h3>
-            <p style="color: var(--gray); margin-bottom: 20px;">先做完整皮肤档案，再给方案。线上视频 60 分钟，含产品精简方案与执行清单。不推销、不催单，方案里该买什么不该买什么都会写清楚。<strong>这项服务在课程之外单独预约，不包含在 199 元课程价里。</strong></p>
+            <p style="color: var(--gray); margin-bottom: 20px;">先做完整皮肤档案，再给方案。线上视频 60 分钟，含产品精简方案与执行清单。不推销、不催单，方案里该买什么不该买什么都会写清楚。<strong>这项服务当前暂未开放</strong>，不接受预约也不收费，等后续确定再对外说明。</p>
 
             <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; font-size: 14px;">
               <div>
@@ -785,11 +791,11 @@
 <!-- CTA -->
 <section id="consult" class="section-primary">
   <div class="container" style="text-align: center;">
-    <h2 class="section-title">先花 9.9 元，看懂自己的脸</h2>
-    <p class="section-desc">皮肤管理入门课 · 9.9 元 · 学完可抵扣课程价</p>
+    <h2 class="section-title">从第 ① 模块开始，看懂自己的脸</h2>
+    <p class="section-desc">皮肤管理入门课 · 全部免费 · 不需要付费 · 没有有效期</p>
     <div style="display: flex; gap: 12px; justify-content: center; margin-top: 32px; flex-wrap: wrap;">
-      <a href="beauty-courses.html" class="btn btn-primary">9.9 元入门课</a>
-      <a href="beauty-consult.html" class="btn btn-ghost">1v1 皮肤评估</a>
+      <a href="beauty-courses.html" class="btn btn-primary">免费课程</a>
+      <a href="beauty-consult.html" class="btn btn-ghost">1v1 皮肤评估（暂未开放）</a>
       <a href="beauty-medical.html" class="btn btn-ghost">医美避坑课</a>
     </div>
     <p style="margin-top: 24px; color: white; font-size: 13px; opacity: 0.9;">加微信：13971691656 · 9:00-21:00 在线 · 不推销、不催单</p>

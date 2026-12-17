@@ -63,19 +63,24 @@
 @media (max-width: 768px) { .detail-hero { grid-template-columns: 1fr; gap: 24px; padding: 32px 16px; } .four-grid { grid-template-columns: 1fr; } .detail-section { padding: 32px 16px; } }
 </style>
 <style>
-/* 浅色背景上的次级按钮：.btn-ghost 默认白字（给深色区用），浅色底上需单独定义才看得见 */
+/* .btn-ghost 默认是白字（给深色区用）：浅色底上单独定义才看得见；深色 hero 与 CTA 区保留白字 */
 .btn-ghost { color: var(--primary); border-color: var(--primary); }
 .btn-ghost:hover { background: rgba(0,109,119,.08); border-color: var(--primary-dark); }
-.section-primary .btn-ghost { color: var(--white); border-color: rgba(255,255,255,.4); }
-.section-primary .btn-ghost:hover { background: rgba(255,255,255,.1); border-color: var(--white); }
+.hero .btn-ghost, .hero-photo .btn-ghost, .section-primary .btn-ghost {
+  color: var(--white); border-color: rgba(255,255,255,.4);
+}
+.hero .btn-ghost:hover, .hero-photo .btn-ghost:hover, .section-primary .btn-ghost:hover {
+  background: rgba(255,255,255,.1); border-color: var(--white);
+}
 [data-theme="dark"] .btn-ghost { color: var(--primary); border-color: var(--primary); }
+[data-theme="dark"] .hero .btn-ghost, [data-theme="dark"] .hero-photo .btn-ghost,
 [data-theme="dark"] .section-primary .btn-ghost { color: var(--white); border-color: rgba(255,255,255,.4); }
 </style>
 </head>
 <body>
 
 <div style="background: linear-gradient(90deg, #006d77, #83c5be); color: white; padding: 8px 32px; text-align: center; font-size: 13px; font-weight: 500;">
-  🌿 专题栏目 · 美容管理 · <strong>皮肤管理入门课 9.9 元</strong>，学完可抵扣课程价 190 元
+  🌿 专题栏目 · 美容管理 · <strong>课程内容全部免费公开</strong>，不需要付费、不需要报名
 </div>
 
 <nav class="nav">
@@ -135,15 +140,15 @@
     </div>
 
     <div style="display: flex; gap: 12px; margin: 24px 0;">
-      <a href="#consult" class="btn btn-primary" style="flex: 1; padding: 16px; font-size: 16px;">加微信报名</a>
-      <a href="../beauty-courses.html" class="btn btn-ghost" style="padding: 16px 24px;">看全部课程</a>
+      <a href="#consult" class="btn btn-primary" style="flex: 1; padding: 16px; font-size: 16px;">加微信购买</a>
+      <a href="../beauty-courses.html" class="btn btn-ghost" style="padding: 16px 24px;">看免费课程</a>
     </div>
 
     <div style="background: var(--bg); border-radius: 12px; padding: 16px 20px; font-size: 14px; color: var(--gray); line-height: 1.8;">
-      ✓ 资深皮肤管理师带教<br>
-      ✓ 微信群全程答疑<br>
-      ✓ 学完不满意可退<br>
-      ✓ 9.9 元入门课可抵扣本课程
+      ✓ 本站精选，适用肤质都写清楚<br>
+      ✓ 加微信下单，微信同号<br>
+      ✓ 收到后先小范围试用<br>
+      ✓ 课程内容已全部免费公开
     </div>
   </div>
 </section>
@@ -166,7 +171,7 @@
     </div>
     <div class="four-card">
       <h4>购买须知</h4>
-      <ul><li>3 档 / 约 40cm</li><li>39 元（原价 59 元）</li><li>加微信下单 · 微信同号</li><li>建议搭配 8 天训练营一起做</li></ul>
+      <ul><li>3 档 / 约 40cm</li><li>39 元（原价 59 元）</li><li>加微信下单 · 微信同号</li><li>建议搭配免费课程一起做</li></ul>
     </div>
   </div>
 </section>
@@ -195,7 +200,7 @@
       <div class="specialty">擅长：体态 / 面部对称</div>
     </div>
   </div>
-  <p style="margin-top: 16px; color: var(--gray); line-height: 1.8; font-size: 15px;">运动康复师，从业 7 年。负责训练营的运动与体态模块，强调任何训练都要在无痛范围内进行。</p>
+  <p style="margin-top: 16px; color: var(--gray); line-height: 1.8; font-size: 15px;">运动康复师，从业 7 年。负责免费课程里运动与体态的内容，强调任何训练都要在无痛范围内进行。</p>
 </section>
 
 <!-- 入学指南 -->
