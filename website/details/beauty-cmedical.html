@@ -62,11 +62,20 @@
 .review-user { font-weight: 600; color: var(--primary); font-size: 14px; }
 @media (max-width: 768px) { .detail-hero { grid-template-columns: 1fr; gap: 24px; padding: 32px 16px; } .four-grid { grid-template-columns: 1fr; } .detail-section { padding: 32px 16px; } }
 </style>
+<style>
+/* 浅色背景上的次级按钮：.btn-ghost 默认白字（给深色区用），浅色底上需单独定义才看得见 */
+.btn-ghost { color: var(--primary); border-color: var(--primary); }
+.btn-ghost:hover { background: rgba(0,109,119,.08); border-color: var(--primary-dark); }
+.section-primary .btn-ghost { color: var(--white); border-color: rgba(255,255,255,.4); }
+.section-primary .btn-ghost:hover { background: rgba(255,255,255,.1); border-color: var(--white); }
+[data-theme="dark"] .btn-ghost { color: var(--primary); border-color: var(--primary); }
+[data-theme="dark"] .section-primary .btn-ghost { color: var(--white); border-color: rgba(255,255,255,.4); }
+</style>
 </head>
 <body>
 
 <div style="background: linear-gradient(90deg, #006d77, #83c5be); color: white; padding: 8px 32px; text-align: center; font-size: 13px; font-weight: 500;">
-  🌿 专题栏目 · 美容管理 · <strong>皮肤管理入门课 9.9 元</strong>，学完可抵扣正课
+  🌿 专题栏目 · 美容管理 · <strong>皮肤管理入门课 9.9 元</strong>，学完可抵扣课程价 190 元
 </div>
 
 <nav class="nav">
@@ -107,7 +116,7 @@
   </div>
 
   <div class="detail-info">
-    <div class="card-tags"><span class="tag tag-accent">决策课</span><span class="tag">录播</span><span class="tag">不推荐消费</span></div>
+    <div class="card-tags"><span class="tag tag-accent">决策课</span><span class="tag">录播</span><span class="tag">不推荐消费</span><span class="tag">含在课程里</span></div>
     <h1>医美认知与避坑课</h1>
     <p class="subtitle">医美认知与避坑</p>
 
@@ -115,18 +124,18 @@
       <div class="meta-card"><div class="k">课程类型</div><div class="v">录播决策课</div></div>
       <div class="meta-card"><div class="k">课时</div><div class="v">6 节 · 共 88 分钟</div></div>
       <div class="meta-card"><div class="k">适合人群</div><div class="v">准备做医美 / 怕踩坑</div></div>
-      <div class="meta-card"><div class="k">形式</div><div class="v">录播 · 买断可反复看</div></div>
+      <div class="meta-card"><div class="k">形式</div><div class="v">录播 · 随课程反复看</div></div>
     </div>
 
     <p style="color: var(--gray); line-height: 1.7; margin: 16px 0;">我们讲原理、适用人群、风险与避坑方法，帮你在决策前有判断依据。不指向任何具体机构或医生，不推荐消费，不做项目分成 —— 这一条不会变。</p>
 
-    <div class="price-big">
-      <span class="symbol">¥</span>39
-      <span class="original">¥68</span>
+    <div class="price-big" style="font-size: 24px; line-height: 1.55;">
+      课程内含
+      <span class="original" style="text-decoration: none; font-size: 14px;">《8 天实战训练营》正课模块</span>
     </div>
 
     <div style="display: flex; gap: 12px; margin: 24px 0;">
-      <a href="#consult" class="btn btn-primary" style="flex: 1; padding: 16px; font-size: 16px;">加微信报名</a>
+      <a href="#consult" class="btn btn-primary" style="flex: 1; padding: 16px; font-size: 16px;">加微信咨询课程</a>
       <a href="../beauty-courses.html" class="btn btn-ghost" style="padding: 16px 24px;">看全部课程</a>
     </div>
 
@@ -134,7 +143,7 @@
       ✓ 资深皮肤管理师带教<br>
       ✓ 微信群全程答疑<br>
       ✓ 学完不满意可退<br>
-      ✓ 9.9 元入门课可抵扣本课程
+      ✓ 9.9 元入门课可抵扣本课程 190 元
     </div>
   </div>
 </section>
@@ -149,7 +158,7 @@
     </div>
     <div class="four-card">
       <h4>🔄 学习方式</h4>
-      <ul><li>① 加微信领课与核查清单</li><li>② 打印核查清单带去面诊</li><li>③ 用层次表判断项目是否对症</li><li>④ 存疑时先不做决定</li></ul>
+      <ul><li>① 加微信后按课程顺序解锁模块与核查清单</li><li>② 打印核查清单带去面诊</li><li>③ 用层次表判断项目是否对症</li><li>④ 存疑时先不做决定</li></ul>
     </div>
     <div class="four-card">
       <h4>🎁 配套资料</h4>
@@ -157,7 +166,7 @@
     </div>
     <div class="four-card">
       <h4>💰 价格 + 效果</h4>
-      <ul><li>¥39 买断</li><li>原价 ¥68</li><li>无有效期限制</li><li>不满意 7 天内可退 50%</li></ul>
+      <ul><li>课程内含，不再单卖</li><li>整门课 199 元一价</li><li>录播可反复看，无有效期限制</li><li>不满意 7 天内可退 50%</li></ul>
     </div>
   </div>
 </section>
@@ -193,7 +202,7 @@
 <section class="detail-section" style="background: var(--bg);">
   <h2>📝 报名后流程（入学指南）</h2>
   <ol style="margin-left: 24px; color: var(--dark); line-height: 2; font-size: 15px;">
-① 加微信 13971691656，发送「医美避坑」<br>② 收到课程与三份核查清单<br>③ 打印清单，预约面诊前先看一遍<br>④ 拿不准时，先来 1v1 评估聊一次
+① 加微信 13971691656，发送「课程」<br>② 收到课程与三份核查清单<br>③ 打印清单，预约面诊前先看一遍<br>④ 拿不准时，先来 1v1 评估聊一次
   </ol>
 </section>
 
@@ -218,7 +227,7 @@
 <section class="section-primary" id="consult">
   <div class="container" style="text-align: center;">
     <h2 class="section-title">学会判断，比知道买什么更重要</h2>
-    <p class="section-desc">¥39 买断 · 含面诊必问 8 问与资质核查清单</p>
+    <p class="section-desc">课程内含 · 含面诊必问 8 问与资质核查清单</p>
     <div style="display: flex; gap: 12px; justify-content: center; margin-top: 32px; flex-wrap: wrap;">
       <a href="../beauty-courses.html" class="btn btn btn-primary">看全部课程</a>
       <a href="../beauty-consult.html" class="btn btn btn-ghost">1v1 皮肤评估</a>

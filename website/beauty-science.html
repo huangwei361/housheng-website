@@ -22,6 +22,15 @@
   <link rel="canonical" href="https://huangwei361.github.io/housheng-website/website/beauty-science.html">
   <link rel="manifest" href="manifest.json">
 <link rel="stylesheet" href="style.css?v=18">
+<style>
+/* 浅色背景上的次级按钮：.btn-ghost 默认白字（给深色区用），浅色底上需单独定义才看得见 */
+.btn-ghost { color: var(--primary); border-color: var(--primary); }
+.btn-ghost:hover { background: rgba(0,109,119,.08); border-color: var(--primary-dark); }
+.section-primary .btn-ghost { color: var(--white); border-color: rgba(255,255,255,.4); }
+.section-primary .btn-ghost:hover { background: rgba(255,255,255,.1); border-color: var(--white); }
+[data-theme="dark"] .btn-ghost { color: var(--primary); border-color: var(--primary); }
+[data-theme="dark"] .section-primary .btn-ghost { color: var(--white); border-color: rgba(255,255,255,.4); }
+</style>
 </head>
 <body>
 
@@ -383,7 +392,7 @@
 <section class="section-primary" id="consult">
   <div class="container" style="text-align: center;">
     <h2 class="section-title">想把这套逻辑学透？</h2>
-    <p class="section-desc">皮肤管理入门课 9.9 元 · 学完可抵扣正课</p>
+    <p class="section-desc">皮肤管理入门课 9.9 元 · 学完可抵扣课程价 190 元</p>
     <div style="display: flex; gap: 12px; justify-content: center; margin-top: 32px; flex-wrap: wrap;">
       <a href="beauty-courses.html" class="btn btn-primary">看课程体系</a>
       <a href="beauty-consult.html" class="btn btn-ghost">1v1 皮肤评估</a>

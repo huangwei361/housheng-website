@@ -7,7 +7,7 @@
 //     这里一律先走网络拿最新的,断网再回退本地缓存。
 //   - 所有 fetch 都带 cache:'reload',绕开 HTTP 缓存,保证拿到服务器上的真文件
 //   - 图片: stale-while-revalidate(先给缓存,后台悄悄换新)
-const CACHE = 'housheng-v21';
+const CACHE = 'housheng-v22';
 const PRECACHE = [
   './',
   './index.html',
@@ -34,6 +34,14 @@ const PRECACHE = [
   './details/beauty-day5.html',
   './details/beauty-day6.html',
   './details/beauty-day7.html',
+  './details/beauty-ccamp.html',
+  './details/beauty-cintro.html',
+  './details/beauty-ccleanse.html',
+  './details/beauty-cingredients.html',
+  './details/beauty-cmassage.html',
+  './details/beauty-cproblem.html',
+  './details/beauty-cmedical.html',
+  './details/beauty-cconsult.html',
   './nutrition-cert.html',
   './details/nutrition-cert-1205.html',
 ];

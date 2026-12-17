@@ -29,6 +29,15 @@
 .hands-table td { padding: 12px 16px; border-bottom: 1px solid var(--border); }
 [data-theme="dark"] .hands-table th { background: var(--primary-dark); }
 </style>
+<style>
+/* 浅色背景上的次级按钮：.btn-ghost 默认白字（给深色区用），浅色底上需单独定义才看得见 */
+.btn-ghost { color: var(--primary); border-color: var(--primary); }
+.btn-ghost:hover { background: rgba(0,109,119,.08); border-color: var(--primary-dark); }
+.section-primary .btn-ghost { color: var(--white); border-color: rgba(255,255,255,.4); }
+.section-primary .btn-ghost:hover { background: rgba(255,255,255,.1); border-color: var(--white); }
+[data-theme="dark"] .btn-ghost { color: var(--primary); border-color: var(--primary); }
+[data-theme="dark"] .section-primary .btn-ghost { color: var(--white); border-color: rgba(255,255,255,.4); }
+</style>
 </head>
 <body>
 

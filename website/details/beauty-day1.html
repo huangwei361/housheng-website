@@ -54,11 +54,20 @@
 .step-badge { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 50%; background: var(--primary-dark); color: #fff; font-weight: 800; font-size: 14px; flex: 0 0 32px; }
 @media (max-width: 768px) { .detail-hero { grid-template-columns: 1fr; gap: 24px; padding: 32px 16px; } .four-grid { grid-template-columns: 1fr; } .detail-section { padding: 32px 16px; } }
 </style>
+<style>
+/* 浅色背景上的次级按钮：.btn-ghost 默认白字（给深色区用），浅色底上需单独定义才看得见 */
+.btn-ghost { color: var(--primary); border-color: var(--primary); }
+.btn-ghost:hover { background: rgba(0,109,119,.08); border-color: var(--primary-dark); }
+.section-primary .btn-ghost { color: var(--white); border-color: rgba(255,255,255,.4); }
+.section-primary .btn-ghost:hover { background: rgba(255,255,255,.1); border-color: var(--white); }
+[data-theme="dark"] .btn-ghost { color: var(--primary); border-color: var(--primary); }
+[data-theme="dark"] .section-primary .btn-ghost { color: var(--white); border-color: rgba(255,255,255,.4); }
+</style>
 </head>
 <body>
 
 <div style="background: linear-gradient(90deg, #006d77, #83c5be); color: white; padding: 8px 32px; text-align: center; font-size: 13px; font-weight: 500;">
-  🌿 专题栏目 · 美容管理 · <strong>皮肤管理入门课 9.9 元</strong>，学完可抵扣正课
+  🌿 专题栏目 · 美容管理 · <strong>皮肤管理入门课 9.9 元</strong>，学完可抵扣课程价 190 元
 </div>
 
 <nav class="nav">
